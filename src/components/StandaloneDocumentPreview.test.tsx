@@ -31,7 +31,7 @@ function document(kind: MarkdownLoadResult["kind"], path: string, content: strin
 }
 
 describe("StandaloneDocumentPreview", () => {
-  it("renders a TSV file in the dedicated table UI", () => {
+  it("renders a TSV file in the dedicated table UI", async () => {
     render(<StandaloneDocumentPreview
       document={{ path: "C:\\docs\\table.tsv", kind: "tsv", content: "name\tvalue\nA\t1", base_dir: "C:\\docs", image_paths: [], encoding: "UTF-8", size_bytes: 12, modified_at: "", revision: "r1", source: "local", web_url: null, etag: null }}
       imageVersions={{}}
@@ -39,12 +39,12 @@ describe("StandaloneDocumentPreview", () => {
       windowId="window"
       tabId="tab"
     />);
-    expect(screen.getByRole("region", { name: "TSV表" })).toBeTruthy();
-    expect(screen.getByText("table.tsv")).toBeTruthy();
+    expect(await screen.findByRole("region", { name: "TSVエディター" })).toBeTruthy();
+    expect((screen.getByLabelText("行 1 列 1") as HTMLInputElement).value).toBe("name");
   });
   afterEach(cleanup);
 
-  it("routes an SVG file through the shared SVG block and its draft callback", () => {
+  it("routes an SVG file through the shared SVG block and its draft callback", async () => {
     const onTextChange = vi.fn();
     render(<StandaloneDocumentPreview
       document={document("svg", "C:\\docs\\diagram.svg", "<svg />")}
@@ -55,12 +55,12 @@ describe("StandaloneDocumentPreview", () => {
       onTextChange={onTextChange}
     />);
 
-    screen.getByTestId("drawio-preview").click();
+    (await screen.findByTestId("drawio-preview")).click();
     expect(screen.getByTestId("drawio-preview").dataset.title).toBe("diagram.svg");
     expect(onTextChange).toHaveBeenCalledWith("<mxfile><diagram name=\"saved\"/></mxfile>");
   });
 
-  it("routes Mermaid source through the existing renderer and its draft callback", () => {
+  it("routes Mermaid source through the existing renderer and its draft callback", async () => {
     const onTextChange = vi.fn();
     render(<StandaloneDocumentPreview
       document={document("mermaid", "C:\\docs\\flow.mmd", "flowchart LR\nA --> B")}
@@ -71,7 +71,7 @@ describe("StandaloneDocumentPreview", () => {
       onTextChange={onTextChange}
     />);
 
-    expect(screen.getByTestId("mermaid-preview").textContent).toContain("A --> B");
+    expect((await screen.findByTestId("mermaid-preview")).textContent).toContain("A --> B");
     expect(screen.getByTestId("mermaid-preview").getAttribute("data-mode")).toBe("on");
     expect(screen.getByTestId("mermaid-preview").getAttribute("data-count")).toBe("1");
     expect(screen.getByTestId("mermaid-preview").dataset.title).toBe("flow.mmd");
@@ -80,7 +80,7 @@ describe("StandaloneDocumentPreview", () => {
     expect(onTextChange).toHaveBeenCalledWith("flowchart LR\nA --> C");
   });
 
-  it("routes a draw.io file through the existing draw.io renderer and save callback", () => {
+  it("routes a draw.io file through the existing draw.io renderer and save callback", async () => {
     const onDrawioSave = vi.fn();
     render(<StandaloneDocumentPreview
       document={document("drawio", "C:\\docs\\system.drawio", "<mxfile><diagram/></mxfile>")}
@@ -91,8 +91,8 @@ describe("StandaloneDocumentPreview", () => {
       onDrawioSave={onDrawioSave}
     />);
 
-    screen.getByTestId("drawio-preview").click();
-    expect(screen.getByTestId("drawio-preview").textContent).toContain("mxfile");
+    (await screen.findByTestId("drawio-preview")).click();
+    expect((await screen.findByTestId("drawio-preview")).textContent).toContain("mxfile");
     expect(screen.getByTestId("drawio-preview").dataset.title).toBe("system.drawio");
     expect(onDrawioSave).toHaveBeenCalledWith("<mxfile><diagram name=\"saved\"/></mxfile>");
   });

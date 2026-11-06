@@ -20,9 +20,9 @@ describe("useFileDrop", () => {
     const onDrop = vi.fn();
     const { unmount } = renderHook(() => useFileDrop(onDrop));
     await act(async () => {});
-    act(() => listener({ payload: { type: "drop", paths: ["C:\\a.md", "C:\\x.png", "C:\\b.markdown", "C:\\c.svg", "C:\\d.mmd", "C:\\e.mermaid", "C:\\f.drawio"] } }));
+    act(() => listener({ payload: { type: "drop", paths: ["C:\\a.md", "C:\\x.png", "C:\\b.markdown", "C:\\c.svg", "C:\\d.mmd", "C:\\e.mermaid", "C:\\f.drawio", "C:\\g.csv", "C:\\h.tsv", "C:\\i.txt"] } }));
 
-    expect(onDrop).toHaveBeenCalledWith(["C:\\a.md", "C:\\b.markdown", "C:\\c.svg", "C:\\d.mmd", "C:\\e.mermaid", "C:\\f.drawio"]);
+    expect(onDrop).toHaveBeenCalledWith(["C:\\a.md", "C:\\b.markdown", "C:\\c.svg", "C:\\d.mmd", "C:\\e.mermaid", "C:\\f.drawio", "C:\\g.csv", "C:\\h.tsv", "C:\\i.txt"]);
     unmount();
     expect(unlisten).toHaveBeenCalledOnce();
   });

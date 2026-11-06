@@ -1,11 +1,9 @@
+import { lazy, Suspense } from "react";
 import type React from "react";
 import type { MarkdownLoadResult } from "../types/app";
 import type { MediaPreviewTarget } from "./MediaPreviewModal";
-import { MermaidBlock } from "./MermaidBlock";
-import { DrawioBlock } from "./DrawioBlock";
-import { getFileName } from "../lib/path";
-import { DelimitedTableBlock } from "./DelimitedTableBlock";
-import { FileSvgCodexAction } from "../features/codex/FileSvgCodexAction";
+const TableEditor = lazy(() => import("./DirectTableEditor").then(module => ({ default: module.DirectTableEditor })));
+const Diagram = lazy(() => import("./StandaloneDiagramPreview").then(module => ({ default: module.StandaloneDiagramPreview })));
 
 interface StandaloneDocumentPreviewProps {
   document: MarkdownLoadResult;
@@ -23,73 +21,13 @@ interface StandaloneDocumentPreviewProps {
   enableCodex?: boolean;
 }
 
-/** Displays direct SVG and Mermaid files through the same safe preview paths used by Markdown embeds. */
-export function StandaloneDocumentPreview({
-  document,
-  imageVersions: _imageVersions,
-  contentRef,
-  theme,
-  windowId,
-  tabId,
-  onMediaOpen,
-  onDrawioSave,
-  onTextChange,
-  onTsvSave,
-  enableCodex = false,
-}: StandaloneDocumentPreviewProps) {
-  if (document.kind === "svg") {
-    return <div className="markdown-body standalone-document standalone-document--svg" ref={contentRef}>
-      <DrawioBlock
-        source={document.content}
-        theme={theme}
-        blockId="standalone-document"
-        headingTitle={getFileName(document.path)}
-        onSave={onTextChange}
-        onMediaOpen={onMediaOpen}
-      />
-    </div>;
-  }
-
-  if (document.kind === "mermaid") {
-    const preview = <div className="markdown-body standalone-document standalone-document--mermaid" ref={contentRef}>
-      <MermaidBlock
-        source={document.content}
-        theme={theme}
-        mode="on"
-        windowId={windowId}
-        tabId={tabId}
-        blockId="standalone-document"
-        diagramIndex={0}
-        diagramCount={1}
-        headingTitle={getFileName(document.path)}
-        onMediaOpen={onMediaOpen}
-        editable={Boolean(onTextChange)}
-        onSourceChange={onTextChange}
-        onCodexSave={onTextChange}
-      />
-    </div>;
-    return document.path.toLowerCase().startsWith("spmd:") ? preview : <FileSvgCodexAction kind="mermaid" path={document.path}>{preview}</FileSvgCodexAction>;
-  }
-
-  if (document.kind === "tsv") {
-    return <div className="markdown-body standalone-document standalone-document--tsv" ref={contentRef}>
-      <DelimitedTableBlock language="tsv" source={document.content} headingLabel={<strong>{getFileName(document.path)}</strong>} onSave={onTsvSave ?? onTextChange} enableCodex={enableCodex} />
-    </div>;
-  }
-
-  if (document.kind === "drawio") {
-    return <div className="markdown-body standalone-document standalone-document--drawio" ref={contentRef}>
-      <DrawioBlock
-        key={document.path}
-        source={document.content}
-        theme={theme}
-        blockId="standalone-document"
-        headingTitle={getFileName(document.path)}
-        onSave={onDrawioSave}
-        onMediaOpen={onMediaOpen}
-      />
-    </div>;
-  }
-
-  return null;
+export function StandaloneDocumentPreview({ document, contentRef, theme, windowId, tabId, onMediaOpen, onDrawioSave, onTextChange, onTsvSave }: StandaloneDocumentPreviewProps) {
+  return <div className={`standalone-document standalone-document--${document.kind}`} ref={contentRef}>
+    {document.kind === "text" ? <textarea className="plain-text-document" aria-label="テキスト本文" value={document.content} readOnly={!onTextChange} onChange={event => { void onTextChange?.(event.target.value); }} spellCheck={false} /> :
+    <Suspense fallback={<div role="status">ファイルを表示しています…</div>}>
+      {document.kind === "csv" || document.kind === "tsv"
+        ? <TableEditor key={`${tabId}:${document.revision}`} source={document.content} language={document.kind} onChange={onTsvSave ?? onTextChange} />
+        : <Diagram document={document} theme={theme} windowId={windowId} tabId={tabId} onChange={document.kind === "drawio" ? onDrawioSave : onTextChange} onMediaOpen={onMediaOpen} />}
+    </Suspense>}
+  </div>;
 }
