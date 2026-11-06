@@ -1,5 +1,42 @@
 //! Encoding-preserving, conflict-safe Markdown and draw.io document saves.
 
+#[cfg(test)]
+mod direct_format_tests {
+    use super::*;
+
+    #[test]
+    fn creates_and_reopens_all_new_document_formats() {
+        let directory = tempfile::tempdir().unwrap();
+        for extension in ["md", "txt", "csv", "tsv", "svg", "drawio", "mmd"] {
+            let path = directory.path().join(format!("new.{extension}"));
+            let created = create_markdown(CreateMarkdownRequest {
+                path: path.to_string_lossy().into(), content: "test\n".into(),
+            }).unwrap();
+            assert_eq!(created.kind, document_kind(&path).unwrap());
+            assert_eq!(load_markdown(&created.path).unwrap().content, "test\n");
+        }
+    }
+
+    #[test]
+    fn csv_and_text_keep_shift_jis_crlf_and_reject_stale_saves() {
+        let directory = tempfile::tempdir().unwrap();
+        for extension in ["csv", "txt"] {
+            let path = directory.path().join(format!("日本語.{extension}"));
+            let original = "名前,ID\r\n日本語,003\r\n";
+            let (bytes, _, errors) = SHIFT_JIS.encode(original);
+            assert!(!errors);
+            fs::write(&path, bytes.as_ref()).unwrap();
+            let loaded = load_markdown(&path.to_string_lossy()).unwrap();
+            let content = "名前,ID\n追加,003\n";
+            save_markdown(SaveMarkdownRequest { path: loaded.path.clone(), content: content.into(), expected_revision: loaded.revision.clone(), staged_asset_ids: vec![] }).unwrap();
+            let saved_bytes = fs::read(&path).unwrap();
+            assert_eq!(SHIFT_JIS.decode(&saved_bytes).0, "名前,ID\r\n追加,003\r\n");
+            assert!(save_markdown(SaveMarkdownRequest { path: loaded.path, content: "stale".into(), expected_revision: loaded.revision, staged_asset_ids: vec![] }).is_err());
+            assert_eq!(fs::read(&path).unwrap(), saved_bytes);
+        }
+    }
+}
+
 use crate::errors::{AppError, AppResult};
 use crate::file_lock::{atomic_write, with_lock};
 use crate::markdown::{
@@ -82,6 +119,8 @@ pub fn save_markdown(request: SaveMarkdownRequest) -> AppResult<MarkdownLoadResu
         document_kind(&requested),
         Some(
             DocumentKind::Markdown
+                | DocumentKind::Text
+                | DocumentKind::Csv
                 | DocumentKind::Drawio
                 | DocumentKind::Tsv
                 | DocumentKind::Svg
@@ -102,7 +141,7 @@ pub fn save_markdown(request: SaveMarkdownRequest) -> AppResult<MarkdownLoadResu
 
 pub fn create_markdown(request: CreateMarkdownRequest) -> AppResult<MarkdownLoadResult> {
     let requested = PathBuf::from(&request.path);
-    if document_kind(&requested) != Some(DocumentKind::Markdown) {
+    if document_kind(&requested).is_none() {
         return Err(AppError::UnsupportedDocument(request.path));
     }
     if !requested.is_absolute() {
@@ -126,6 +165,8 @@ pub fn save_markdown_with_assets(
         kind,
         Some(
             DocumentKind::Markdown
+                | DocumentKind::Text
+                | DocumentKind::Csv
                 | DocumentKind::Drawio
                 | DocumentKind::Tsv
                 | DocumentKind::Svg
@@ -289,9 +330,9 @@ mod tests {
     }
 
     #[test]
-    fn rejects_a_non_markdown_create_target_without_writing() {
+    fn rejects_an_unsupported_create_target_without_writing() {
         let dir = tempdir().unwrap();
-        let path = dir.path().join("new.txt");
+        let path = dir.path().join("new.exe");
         let result = create_markdown(CreateMarkdownRequest {
             path: path.to_string_lossy().into_owned(),
             content: "text".into(),

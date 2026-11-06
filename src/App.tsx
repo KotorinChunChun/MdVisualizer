@@ -1,3 +1,5 @@
+import { NewDocumentMenu } from "./components/NewDocumentMenu";
+import { documentSaveExtension } from "./lib/documentFormats";
 import { handleWindowCloseRequest, unchangedTabForAction, confirmUnchangedTabAction, closeTabsSequentially } from "./lib/documentActions";
 import { focusAndSelectSearchInput, documentLinkTarget, tocHeadingIdAtPointer, previewSourceBlocks, previewSourceLineAtNode, hasPreviewTextSelection, restoreDocumentSearchFocus } from "./lib/previewDom";
 import { resolveDocumentSidePanel, resolveDocumentPanelForView, canEditMarkdownDocument, shouldBlockF5Reload, applicationWindowTitle } from "./lib/applicationViewPolicy";
@@ -96,6 +98,7 @@ import { startDeletedDocumentRecovery } from "./lib/deletedDocumentRecovery";
 import { documentDiffTarget } from "./lib/documentDiffTarget";
 import { documentDiffProtectsDraft, documentDiffSavePermission } from "./lib/documentDiffSave";
 import "./styles/app.css";
+import "./styles/file-workspace.css";
 import "./styles/content.css";
 import "./styles/crop.css";
 import "./styles/themes.css";
@@ -709,7 +712,7 @@ export function App() {
     const selected = await showOpenDialog({
       title: "ファイルを開く",
       multiple: true,
-      filters: [{ name: "対応ファイル", extensions: ["md", "markdown", "tsv", "csv", "svg", "mmd", "mermaid", "drawio"] }],
+      filters: [{ name: "対応ファイル", extensions: ["md", "markdown", "txt", "tsv", "csv", "svg", "mmd", "mermaid", "drawio"] }],
     });
     const paths = Array.isArray(selected) ? selected : selected ? [selected] : [];
     paths.forEach((path) => dispatch({ type: "OPEN", path }));
@@ -773,9 +776,9 @@ export function App() {
             : []),
         }, {
           choosePath: (defaultPath) => showSaveDialog({
-            title: "Markdownに名前を付けて保存",
+            title: "名前を付けて保存",
             defaultPath,
-            filters: [{ name: "Markdown", extensions: ["md", "markdown"] }],
+            filters: [{ name: documentSaveExtension(defaultPath).toUpperCase(), extensions: [documentSaveExtension(defaultPath)] }],
           }),
           createDocument: (path, content) => createMarkdown({ path, content }),
         });
@@ -2231,7 +2234,7 @@ export function App() {
       <TabBar tabs={tabsState.tabs} activeId={tabsState.activeId} onActivate={activateTab} onClose={closeTab} onMove={(id, toIndex) => dispatch({ type: "MOVE", id, toIndex })} onContext={(id, x, y) => setContextTab({ id, x, y })} />
       {activeTab?.kind !== "settings" && <div className="view-controls" aria-label="表示と文書の操作">
         <div className="control-group document-actions">
-          <button type="button" title="新規MD（Ctrl+N）" aria-keyshortcuts="Control+N" disabled={printing} onClick={() => { focusNewDocumentRef.current = true; dispatch({ type: "NEW_MARKDOWN" }); }}>新規MD</button>
+          <NewDocumentMenu disabled={printing} onNew={extension => { focusNewDocumentRef.current = true; dispatch({ type: "NEW_DOCUMENT", extension }); }} />
           <button type="button" title="開く（Ctrl+O）" aria-keyshortcuts="Control+O" disabled={printing} onClick={() => void openDocument()}>開く</button>
           <button data-ui-command="document.print" type="button" title="印刷／PDF（Ctrl+P）" aria-keyshortcuts="Control+P" disabled={!activeTab?.document || printing || editorMode === "edit"} onClick={() => void printDocument()}>印刷</button>
           <DesktopHtmlExport disabled={!activeTab?.document || printing} getSnapshot={() => activeTab?.document ? { document: activeTab.document, content: activeMarkdownContent, theme: theme === "system" ? document.documentElement.dataset.theme ?? "light" : theme, css: markdownStyleCss, assets: activeTab.pendingAssets ?? [] } : null} />

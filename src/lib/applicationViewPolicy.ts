@@ -12,7 +12,7 @@ export function resolveDocumentPanelForView(viewMode: ViewMode, requestedPanel: 
 }
 
 export function canEditMarkdownDocument(document: { kind: string } | null | undefined): boolean {
-  return document?.kind === "markdown" || document?.kind === "tsv";
+  return Boolean(document && ["markdown", "text", "csv", "tsv", "svg", "mermaid", "drawio"].includes(document.kind));
 }
 
 export function shouldBlockF5Reload(tab: { dirty: boolean } | null | undefined): boolean {

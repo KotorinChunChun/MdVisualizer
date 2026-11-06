@@ -12,6 +12,8 @@ use std::path::{Path, PathBuf};
 #[serde(rename_all = "lowercase")]
 pub enum DocumentKind {
     Markdown,
+    Text,
+    Csv,
     Tsv,
     Svg,
     Mermaid,
@@ -53,6 +55,8 @@ pub fn document_kind(path: &Path) -> Option<DocumentKind> {
         .as_deref()
     {
         Some("md") | Some("markdown") => Some(DocumentKind::Markdown),
+        Some("txt") => Some(DocumentKind::Text),
+        Some("csv") => Some(DocumentKind::Csv),
         Some("tsv") => Some(DocumentKind::Tsv),
         Some("svg") => Some(DocumentKind::Svg),
         Some("mmd") | Some("mermaid") => Some(DocumentKind::Mermaid),

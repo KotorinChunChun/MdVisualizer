@@ -24,7 +24,7 @@ export async function saveUntitledDocument(
   if (!path) return { status: "cancelled" };
   const identity = documentSourceIdentity(path);
   if (request.openDocumentPaths.some((candidate) => documentSourceIdentity(candidate) === identity)) {
-    throw new Error("指定したMarkdownは既に別のタブで開かれています。");
+    throw new Error("指定したファイルは既に別のタブで開かれています。");
   }
   const document = await dependencies.createDocument(path, request.content);
   return { status: "saved", path, document };

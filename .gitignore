@@ -238,3 +238,5 @@ web/tests/.php-zip-fixtures/
 
 /src/lib/compactEmbeddedImages.ts
 /src/features/codex/useCodexModels.ts
+
+/src/lib/documentFormats.ts
