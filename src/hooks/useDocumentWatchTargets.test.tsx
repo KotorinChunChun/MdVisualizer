@@ -34,6 +34,13 @@ it("通常更新OFFでも開いた差分だけを監視し、閉じたら解除�
   expect(mocks.remove).toHaveBeenLastCalledWith("test-window");
 });
 
+it("ライトモードでは参照解析を呼ばず、開いたファイルだけを監視する", async () => {
+  const props = { ...options(), liteMode: true };
+  renderHook(useDocumentWatchTargets, { initialProps: props });
+  await waitFor(() => expect(mocks.sync).toHaveBeenLastCalledWith("test-window", ["C:/docs/a.md"]));
+  expect(mocks.read).not.toHaveBeenCalled();
+});
+
 it("文書を切り替えた後に届いた古い参照一覧を採用しない", async () => {
   let finish!: (paths: string[]) => void;
   mocks.read.mockImplementationOnce(() => new Promise<string[]>(resolve => { finish = resolve; }));

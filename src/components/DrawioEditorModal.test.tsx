@@ -27,6 +27,9 @@ describe("DrawioEditorModal", () => {
     window.dispatchEvent(new MessageEvent("message", { origin: DRAWIO_ORIGIN, source: frame, data: JSON.stringify({ event: "load", pageVisible: true }) }));
     expect(postMessage).not.toHaveBeenCalledWith(JSON.stringify({ action: "invokeAction", actionName: "pageView" }), DRAWIO_ORIGIN);
     expect(postMessage).toHaveBeenCalledWith(JSON.stringify({ action: "fit", border: 48, maxScale: 1 }), DRAWIO_ORIGIN);
+    postMessage.mockClear();
+    window.dispatchEvent(new Event("resize"));
+    expect(postMessage).toHaveBeenCalledWith(JSON.stringify({ action: "fit", border: 48, maxScale: 1 }), DRAWIO_ORIGIN);
     expect(postMessage).toHaveBeenCalledWith(JSON.stringify({ action: "invokeAction", actionName: "fitWindow" }), DRAWIO_ORIGIN);
 
     window.dispatchEvent(new MessageEvent("message", { origin: DRAWIO_ORIGIN, source: frame, data: { event: "save", xml: "<mxfile><diagram><mxGraphModel><root/></mxGraphModel></diagram></mxfile>", exit: true } }));

@@ -5,17 +5,18 @@ import { isSharePointDocument } from "../lib/sharePoint";
 import type { AutoReloadSetting } from "./useApplicationSettings";
 
 /** 文書revisionに対応する参照解析と、ウィンドウ所有の監視を一か所で管理する。 */
-export function useDocumentWatchTargets({ tabs, autoReload, windowLabel, diffPath }: {
+export function useDocumentWatchTargets({ tabs, autoReload, liteMode = false, windowLabel, diffPath }: {
   tabs: readonly Pick<TabState, "document" | "untitled">[];
   autoReload: AutoReloadSetting;
+  liteMode?: boolean;
   windowLabel: string;
   diffPath?: string;
 }) {
   const [diagnosticWatchTargets, setDiagnosticWatchTargets] = useState<Record<string, string[]>>({});
   const documents = tabs.flatMap(tab => tab.document && !tab.untitled && !isSharePointDocument(tab.document) ? [tab.document] : []);
-  const documentKey = JSON.stringify(documents.map(document => [document.path, document.revision]));
+  const documentKey = JSON.stringify(liteMode ? [] : documents.filter(document => document.kind === "markdown").map(document => [document.path, document.revision]));
   const targetKey = JSON.stringify([...new Set(documents.flatMap(document => [
-    ...(diagnosticWatchTargets[document.path] ?? [document.path]), ...document.image_paths,
+    ...(liteMode ? [document.path] : diagnosticWatchTargets[document.path] ?? [document.path]), ...(liteMode ? [] : document.image_paths),
   ]))].sort());
 
   useEffect(() => {

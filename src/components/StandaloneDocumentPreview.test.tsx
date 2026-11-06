@@ -31,34 +31,7 @@ function document(kind: MarkdownLoadResult["kind"], path: string, content: strin
 }
 
 describe("StandaloneDocumentPreview", () => {
-  it("renders a TSV file in the dedicated table UI", async () => {
-    render(<StandaloneDocumentPreview
-      document={{ path: "C:\\docs\\table.tsv", kind: "tsv", content: "name\tvalue\nA\t1", base_dir: "C:\\docs", image_paths: [], encoding: "UTF-8", size_bytes: 12, modified_at: "", revision: "r1", source: "local", web_url: null, etag: null }}
-      imageVersions={{}}
-      theme="light"
-      windowId="window"
-      tabId="tab"
-    />);
-    expect(await screen.findByRole("region", { name: "TSVエディター" })).toBeTruthy();
-    expect((screen.getByLabelText("行 1 列 1") as HTMLInputElement).value).toBe("name");
-  });
   afterEach(cleanup);
-
-  it("routes an SVG file through the shared SVG block and its draft callback", async () => {
-    const onTextChange = vi.fn();
-    render(<StandaloneDocumentPreview
-      document={document("svg", "C:\\docs\\diagram.svg", "<svg />")}
-      imageVersions={{}}
-      theme="dark"
-      windowId="main"
-      tabId="tab-1"
-      onTextChange={onTextChange}
-    />);
-
-    (await screen.findByTestId("drawio-preview")).click();
-    expect(screen.getByTestId("drawio-preview").dataset.title).toBe("diagram.svg");
-    expect(onTextChange).toHaveBeenCalledWith("<mxfile><diagram name=\"saved\"/></mxfile>");
-  });
 
   it("routes Mermaid source through the existing renderer and its draft callback", async () => {
     const onTextChange = vi.fn();

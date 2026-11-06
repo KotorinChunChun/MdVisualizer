@@ -28,6 +28,7 @@ import {
 export type AutoReloadSetting = "on" | "off" | "manual";
 
 export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastState | null>>) {
+  const [liteMode, setLiteMode] = useState(false);
   const [theme, setTheme] = useState("system");
   const [zoom, setZoom] = useState(100);
   const [documentViewModes, setDocumentViewModes] = useState<Record<string, ViewMode>>({});
@@ -67,6 +68,11 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
     void saveSettings({ [key]: value }).catch((error) => {
       setToast({ id: String(Date.now()), message: `設定の保存に失敗しました: ${String(error)}`, type: "error" });
     });
+  }, [setToast]);
+
+  const updateLiteMode = useCallback((enabled: boolean) => {
+    setLiteMode(enabled);
+    void saveSettings({ liteMode: enabled }).catch(error => setToast({ id: crypto.randomUUID(), message: `ライトモード設定を保存できません: ${String(error)}`, type: "error" }));
   }, [setToast]);
 
   const updateTheme = useCallback((value: string) => {
@@ -112,6 +118,7 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
 
   useEffect(() => {
     void loadSettingsStatus().then(({ settings, recoveredFiles }) => {
+      setLiteMode(settings.liteMode === true);
       if (typeof settings.theme === "string") {
         themeRef.current = settings.theme;
         setTheme(settings.theme);
@@ -263,6 +270,8 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
   }, []);
 
   return {
+    liteMode,
+    updateLiteMode,
     theme,
     zoom,
     documentViewModes,

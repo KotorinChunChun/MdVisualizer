@@ -108,3 +108,33 @@ npm.cmd run test:gui-smoke
 ```
 
 自己試験は分岐、依存順、計測、失敗保存、打切り、手動証跡、CLI、模擬CDPと各機能の判定を検証する。PowerShellのPlanOnlyも実行するが、製品のGUI・実認証・録画・OS入力は操作しない。検証基盤だけの変更で製品の全回帰・フルビルドを形式的に再実行しない。
+
+
+## ライトモード・形式別編集の専用CLI検証
+
+`scripts/test-file-workspace.mjs`は、変更したDesktopの操作だけを一括確認する追加入口です。引数なしでは実行せず、`dev/history/<版>/logs/file-lite-<実行ID>/`と専用CDPポートを指定します。接続先はlocalhost:1420の専用WebViewに限定し、設定の`fileWorkspaceTest`がその実行ディレクトリの絶対パスと一致し、`liteMode`がtrueの場合だけ操作します。利用者プロファイルには識別子を追加しません。
+
+専用設定を`--settings-dir`で指定してデバッグEXEを起動し、同じ採用ソースのfrontendを1420で配信します。WebView2の追加引数で専用のremote-debugging-portを設定します。fixtures/check.tsvは「説明、ID、備考」のタブ区切りで「日本語、003、任意の値」の行を持つUTF-8・CRLFファイルとし、同じfixturesにcheck.csv、check.txt、check.mdを準備します。試験はTSVの備考を変更して保存し、新規TXTに試験下書きを残すため、専用の試験ファイルだけを使用します。
+
+```powershell
+node scripts/test-file-workspace.mjs dev/history/v0.0.19/logs/file-lite-<実行ID> 9335
+```
+
+専用プロファイル確認、全面の表表示と不要モジュール未読込、600px幅ダーク、セル編集と実ファイル保存、Webview宛ての複数ファイルドロップ通知、ライト切替、新規候補とTXT下書き保持、画面証跡を個別のelapsedMs付きで記録します。結果と画像は時刻付きファイルへ出力し、失敗結果を上書きしません。各待機は上限付き、無条件リトライは行いません。モジュール未読込の確認は新しい画面読込で行い、GC前のJS heap値をプロセス全体のメモリ削減率として扱いません。
+
+この入口は実WebViewと実ファイルを使用しますが、ドロップはnative eventからタブ作成までの試験です。Explorerから物理的にドラッグするOS経路、MSIXの関連付け登録、別PCを検証したことにはしません。広い従来GUIスイートや録画を自動追加しません。
+
+
+## デスクトップを操作しない形式別エディター検証
+
+利用者が実デスクトップを確認する場合は、`test-file-workspace.mjs`による既存WebView操作を実行しません。形式別の接続は`StandaloneWorkspace.integration.test.tsx`で実際の共有表UI・SVG・図エディターを用いて検証します。外部エディターの保存通知はfixtureで再現し、実ネットワークのdraw.io編集の成功とは区別します。ソース／ビジュアル／分割、同じ下書きへの反映、CRLF・先頭ゼロ、取消、拒否、不正CSVからの復帰を確認します。
+
+実CSSの寸法は次のヘッドレスEdge試験で計測できます。利用者のブラウザー・デスクトップには入力しません。専用1424ポートを使い、既存1420のアプリ配信を停止しません。外部通信は遮断し、図ビューアーのSVG通知だけをfixtureで与えます。Mermaidの描画とSVGの安全な表示は実装を使用します。
+
+```powershell
+node scripts/test-standalone-layout.mjs v0.0.19 standalone-layout-<実行ID>
+# 影響した形式だけを選ぶ場合
+node scripts/test-standalone-layout.mjs v0.0.19 standalone-table-<実行ID> csv,tsv
+```
+
+6形式×2サイズ、狭幅の上下分割、図の内部キャンバス、開いた編集画面のリサイズ、横溢れ、表のAI無効時の未読込を検査します。結果と画像は版別logsの新規実行フォルダーへ保存し、同じ名前への上書きを拒否します。実デスクトップ・実MSIX・Explorerドラッグは利用者の確認範囲です。

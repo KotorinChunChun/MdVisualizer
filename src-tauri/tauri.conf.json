@@ -77,10 +77,19 @@
       },
       {
         "ext": [
-          "tsv"
+          "tsv",
+          "csv"
         ],
-        "name": "MdVisualizer TSV",
-        "description": "MdVisualizer TSV document",
+        "name": "MdVisualizer CSV/TSV",
+        "description": "MdVisualizer delimited table",
+        "role": "Editor"
+      },
+      {
+        "ext": [
+          "txt"
+        ],
+        "name": "MdVisualizer Text",
+        "description": "MdVisualizer text document",
         "role": "Editor"
       }
     ],

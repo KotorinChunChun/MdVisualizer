@@ -1,4 +1,4 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_MARKDOWN_STYLE_SETTINGS } from "../lib/markdownStyle";
 import { DEFAULT_SYNTAX_HIGHLIGHT_SETTINGS } from "../lib/syntaxHighlight";
@@ -37,6 +37,7 @@ describe("useApplicationSettings print migration", () => {
   });
 
   afterEach(() => {
+    cleanup();
     vi.clearAllMocks();
     Object.defineProperty(window, "matchMedia", { configurable: true, value: originalMatchMedia });
   });
@@ -55,6 +56,17 @@ describe("useApplicationSettings print migration", () => {
     const setToast = vi.fn();
     const { result } = renderHook(() => useApplicationSettings(setToast));
     await waitFor(() => expect(result.current.codeBlockFoldMinLines).toBe(24));
+  });
+
+  it("ライトモードを読込・保存し、本文や表示設定を置換しない", async () => {
+    mocks.loadSettingsStatus.mockResolvedValue({ settings: { liteMode: true, theme: "dark" }, recoveredFiles: [] });
+    const setToast = vi.fn();
+    const { result } = renderHook(() => useApplicationSettings(setToast));
+    await waitFor(() => expect(result.current.liteMode).toBe(true));
+    act(() => result.current.updateLiteMode(false));
+    expect(result.current.liteMode).toBe(false);
+    expect(result.current.theme).toBe("dark");
+    expect(mocks.saveSettings).toHaveBeenCalledWith({ liteMode: false });
   });
 
   it("applies normalized print CSS variables without changing document view state", async () => {

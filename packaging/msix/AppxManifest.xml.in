@@ -85,6 +85,16 @@
             <uap:Logo>Assets\filetypes\tsv.png</uap:Logo>
             <uap:SupportedFileTypes>
               <uap:FileType ContentType="text/tab-separated-values">.tsv</uap:FileType>
+              <uap:FileType ContentType="text/csv">.csv</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="mdvisualizer.txt">
+            <uap:DisplayName>MdVisualizer Text</uap:DisplayName>
+            <uap:Logo>Assets\Square44x44Logo.png</uap:Logo>
+            <uap:SupportedFileTypes>
+              <uap:FileType ContentType="text/plain">.txt</uap:FileType>
             </uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
         </uap:Extension>

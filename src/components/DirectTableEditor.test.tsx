@@ -8,7 +8,7 @@ it("先頭行・空行・先頭ゼロを保持し、開くだけで下書きを�
   expect(change).not.toHaveBeenCalled();
   expect((screen.getByLabelText("行 2 列 2") as HTMLInputElement).value).toBe("003");
   fireEvent.change(screen.getByLabelText("行 1 列 1"), { target: { value: "名称" } });
-  expect(change).toHaveBeenLastCalledWith('名称,ID\n"日本,語",003\n\n');
+  expect(change).toHaveBeenLastCalledWith('名称,ID\r\n"日本,語",003\r\n\r\n');
 });
 it("TSVの複数セルを貼り付けて行列を拡張できる", () => {
   const change = vi.fn();

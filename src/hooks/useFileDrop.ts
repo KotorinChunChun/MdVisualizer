@@ -11,6 +11,11 @@ export function useFileDrop(onDrop: (paths: string[]) => void): void {
     let unlisten: (() => void) | null = null;
     void getCurrentWebview().onDragDropEvent((event) => {
       if (event.payload.type !== "drop") return;
+      // 本文への添付操作はエディターへ渡し、ツールバーのドロップはタブで開く。
+      if (event.payload.position && typeof document.elementFromPoint === "function") {
+        const target = document.elementFromPoint(event.payload.position.x / window.devicePixelRatio, event.payload.position.y / window.devicePixelRatio);
+        if (target?.closest(".markdown-editor, .cm-editor, textarea")) return;
+      }
       const documentPaths = event.payload.paths.filter(isSupportedDocumentPath);
       if (documentPaths.length > 0) callbackRef.current(documentPaths);
     }).then((remove) => {

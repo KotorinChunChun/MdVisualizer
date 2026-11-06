@@ -1,17 +1,47 @@
 .new-document-menu { position: relative; }
-.new-document-menu [role="menu"] { position: absolute; top: 100%; left: 0; z-index: 80; display: grid; min-width: 130px; padding: 4px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 5px; box-shadow: 0 4px 14px #0003; }
+.new-document-menu [role="menu"] { position: absolute; top: 100%; left: 0; z-index: 80; display: grid; min-width: 130px; padding: 4px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 5px; box-shadow: 0 4px 14px #0003; }
 .new-document-menu [role="menuitem"] { text-align: left; border: 0; }
 .preview-container.view-file { padding: 0; display: flex; min-height: 0; }
 .view-file .standalone-document { width: 100%; max-width: none; min-width: 0; flex: 1; margin: 0; }
-.direct-table { display: flex; flex-direction: column; height: 100%; min-height: 0; color: var(--text-primary); background: var(--bg-primary); }
+.direct-table { display: flex; flex-direction: column; height: 100%; min-height: 0; color: var(--text-primary); background: var(--bg-color); }
 .direct-table-toolbar, .direct-table-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border-color); }
 .direct-table-scroll { flex: 1; min-height: 0; overflow: auto; }
 .direct-table table { border-collapse: separate; border-spacing: 0; min-width: 100%; }
-.direct-table th { position: sticky; top: 0; z-index: 1; background: var(--bg-secondary); font-weight: normal; }
+.direct-table th { position: sticky; top: 0; z-index: 1; background: var(--panel-bg); font-weight: normal; }
 .direct-table th:first-child { left: 0; width: 48px; min-width: 48px; }
 .direct-table td, .direct-table th { padding: 0; border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
 .direct-table td input { width: 100%; min-width: 140px; box-sizing: border-box; padding: 7px; border: 0; border-radius: 0; background: transparent; color: inherit; }
 .direct-table input:focus { outline: 2px solid var(--accent-color); outline-offset: -2px; }
 .direct-table-footer { border-top: 1px solid var(--border-color); border-bottom: 0; }
 .direct-table-error { padding: 12px; color: white; background: #a92b20; }
-.plain-text-document { display: block; width: 100%; height: 100%; flex: 1; resize: none; box-sizing: border-box; padding: 12px; border: 0; background: var(--bg-primary); color: var(--text-primary); font: 14px/1.6 Consolas, monospace; tab-size: 4; white-space: pre; }
+.plain-text-document { display: block; width: 100%; height: 100%; flex: 1; resize: none; box-sizing: border-box; padding: 12px; border: 0; background: var(--bg-color); color: var(--text-primary); font: 14px/1.6 Consolas, monospace; tab-size: 4; white-space: pre; }
+
+.plain-text-workspace { display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0; min-height: 0; flex: 1; }
+.lite-mode-toggle { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; white-space: nowrap; }
+.lite-code-block { font-family: Consolas, monospace; white-space: pre-wrap; margin: 1em 0; padding: 10px; overflow: auto; background: var(--panel-bg); }
+.ai-document-layout { display: flex; flex: 1; min-height: 0; min-width: 0; overflow: hidden; }
+.ai-document-layout > .document-workspace { flex: 1; min-width: 0; }
+.ai-document-layout--maximized > .document-workspace { display: none; }
+.view-file .standalone-document { align-items: stretch; justify-content: flex-start; }
+.view-file .direct-table { width: 100%; min-width: 0; flex: 1; }
+.direct-table-toolbar button, .direct-table-footer button, .plain-text-workspace button { min-height: 30px; padding: 4px 9px; color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 5px; background: var(--btn-bg); cursor: pointer; }
+.direct-table-toolbar > input { min-height: 30px; padding: 4px 8px; color: var(--text-primary); background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 5px; }
+.view-file .standalone-document { flex-direction: column; height: 100%; min-height: 0; overflow: hidden; }
+.standalone-file-toolbar { display: flex; flex: none; gap: 6px; flex-wrap: wrap; padding: 6px 10px; border-bottom: 1px solid var(--border-color); background: var(--panel-bg); }
+.standalone-file-toolbar button { min-height: 30px; padding: 4px 9px; color: var(--text-primary); background: var(--btn-bg); border: 1px solid var(--border-color); border-radius: 5px; }
+.standalone-file-toolbar button[aria-pressed="true"] { color: #fff; background: var(--accent-color); border-color: var(--accent-color); }
+.standalone-file-panes { display: flex; flex: 1; width: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.standalone-file-pane { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; overflow: auto; }
+.standalone-file-panes--split > .standalone-file-source { border-right: 1px solid var(--border-color); }
+.standalone-diagram, .standalone-table-view { display: flex; flex: 1; width: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.standalone-diagram > .drawio-block, .standalone-diagram > .mermaid-container, .standalone-table-view > .data-grid-card { display: flex; flex-direction: column; flex: 1; width: 100%; max-width: none; min-width: 0; min-height: 0; margin: 0; border: 0; border-radius: 0; }
+.standalone-diagram .drawio-block__preview { display: flex; flex: 1; min-height: 0; }
+.standalone-diagram .drawio-block__svg, .standalone-diagram .drawio-block__viewer-frame { width: 100%; height: 100% !important; min-height: 0; }
+.standalone-diagram .drawio-block__zoom, .standalone-diagram .mermaid-block { display: flex; flex: 1; align-items: center; justify-content: center; width: 100%; min-width: 0; min-height: 0; overflow: auto; }
+.standalone-diagram svg { max-width: 100%; max-height: 100%; object-fit: contain; }
+.standalone-diagram .mermaid-block > svg { width: 100%; height: 100%; }
+.standalone-table-view .data-grid-table-wrap { flex: 1; min-height: 0; }
+@media (max-width: 700px) {
+  .standalone-file-panes--split { flex-direction: column; }
+  .standalone-file-panes--split > .standalone-file-source { border-right: 0; border-bottom: 1px solid var(--border-color); }
+}

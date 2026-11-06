@@ -14,4 +14,4 @@ v0.0.16から名称と内部識別子を変更し、旧MarkdownViewerとは別�
 
 ## 文書を開く
 
-アプリへMarkdownファイルをドロップするか、Windowsの「プログラムから開く」でMdVisualizerを選びます。関連付け対象は.md、.markdown、.svg、.mmd、.mermaid、.drawio、.tsvです。編集可能な範囲や操作は[利用ガイド](/docs/USERS_GUIDE.md)を参照してください。
+アプリのツールバーへ対応ファイルをドロップするか、Windowsの「プログラムから開く」でMdVisualizerを選びます。関連付け対象は.md、.markdown、.svg、.mmd、.mermaid、.drawio、.tsv、.csv、.txtです。新しい関連付けは、この対応を含む配布版への更新後に利用できます。編集可能な範囲や操作は[利用ガイド](/docs/USERS_GUIDE.md)を参照してください。

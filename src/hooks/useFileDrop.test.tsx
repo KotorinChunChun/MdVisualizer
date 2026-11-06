@@ -8,7 +8,18 @@ vi.mock("@tauri-apps/api/webview", () => ({
 }));
 
 describe("useFileDrop", () => {
-  afterEach(() => onDragDropEvent.mockReset());
+  afterEach(() => { onDragDropEvent.mockReset(); vi.unstubAllGlobals(); });
+
+  it("本文の添付位置では新規タブ処理を呼ばない", async () => {
+    let listener!: (event: any) => void;
+    onDragDropEvent.mockImplementation(callback => { listener = callback; return Promise.resolve(vi.fn()); });
+    const editor = document.createElement("div"); editor.className = "cm-editor";
+    Object.defineProperty(document, "elementFromPoint", { configurable: true, value: vi.fn(() => editor) });
+    const onDrop = vi.fn(); renderHook(() => useFileDrop(onDrop)); await act(async () => {});
+    act(() => listener({ payload: { type: "drop", paths: ["C:/test.csv"], position: { x: 10, y: 20 } } }));
+    expect(onDrop).not.toHaveBeenCalled();
+    delete (document as unknown as Record<string, unknown>).elementFromPoint;
+  });
 
   it("opens Markdown, SVG, Mermaid, and draw.io files from a WebView drop and removes the listener", async () => {
     const unlisten = vi.fn();

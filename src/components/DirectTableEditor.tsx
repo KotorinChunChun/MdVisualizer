@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { columnLabel, parseDelimitedTable, serializeDelimitedTable } from "../lib/delimitedTable";
 
 const PAGE_SIZE = 200;
@@ -7,6 +7,7 @@ const PAGE_SIZE = 200;
 export function DirectTableEditor({ source, language, onChange, disabled = false }: {
   source: string; language: "csv" | "tsv"; onChange?: (source: string) => void; disabled?: boolean;
 }) {
+  const search = useRef<HTMLInputElement>(null);
   const [initial] = useState(() => {
     try { return { table: parseDelimitedTable(source, language, { hasHeader: false }), error: "" }; }
     catch (error) { return { table: null, error: String(error) }; }
@@ -22,19 +23,20 @@ export function DirectTableEditor({ source, language, onChange, disabled = false
   const publish = (next: string[][], nextLengths: number[]) => {
     setRows(next); setLengths(nextLengths);
     const ending = source.match(/(?:\r\n|\r|\n)$/)?.[0] ?? "";
-    const text = serializeDelimitedTable({ delimiter: language === "csv" ? "," : "\t", headers: [], rows: next, rawRowLengths: nextLengths, hasHeader: false });
-    onChange?.(text + (ending ? "\n" : ""));
+    const text = serializeDelimitedTable({ delimiter: language === "csv" ? "," : "\t", headers: [], rows: next, rawRowLengths: nextLengths, hasHeader: false, lineEnding: source.match(/\r\n|\r|\n/)?.[0] });
+    onChange?.(text + ending);
   };
   const update = (row: number, column: number, value: string) => {
-    const next = rows.map(cells => [...cells]);
+    const next = [...rows];
+    next[row] = [...rows[row]];
     next[row][column] = value;
     const nextLengths = [...lengths]; nextLengths[row] = Math.max(nextLengths[row] ?? 1, column + 1);
     publish(next, nextLengths);
   };
   if (initial.error) return <div role="alert" className="direct-table-error">{initial.error}</div>;
-  return <section className="direct-table" aria-label={`${language.toUpperCase()}エディター`}>
+  return <section className="direct-table" aria-label={`${language.toUpperCase()}エディター`} onKeyDown={event => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") { event.preventDefault(); event.stopPropagation(); search.current?.focus(); } }}>
     <div className="direct-table-toolbar">
-      <input type="search" aria-label="表内を検索" placeholder="検索" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} />
+      <input ref={search} type="search" aria-label="表内を検索" placeholder="検索" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} />
       <button type="button" disabled={disabled || !onChange} onClick={() => { publish([...rows, Array(width).fill("")], [...lengths, width]); setPage(Math.floor(rows.length / PAGE_SIZE)); }}>行を追加</button>
       <button type="button" disabled={disabled || !onChange} onClick={() => publish(rows.map(row => [...row, ""]), rows.map(() => width + 1))}>列を追加</button>
       <span>{rows.length}行 × {width}列</span>

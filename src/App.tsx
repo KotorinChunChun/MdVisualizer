@@ -1,3 +1,5 @@
+import { standaloneEditedContent } from "./lib/standaloneDocument";
+import { BrowserCapabilitiesContext, desktopBrowserCapabilities } from "./components/BrowserCapabilities";
 import { NewDocumentMenu } from "./components/NewDocumentMenu";
 import { documentSaveExtension } from "./lib/documentFormats";
 import { handleWindowCloseRequest, unchangedTabForAction, confirmUnchangedTabAction, closeTabsSequentially } from "./lib/documentActions";
@@ -11,35 +13,25 @@ import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useLayoutEffe
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { open as showOpenDialog, save as showSaveDialog } from "@tauri-apps/plugin-dialog";
 import { TabBar } from "./components/TabBar";
-import { DesktopHtmlExport } from "./components/DesktopHtmlExport";
 import { ContextMenu } from "./components/ContextMenu";
 import { PreviewContextMenu } from "./components/PreviewContextMenu";
 import { StatusBar } from "./components/StatusBar";
-import { MarkdownPreview, type ExternalFileRenameContext, type ExternalTableChangeContext } from "./components/MarkdownPreview";
-import { StandaloneDocumentPreview } from "./components/StandaloneDocumentPreview";
+import type { ExternalFileRenameContext, ExternalTableChangeContext } from "./components/MarkdownPreview";
 import { WorkspaceViewControls, type InteractionMode, type PreviewMode, type SplitDirection } from "./components/WorkspaceViewControls";
 import { DocumentSaveContext } from "./contexts/DocumentSaveContext";
-import { CropOverlay } from "./components/CropOverlay";
 import { Toast } from "./components/Toast";
 import { SearchBar } from "./components/SearchBar";
 import { SearchResults } from "./components/SearchResults";
-import { SettingsPanel } from "./components/SettingsPanel";
 import { SharePointAuthDialog } from "./components/SharePointAuthDialog";
 import { ExternalActions } from "./components/ExternalActions";
-import { PresentationView } from "./components/PresentationView";
-import { MediaPreviewModal, type ImageEditContext, type MediaPreviewTarget, type MediaPreviewViewState } from "./components/MediaPreviewModal";
-import { ImageGallery, type ImageGalleryItem } from "./components/ImageGallery";
-import { ImageEditingDialog } from "./components/ImageEditingDialog";
+import type { ImageEditContext, MediaPreviewTarget, MediaPreviewViewState } from "./components/MediaPreviewModal";
+import type { ImageGalleryItem } from "./components/ImageGallery";
 import { createRenderedImage } from "./lib/commands";
-import { pngBytes } from "./lib/rasterEditor2Host";
-import { SvgSourceEditor, type SvgSourceEditTarget } from "./components/SvgSourceEditor";
-import { ShortcutHelpModal } from "./components/ShortcutHelpModal";
-import { DocumentToc } from "./components/DocumentToc";
-import { DocumentSidePanel, type DocumentSidePanelTab } from "./components/DocumentSidePanel";
-import { CodexPanel } from "./features/codex/CodexPanel";
+import type { SvgSourceEditTarget } from "./components/SvgSourceEditor";
+import type { DocumentSidePanelTab } from "./components/DocumentSidePanel";
 import { resolveOperationTarget, type CodexTarget } from "./features/codex/scope";
-import { DiagnosticsPanel, type DiagnosticItem } from "./components/DiagnosticsPanel";
-import { DocumentDiffWorkspace, type DocumentDiffTarget, type DiffSaveReview } from "./components/DocumentDiffWorkspace";
+import type { DiagnosticItem } from "./components/DiagnosticsPanel";
+import type { DocumentDiffTarget, DiffSaveReview } from "./components/DocumentDiffWorkspace";
 import type { MarkdownEditorHandle, MarkdownEditorHistoryStore } from "./components/MarkdownEditor";
 import { useCropEditor, type ImageEditTarget } from "./hooks/useCropEditor";
 import type { ImageSize } from "./hooks/useInlineImageResize";
@@ -104,7 +96,25 @@ import "./styles/crop.css";
 import "./styles/themes.css";
 import "./styles/syntax-highlight.css";
 
+const LiteMarkdownPreview = lazy(() => import("./components/LiteMarkdownPreview").then(module => ({ default: module.LiteMarkdownPreview })));
+const PlainTextEditor = lazy(() => import("./components/PlainTextEditor").then(module => ({ default: module.PlainTextEditor })));
 const MarkdownEditor = lazy(() => import("./components/MarkdownEditor").then((module) => ({ default: module.MarkdownEditor })));
+const MarkdownPreview = lazy(() => import("./components/MarkdownPreview").then(module => ({ default: module.MarkdownPreview })));
+const StandaloneDocumentPreview = lazy(() => import("./components/StandaloneDocumentPreview").then(module => ({ default: module.StandaloneDocumentPreview })));
+const SettingsPanel = lazy(() => import("./components/SettingsPanel").then(module => ({ default: module.SettingsPanel })));
+const CodexPanel = lazy(() => import("./features/codex/CodexPanel").then(module => ({ default: module.CodexPanel })));
+const DocumentDiffWorkspace = lazy(() => import("./components/DocumentDiffWorkspace").then(module => ({ default: module.DocumentDiffWorkspace })));
+const MediaPreviewModal = lazy(() => import("./components/MediaPreviewModal").then(module => ({ default: module.MediaPreviewModal })));
+const ImageEditingDialog = lazy(() => import("./components/ImageEditingDialog").then(module => ({ default: module.ImageEditingDialog })));
+const SvgSourceEditor = lazy(() => import("./components/SvgSourceEditor").then(module => ({ default: module.SvgSourceEditor })));
+const PresentationView = lazy(() => import("./components/PresentationView").then(module => ({ default: module.PresentationView })));
+const ImageGallery = lazy(() => import("./components/ImageGallery").then(module => ({ default: module.ImageGallery })));
+const DocumentToc = lazy(() => import("./components/DocumentToc").then(module => ({ default: module.DocumentToc })));
+const DocumentSidePanel = lazy(() => import("./components/DocumentSidePanel").then(module => ({ default: module.DocumentSidePanel })));
+const DesktopHtmlExport = lazy(() => import("./components/DesktopHtmlExport").then(module => ({ default: module.DesktopHtmlExport })));
+const ShortcutHelpModal = lazy(() => import("./components/ShortcutHelpModal").then(module => ({ default: module.ShortcutHelpModal })));
+const CropOverlay = lazy(() => import("./components/CropOverlay").then(module => ({ default: module.CropOverlay })));
+const DiagnosticsPanel = lazy(() => import("./components/DiagnosticsPanel").then(module => ({ default: module.DiagnosticsPanel })));
 const EditingTestReport = lazy(() => import("./components/EditingTestReport").then((module) => ({ default: module.EditingTestReport })));
 
 interface PreviewContextState {
@@ -152,6 +162,8 @@ export function App() {
   const [mermaidStatus, setMermaidStatus] = useState(getMermaidStatus);
   const [imageBackups, setImageBackups] = useState<Record<string, boolean>>({});
   const {
+    liteMode,
+    updateLiteMode,
     theme,
     zoom,
     documentViewModes,
@@ -354,6 +366,7 @@ export function App() {
     frame = window.requestAnimationFrame(focusEditor);
     return () => window.cancelAnimationFrame(frame);
   }, [activeTab?.id, activeTab?.untitled, editorMode]);
+  useEffect(() => { if (liteMode) { setCodexOpen(false); setDocumentDiff(null); setAnnotationTarget(null); } }, [liteMode]);
   const activeMarkdownContent = activeTab?.draft ?? "";
   const previewContent = useDeferredValue(activeMarkdownContent);
   const isHeavyMarkdown = Boolean(activeTab?.document?.kind === "markdown" && (activeTab.document.size_bytes ?? activeMarkdownContent.length) >= 100 * 1024);
@@ -420,10 +433,10 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const next = activeTab?.document ? documentViewModes[activeTab.document.path] ?? "auto" : "auto";
+    const next = markdownDocument && !liteMode && activeTab?.document ? documentViewModes[activeTab.document.path] ?? "auto" : "auto";
     viewModeRef.current = next;
     setViewMode(next);
-  }, [activeTab?.document?.path, documentViewModes]);
+  }, [activeTab?.document?.path, documentViewModes, liteMode]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -438,9 +451,9 @@ export function App() {
   }, [activeTab?.document, updateZoom, viewMode]);
 
   const imageOccurrenceGroups = useMemo(() => {
-    if (!activeTab?.document || activeSharePoint || viewMode === "presentation") return [];
+    if (!activeTab?.document || !markdownDocument || liteMode || activeSharePoint || viewMode === "presentation") return [];
     return groupImageOccurrences(collectImageOccurrences(previewContent, activeTab.document.base_dir));
-  }, [activeSharePoint, activeTab?.document, previewContent, viewMode]);
+  }, [activeSharePoint, activeTab?.document, previewContent, viewMode, liteMode]);
   const imageGalleryItems = useMemo<ImageGalleryItem[]>(() => {
     const baseDir = activeTab?.document?.base_dir;
     if (!baseDir) return [];
@@ -537,13 +550,13 @@ export function App() {
   const search = useSearch(markdownRef, `${windowLabel}-${tabsState.activeId ?? "empty"}`, updateSearchExpandedIds, searchRefreshKey, previewContent);
   const { cropTarget, startCrop, cancelCrop } = useCropEditor();
   useEffect(() => {
-    if (!activeTab?.document || !markdownDocument || activeTab.untitled || activeSharePoint) { setDiagnostics([]); return; }
+    if (liteMode || !activeTab?.document || !markdownDocument || activeTab.untitled || activeSharePoint) { setDiagnostics([]); return; }
     let disposed = false;
     void diagnoseDocument(activeTab.document.path).then((items) => { if (!disposed) setDiagnostics(items); }).catch((error) => {
       if (!disposed) setDiagnostics([{ severity: "warning", kind: "診断", line: 1, reference: activeTab.document!.path, message: `診断を完了できません: ${String(error)}` }]);
     });
     return () => { disposed = true; };
-  }, [activeSharePoint, activeTab?.document?.path, activeTab?.generation, activeTab?.untitled, diagnosticsRefresh]);
+  }, [activeSharePoint, activeTab?.document?.path, activeTab?.generation, activeTab?.untitled, diagnosticsRefresh, liteMode]);
   const restoringSearchFor = useRef<string | null>(null);
 
   useLayoutEffect(() => {
@@ -650,7 +663,7 @@ export function App() {
   }, [tabsState.tabs, loadTab, authenticationReady, authenticationError]);
 
   const diagnosticWatchTargets = useDocumentWatchTargets({
-    tabs: tabsState.tabs, autoReload, windowLabel, diffPath: documentDiff?.path,
+    tabs: tabsState.tabs, autoReload, liteMode, windowLabel, diffPath: documentDiff?.path,
   });
 
   useEffect(() => {
@@ -1051,35 +1064,12 @@ export function App() {
     return true;
   }, []);
 
-  const saveStandaloneDrawio = useCallback(async (id: string, content: string): Promise<boolean> => {
+  const stageStandaloneDocument = useCallback(async (id: string, content: string): Promise<boolean> => {
     const tab = tabsStateRef.current.tabs.find((candidate) => candidate.id === id);
-    if (!tab?.document || tab.document.kind !== "drawio") return false;
-    const identity = localPathIdentity(tab.document.path);
-    const selfSaveUntil = Date.now() + 2000;
-    recentSelfSaves.current.set(identity, selfSaveUntil);
-    window.setTimeout(() => {
-      if (recentSelfSaves.current.get(identity) === selfSaveUntil) recentSelfSaves.current.delete(identity);
-    }, 2100);
-    try {
-      const result = await saveMarkdown({
-        path: tab.document.path,
-        content,
-        expectedRevision: tab.document.revision,
-        stagedAssetIds: [],
-      });
-      if (result.status === "conflict") {
-        recentSelfSaves.current.delete(identity);
-        dispatch({ type: "EXTERNAL_CHANGED", id, changed: true });
-        throw new Error("保存先のdraw.ioファイルが更新されています。再読込してから編集してください。");
-      }
-      dispatch({ type: "SAVED", id, document: result.document });
-      setToast({ id: String(Date.now()), message: `${result.document.path} を保存しました`, type: "success" });
-      return true;
-    } catch (error) {
-      recentSelfSaves.current.delete(identity);
-      setToast({ id: String(Date.now()), message: `draw.ioの保存に失敗しました: ${String(error)}`, type: "error" });
-      throw error;
-    }
+    if (!tab?.document || tab.document.kind === "markdown") return false;
+    if (tab.saving) return false;
+    dispatch({ type: "DRAFT_CHANGED", id, content: standaloneEditedContent(tab.document.content, content) });
+    return true;
   }, []);
 
   const jumpToSearchResult = useCallback((index: number) => {
@@ -2223,6 +2213,8 @@ export function App() {
   const scopedMarkdownStyle = scopeMarkdownStyleCss(markdownStyleCss) ?? "";
 
   return (
+    <Suspense fallback={<div role="status">画面を読み込んでいます…</div>}>
+    <BrowserCapabilitiesContext.Provider value={{ ...desktopBrowserCapabilities, canUseCodexActions: !liteMode }}>
     <DocumentSaveContext.Provider value={async () => {
       const id = activeTab?.id;
       if (!id || id !== tabsStateRef.current.activeId) return false;
@@ -2237,7 +2229,7 @@ export function App() {
         <div className="control-group document-actions">
           <NewDocumentMenu disabled={printing} onNew={extension => { focusNewDocumentRef.current = true; dispatch({ type: "NEW_DOCUMENT", extension }); }} />
           <button type="button" title="開く（Ctrl+O）" aria-keyshortcuts="Control+O" disabled={printing} onClick={() => void openDocument()}>開く</button>
-          {markdownDocument && <><button data-ui-command="document.print" type="button" title="印刷／PDF（Ctrl+P）" aria-keyshortcuts="Control+P" disabled={!activeTab?.document || printing || editorMode === "edit"} onClick={() => void printDocument()}>印刷</button>
+          {markdownDocument && !liteMode && <><button data-ui-command="document.print" type="button" title="印刷／PDF（Ctrl+P）" aria-keyshortcuts="Control+P" disabled={!activeTab?.document || printing || editorMode === "edit"} onClick={() => void printDocument()}>印刷</button>
           <DesktopHtmlExport disabled={!activeTab?.document || printing} getSnapshot={() => activeTab?.document ? { document: activeTab.document, content: activeMarkdownContent, theme: theme === "system" ? document.documentElement.dataset.theme ?? "light" : theme, css: markdownStyleCss, assets: activeTab.pendingAssets ?? [] } : null} />
           <DiagnosticsPanel items={diagnostics} isOpen={diagnosticsOpen} onOpenChange={setDiagnosticsOpen} onSelect={jumpToDiagnostic} />
           </>}
@@ -2245,7 +2237,7 @@ export function App() {
           <button data-ui-command="document.save" type="button" title="保存（Ctrl+S）" aria-keyshortcuts="Control+S" disabled={!activeTab?.dirty || activeTab.saving} onClick={() => activeTab && void saveTab(activeTab.id)}>{activeTab?.saving ? "保存中…" : "保存"}</button>
         </div>
         {markdownDocument && <div className="control-group editor-mode-controls" aria-label="編集画面">
-          <WorkspaceViewControls interactionMode={interactionMode} onInteractionModeChange={setInteractionMode} betweenPreviewAndDirection={<button data-ui-command="document.diff" type="button" className={`document-action-button${documentDiff !== null ? " is-active" : ""}`} aria-pressed={documentDiff !== null} disabled={!canEditActive || activeTab?.untitled} onClick={() => void toggleDocumentDiff()}>差分</button>} code={editorMode !== "preview"} preview={editorMode === "edit" ? "off" : editorMode === "split" ? "preview" : previewMode} direction={splitDirection} disabled={!canEditActive} onDirectionChange={setSplitDirection} onChange={(code, preview) => { setPreviewMode(preview); changeEditorMode(preview === "off" ? "edit" : code ? "split" : "preview"); }} />
+          <WorkspaceViewControls interactionMode={interactionMode} onInteractionModeChange={setInteractionMode} betweenPreviewAndDirection={!liteMode && <button data-ui-command="document.diff" type="button" className={`document-action-button${documentDiff !== null ? " is-active" : ""}`} aria-pressed={documentDiff !== null} disabled={!canEditActive || activeTab?.untitled} onClick={() => void toggleDocumentDiff()}>差分</button>} code={editorMode !== "preview"} preview={editorMode === "edit" ? "off" : editorMode === "split" ? "preview" : previewMode} direction={splitDirection} disabled={!canEditActive} onDirectionChange={setSplitDirection} onChange={(code, preview) => { setPreviewMode(preview); changeEditorMode(preview === "off" ? "edit" : code ? "split" : "preview"); }} />
         </div>
         }<ExternalActions
           apps={activeSharePoint ? [] : externalApps.filter((app) => app.target === "document")}
@@ -2257,14 +2249,15 @@ export function App() {
           }}
         />
         {autoReload === "manual" && activeTab?.externalChanged && <button type="button" className="pending-reload" onClick={reload}>変更あり: 再読込</button>}
-        <button ref={codexButtonRef} className="codex-toolbar-action" type="button" disabled={printing} aria-expanded={codexOpen} onClick={() => {
+        <label className="lite-mode-toggle"><input type="checkbox" checked={liteMode} onChange={event => updateLiteMode(event.target.checked)} />ライトモード</label>
+        {!liteMode && <button ref={codexButtonRef} className="codex-toolbar-action" type="button" disabled={printing} aria-expanded={codexOpen} onClick={() => {
           setCodexOpen(!codexOpen);
-        }}>AI</button>
+        }}>AI</button>}
       </div>}
 
       <div className={`ai-document-layout${codexOpen && codexMaximized ? " ai-document-layout--maximized" : ""}`}>
       <div className={`document-workspace editor-workspace-${editorMode}`} data-direction={splitDirection}>
-      {documentDiff && activeTab?.document?.kind === "markdown" && documentSourceIdentity(documentDiff.path) === documentSourceIdentity(activeTab.path) ? <DocumentDiffWorkspace
+      {!liteMode && documentDiff && activeTab?.document?.kind === "markdown" && documentSourceIdentity(documentDiff.path) === documentSourceIdentity(activeTab.path) ? <DocumentDiffWorkspace
         key={activeTab.id}
         target={documentDiffTarget(activeTab, documentDiff.conflict)}
         history={{ store: editorHistoriesRef.current, key: `${activeTab.id}:${activeTab.editorResetSequence ?? 0}` }}
@@ -2276,12 +2269,12 @@ export function App() {
         onRefresh={() => void refreshTabStorage(activeTab.id, false)}
         saving={activeTab.saving}
       /> : <>
-      {markdownDocument && activeTab?.document && <DocumentSidePanel
+      {markdownDocument && (!liteMode || activeTab?.searchOpen) && activeTab?.document && <DocumentSidePanel
         activeTab={documentSidePanel}
         onTabChange={changeDocumentSidePanel}
         onClose={documentSidePanel === "search" ? closeSearch : closeDocumentSidePanel}
-        disabledTabs={viewMode === "presentation" ? ["images"] : []}
-        toc={<DocumentToc
+        disabledTabs={liteMode ? ["toc", "images"] : viewMode === "presentation" ? ["images"] : []}
+        toc={documentSidePanel === "toc" && !liteMode && <DocumentToc
           markdown={previewContent}
           isOpen
           embedded
@@ -2296,7 +2289,7 @@ export function App() {
             ? <SearchResults results={search.results} activeIndex={search.activeIndex} truncated={search.truncated} onSelect={search.setActiveIndex} onActivate={(result) => jumpToSearchResult(result.index)} />
             : <p className="document-side-panel__empty">{search.query ? "一致する結果はありません。" : "検索語を入力してください。"}</p>}
         </div>}
-        images={<ImageGallery
+        images={documentSidePanel === "images" && !liteMode && <ImageGallery
           items={imageGalleryItems}
           activeOccurrenceId={activeImageOccurrenceId ?? undefined}
           onJump={jumpToImageOccurrence}
@@ -2306,7 +2299,8 @@ export function App() {
         />}
       />}
       <div className={`document-panes editor-workspace-${editorMode}`} data-direction={splitDirection}>
-      {markdownDocument && canEditActive && activeTab?.document && <Suspense fallback={editorMode === "preview" ? null : <div className="markdown-editor-loading">エディターを読み込んでいます…</div>}>
+      {markdownDocument && liteMode && editorMode !== "preview" && activeTab && <PlainTextEditor label="Markdown本文" value={activeTab.draft} onChange={content => dispatch({ type: "DRAFT_CHANGED", id: activeTab.id, content })} />}
+      {markdownDocument && !liteMode && canEditActive && activeTab?.document && <Suspense fallback={editorMode === "preview" ? null : <div className="markdown-editor-loading">エディターを読み込んでいます…</div>}>
         <MarkdownEditor
           documentPath={activeTab.document.path}
           baseDir={activeTab.document.base_dir}
@@ -2357,7 +2351,7 @@ export function App() {
       </Suspense>}
       {(editorMode !== "edit" || !canEditActive) && <section className="preview-pane">
         {isHeavyMarkdown && !heavyPreviewReady && <div className="document-processing-status" role="status" aria-live="polite">重い文書を表示しています…画像とコードを順に処理中です。</div>}
-        {markdownDocument && activeTab?.kind !== "settings" && activeTab?.document && <div className="preview-panel-toolbar" aria-label="プレビューの操作">
+        {markdownDocument && !liteMode && activeTab?.kind !== "settings" && activeTab?.document && <div className="preview-panel-toolbar" aria-label="プレビューの操作">
           {viewMode !== "presentation" && <label className="preview-panel-toolbar__heading">見出し
             <select aria-label="見出しの表示" defaultValue="" onChange={(event) => {
               const value = event.target.value as "expand" | "collapse" | "h1" | "h2" | "h3" | "current" | "reset";
@@ -2421,6 +2415,9 @@ export function App() {
           </div>
         ) : activeTab?.document && activeTab.document.kind !== "markdown" ? (
           <StandaloneDocumentPreview
+            key={activeTab.id}
+            mode={activeTab.editorMode}
+            onModeChange={mode => dispatch({ type: "EDITOR_MODE", id: activeTab.id, mode })}
             document={{ ...activeTab.document, content: activeTab.draft }}
             imageVersions={imageVersions}
             contentRef={markdownRef}
@@ -2428,10 +2425,12 @@ export function App() {
             windowId={windowLabel}
             tabId={activeTab.id}
             onMediaOpen={openMediaPreview}
-            onDrawioSave={activeTab.document.kind === "drawio" ? (content) => saveStandaloneDrawio(activeTab.id, content) : undefined}
-            onTextChange={canEditActive && !printing && ["text", "csv", "tsv", "svg", "mermaid"].includes(activeTab.document.kind) ? (content) => { dispatch({ type: "DRAFT_CHANGED", id: activeTab.id, content }); } : undefined}
-            enableCodex={canEditActive && !printing}
+            onDrawioSave={canEditActive && !printing && !activeTab.saving && activeTab.document.kind === "drawio" ? content => stageStandaloneDocument(activeTab.id, content) : undefined}
+            onTextChange={canEditActive && !printing && !activeTab.saving ? content => stageStandaloneDocument(activeTab.id, content) : undefined}
+            enableCodex={canEditActive && !printing && !liteMode}
           />
+        ) : activeTab?.document && liteMode ? (
+          <div ref={markdownRef}><LiteMarkdownPreview document={activeTab.document} content={previewContent} theme={theme} windowId={windowLabel} tabId={activeTab.id} onOpenDocument={handleOpenDocument} onError={handlePreviewError} /></div>
         ) : activeTab?.document && viewMode === "presentation" ? (
           <PresentationView
            content={previewContent}
@@ -2546,7 +2545,7 @@ export function App() {
       </div>
       </>}
       </div>
-      {codexOpen && <CodexPanel
+      {!liteMode && codexOpen && <CodexPanel
         key={activeTab?.id ?? "none"}
         open={codexOpen}
         maximized={codexMaximized}
@@ -2586,7 +2585,7 @@ export function App() {
       />}
       </div>
 
-      {cropTarget && (
+      {!liteMode && cropTarget && (
         <CropOverlay
           target={cropTarget}
           onApply={handleCropApply}
@@ -2596,12 +2595,12 @@ export function App() {
           equalPadding={imageEqualPadding}
         />
       )}
-      {annotationTarget && <ImageEditingDialog
+      {!liteMode && annotationTarget && <ImageEditingDialog
         target={annotationTarget}
         onPaint={annotationTarget.storage === "external" && annotationTarget.fullPath ? async (target) => {
           if (!target.fullPath) throw new Error("画像パスがありません。");
           if (target.createNew) {
-            await createRenderedImage(target.fullPath, pngBytes(target.rawSrc));
+            await createRenderedImage(target.fullPath, (await import("./lib/rasterEditor2Host")).pngBytes(target.rawSrc));
             updateImageVersion(target.fullPath);
           }
           await openExternalApp({ executable: "mspaint.exe", args: ["${file}"], file: target.fullPath });
@@ -2681,7 +2680,7 @@ export function App() {
         onRestore={handleRestore}
         onClose={() => setToast(null)}
       />
-      {mediaPreview && <MediaPreviewModal
+      {!liteMode && mediaPreview && <MediaPreviewModal
         content={mediaPreview.content}
         headingTitle={mediaPreview.headingTitle}
         diagramSource={mediaPreview.diagramSource}
@@ -2738,7 +2737,7 @@ export function App() {
         onViewModeChange={changeViewMode}
         onOpenSettings={openSettings}
         onOpenShortcutHelp={() => setShortcutHelpOpen(true)}
-        onOpenEditingTests={() => setEditingTestReportOpen(true)}
+        onOpenEditingTests={liteMode ? undefined : () => setEditingTestReportOpen(true)}
         statusText={activeTab?.kind === "settings" ? "アプリケーション設定" : undefined}
         linkTarget={focusedLinkTarget ?? undefined}
       />
@@ -2767,6 +2766,8 @@ export function App() {
       />}
     </div>
     </DocumentSaveContext.Provider>
+    </BrowserCapabilitiesContext.Provider>
+    </Suspense>
   );
 }
 

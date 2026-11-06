@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import type { SharePointAssetEditContext } from "../hooks/useCropEditor";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { sanitizeSvgXml } from "../lib/svgSafety";
@@ -13,10 +14,12 @@ export function SvgSourceEditor({
   target,
   onSave,
   onCancel,
+  saveLabel = "SharePointへ保存",
 }: {
-  target: SvgSourceEditTarget;
+  target: Pick<SvgSourceEditTarget, "filename" | "svg">;
   onSave: (svg: string) => Promise<void>;
   onCancel: () => void;
+  saveLabel?: string;
 }) {
   const [source, setSource] = useState(target.svg);
   const [saving, setSaving] = useState(false);
@@ -43,11 +46,11 @@ export function SvgSourceEditor({
     }
   };
 
-  return <div ref={modalRef} className="svg-source-editor" role="dialog" aria-modal="true" tabIndex={-1} aria-label={`SVG編集: ${target.filename}`}>
+  return createPortal(<div ref={modalRef} className="svg-source-editor" role="dialog" aria-modal="true" tabIndex={-1} aria-label={`SVG編集: ${target.filename}`}>
     <header className="svg-source-editor__header">
       <strong>SVG編集: {target.filename}</strong>
       <div>
-        <button type="button" disabled={saving || !parsed.svg || source === target.svg} onClick={() => void save()}>{saving ? "保存中…" : "SharePointへ保存"}</button>
+        <button type="button" disabled={saving || !parsed.svg || source === target.svg} onClick={() => void save()}>{saving ? "反映中…" : saveLabel}</button>
         <button type="button" disabled={saving} onClick={onCancel}>閉じる</button>
       </div>
     </header>
@@ -63,5 +66,5 @@ export function SvgSourceEditor({
       </section>
     </div>
     {saveError && <p className="svg-source-editor__error" role="alert">{saveError}</p>}
-  </div>;
+  </div>, document.body);
 }
