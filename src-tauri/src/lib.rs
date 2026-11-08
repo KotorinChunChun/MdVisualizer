@@ -9,6 +9,8 @@ pub mod codex_image_edit;
 pub mod codex_candidates;
 pub mod commands;
 mod credential_store;
+#[cfg(debug_assertions)]
+mod document_cli;
 pub mod document_edit;
 pub mod errors;
 pub mod file_lock;
@@ -177,8 +179,16 @@ fn write_debug_application_state(
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).is_some_and(|arg| arg == "--document-cli") {
+        #[cfg(debug_assertions)]
+        std::process::exit(document_cli::run(&args[2..]));
+        #[cfg(not(debug_assertions))]
+        std::process::exit(2);
+    }
     if args.iter().any(|arg| arg == "--help") {
         println!("MdVisualizer [文書 ...] [--launch-origin standalone|host_manual] [--settings-dir フォルダー]\n常駐・自動起動には対応しません。");
+        #[cfg(debug_assertions)]
+        println!("{}", document_cli::HELP);
         return;
     }
     let options = match launch_options::LaunchOptions::parse(args.iter().skip(1).cloned()) {

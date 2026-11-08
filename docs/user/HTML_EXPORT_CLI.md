@@ -1,8 +1,6 @@
 # HTML出力CLI
 
-状態: 2026-09-13、ユーザー確認により独立CLIは完成。本体統合は未実装。[本体導入引継ぎ](/docs/developer/HTML_EXPORT_INTEGRATION.md)に確定仕様・API・統合時の検証項目をまとめています。
-
-Markdownを閲覧用の単一HTMLへ変換する独立CLIです。MdVisualizerアプリを起動せず実行できます。アプリのボタンにはまだ組み込んでいません。
+Markdownを閲覧用の単一HTMLへ変換する独立CLIです。MdVisualizerアプリを起動せず実行できます。デスクトップのHTML出力機能の契約は[HTML出力統合仕様](/docs/developer/HTML_EXPORT_INTEGRATION.md)を参照してください。
 
 本文と表はHTML、図はSVGまたはPNG、画像はData URLとして保存します。完成したHTMLは、元のMarkdown・画像フォルダー・JavaScript・ネット接続なしで通常のブラウザーから閲覧できます。既定のstaticモードには操作ボタンやスクリプトを含みません。interactiveモードでは小さな内蔵スクリプトでコピー・折り返し操作を追加し、目次から見出しへ移動できます。描画エンジンはどちらのモードにも含みません。
 
@@ -27,6 +25,53 @@ node .\scripts\export-html.mjs --help
 ```powershell
 Get-Content -Raw .\samples\html-export.md | node .\scripts\export-html.mjs - --base-dir .\samples --output .\preview.html --force
 ```
+
+## 隔離したMarkdownの編集保存とMermaid出力を確認する
+
+MdVisualizerリポジトリのルートで `cargo build --manifest-path .\src-tauri\Cargo.toml --locked` を実行し、デバッグEXEを用意します。既に使用中のEXEがある場合は、Cargoの `--target-dir` で別の出力先を指定し、下記の `$exe` をそのEXEへ向けます。HTML出力の依存関係は前節と同じです。
+
+デバッグEXEの `--document-cli read <Markdown>` は本文と `revision` をJSONで返します。`--document-cli save <Markdown> <revision> <UTF-8下書きファイル>` は、既存のローカルMarkdownへ下書き全体を反映します。保存先の文字コード・BOM・改行を通常の保存処理で引き継ぎます。外部更新と競合した場合は終了コード3、使い方の誤りは2、その他の失敗は1です。作業中のタブや設定から独立したファイル操作です。
+
+次のPowerShell例は、実行ごとに新しい検証フォルダーを作り、再読込した本文と、描画済みMermaid SVGのラベルを照合します。
+
+````powershell
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$exe = '.\src-tauri\target\debug\mdvisualizer.exe'
+$run = New-Item -ItemType Directory -Path (Join-Path $PWD ('dev/history/v0.0.19/logs/document-cli-' + [guid]::NewGuid().ToString('N')))
+$markdown = Join-Path $run.FullName '確認 用.md'
+$draft = Join-Path $run.FullName '下書き.txt'
+$html = Join-Path $run.FullName '確認.html'
+$source = @'
+# 保存前の見出し
+
+```mermaid
+flowchart LR
+  A[開始] --> B[保存前の図]
+```
+'@
+$source = [regex]::Replace($source, '\r?\n', "`r`n") + "`r`n"
+[IO.File]::WriteAllText($markdown, $source, [Text.UTF8Encoding]::new($true))
+$before = & $exe --document-cli read $markdown | ConvertFrom-Json
+$edited = $before.content.Replace('保存前の見出し', '編集後の見出し').Replace('保存前の図', '編集後の図')
+[IO.File]::WriteAllText($draft, $edited, [Text.UTF8Encoding]::new($false))
+$saved = & $exe --document-cli save $markdown $before.revision $draft | ConvertFrom-Json
+$reloaded = & $exe --document-cli read $markdown | ConvertFrom-Json
+if ($reloaded.content -cne $edited -or $reloaded.revision -ne $saved.revision -or $saved.revision -eq $before.revision) {
+    throw '再読込した本文またはrevisionが一致しません。'
+}
+node .\scripts\export-html.mjs $markdown --output $html --mode static --theme light
+$htmlText = [IO.File]::ReadAllText($html)
+$svgs = [regex]::Matches($htmlText, 'data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)') | ForEach-Object {
+    [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($_.Groups[1].Value))
+}
+if ($htmlText -match '<script\b' -or $htmlText -notmatch '編集後の見出し' -or !($svgs -match '編集後の図')) {
+    throw '編集後の見出しまたは描画済みMermaid SVGを確認できません。'
+}
+Get-Item -LiteralPath $html
+````
+
+読込・保存の別プロセス試験は `cargo test --manifest-path .\src-tauri\Cargo.toml --locked --test document_cli` で実行できます。UTF-8 BOMとCRLFの保持、古いrevisionでの保存拒否、不正なUTF-8下書きで元ファイルを保つことも確認します。
 
 ## オプション
 
