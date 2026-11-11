@@ -382,12 +382,20 @@ pub fn get_initial_files(
     window: WebviewWindow,
     state: State<'_, AppState>,
 ) -> Result<Vec<String>, String> {
-    state
+    get_initial_launch(window, state).map(|launch| launch.paths)
+}
+
+#[tauri::command]
+pub fn get_initial_launch(
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+) -> Result<crate::launch_options::WindowLaunch, String> {
+    Ok(state
         .initial_files
         .lock()
         .map_err(|_| "Initial file state is unavailable.".to_string())?
         .remove(window.label())
-        .map_or_else(|| Ok(Vec::new()), Ok)
+        .unwrap_or_default())
 }
 
 #[tauri::command]
@@ -396,6 +404,7 @@ pub async fn open_in_new_window(
     state: State<'_, AppState>,
     window: WebviewWindow,
     path: String,
+    lite_mode: Option<bool>,
 ) -> Result<(), String> {
     let remote = is_spmd_uri(&path);
     if remote {
@@ -411,13 +420,6 @@ pub async fn open_in_new_window(
         "viewer-{}-{sequence}",
         chrono::Utc::now().timestamp_millis()
     );
-    {
-        let mut initial_files = state
-            .initial_files
-            .lock()
-            .map_err(|_| "Initial file state is unavailable.".to_string())?;
-        initial_files.insert(label.clone(), vec![path]);
-    }
     let source = window_geometry(&window)?;
     let source_outer_width = window
         .outer_size()
@@ -445,6 +447,9 @@ pub async fn open_in_new_window(
     if let Some(directory) = &app_handle.state::<crate::launch_options::LaunchOptions>().settings_dir {
         builder = builder.data_directory(directory.join("WebView2"));
     }
+    state.initial_files.lock()
+        .map_err(|_| "Initial file state is unavailable.".to_string())?
+        .insert(label.clone(), crate::launch_options::WindowLaunch::new(vec![path], lite_mode.unwrap_or(false)));
     let created_window =
         match builder
             .title(crate::launch_options::WindowTitle::create(None))

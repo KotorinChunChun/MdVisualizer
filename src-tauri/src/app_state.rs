@@ -1,5 +1,6 @@
 use crate::asset_staging::AssetStagingManager;
 use crate::backup::BackupManager;
+use crate::launch_options::WindowLaunch;
 use crate::sharepoint::SharePointClient;
 use crate::watcher::FileWatcher;
 use serde::{Deserialize, Serialize};
@@ -48,7 +49,7 @@ pub struct DebugApplicationState {
 
 pub struct AppState {
     pub received_uri: crate::received_uri::ReceivedUriStore,
-    pub initial_files: Mutex<HashMap<String, Vec<String>>>,
+    pub initial_files: Mutex<HashMap<String, WindowLaunch>>,
     pub window_geometries: Mutex<HashMap<String, WindowGeometry>>,
     pub debug_windows: Mutex<HashMap<String, DebugWindowState>>,
     pub watcher: Mutex<Option<FileWatcher>>,
@@ -59,10 +60,10 @@ pub struct AppState {
 }
 
 impl AppState {
-    pub fn new(initial_files: Vec<String>) -> Result<Self, crate::errors::AppError> {
+    pub fn new(launch: WindowLaunch) -> Result<Self, crate::errors::AppError> {
         Ok(Self {
             received_uri: Default::default(),
-            initial_files: Mutex::new(HashMap::from([("main".to_string(), initial_files)])),
+            initial_files: Mutex::new(HashMap::from([("main".to_string(), launch)])),
             window_geometries: Mutex::new(HashMap::new()),
             debug_windows: Mutex::new(HashMap::new()),
             watcher: Mutex::new(None),

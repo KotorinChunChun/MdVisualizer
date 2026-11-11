@@ -1,6 +1,23 @@
 //! 管理用引数の値を文書として開かないための起動境界。
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use tauri::Manager;
+
+#[derive(Clone, Debug, Default, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WindowLaunch {
+    pub paths: Vec<String>,
+    pub lite_mode: bool,
+}
+
+impl WindowLaunch {
+    pub fn new(paths: Vec<String>, from_file_argument: bool) -> Self {
+        let lite_mode = from_file_argument
+            && matches!(paths.as_slice(), [path] if Path::new(path).is_absolute()
+                && Path::new(path).extension().and_then(|ext| ext.to_str())
+                    .is_some_and(|ext| ext.eq_ignore_ascii_case("md")));
+        Self { paths, lite_mode }
+    }
+}
 
 #[derive(Default, Clone, Debug, PartialEq, Eq)]
 pub struct LaunchOptions {
@@ -94,6 +111,21 @@ mod tests {
         assert_eq!(options.documents, ["文書.md"]);
         assert!(options.settings_dir.unwrap().is_absolute());
         assert_eq!(options.origin, "host_manual");
+    }
+    #[test]
+    fn lite_mode_applies_only_to_one_local_md_file_argument() {
+        let md = std::env::current_dir().unwrap().join("日本語 文書.MD").to_string_lossy().into_owned();
+        assert!(WindowLaunch::new(vec![md.clone()], true).lite_mode);
+        assert!(!WindowLaunch::new(vec![md.clone()], false).lite_mode);
+        assert!(!WindowLaunch::new(vec![md.clone(), md], true).lite_mode);
+        assert!(!WindowLaunch::new(vec![], true).lite_mode);
+        for path in ["spmd://contoso.sharepoint.com/Wiki/README.md", "https://example.com/README.md"] {
+            assert!(!WindowLaunch::new(vec![path.into()], true).lite_mode);
+        }
+        for name in ["README.markdown", "data.tsv", "diagram.svg"] {
+            let path = std::env::current_dir().unwrap().join(name);
+            assert!(!WindowLaunch::new(vec![path.to_string_lossy().into_owned()], true).lite_mode);
+        }
     }
     #[test]
     fn rejects_background_start_and_missing_or_invalid_values() {

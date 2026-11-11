@@ -77,4 +77,15 @@ describe("useApplicationSettings print migration", () => {
     expect(document.documentElement.style.getPropertyValue("--print-font-family")).toContain("system-ui");
     expect(result.current.documentViewModes).toEqual({});
   });
+
+  it("関連付け起動では設定読込の前からライトモードを使い、切替を保存しない", async () => {
+    const setToast = vi.fn();
+    const { result } = renderHook(() => useApplicationSettings(setToast, true));
+    expect(result.current.liteMode).toBe(true);
+    await waitFor(() => expect(mocks.loadMarkdownStyle).toHaveBeenCalled());
+    expect(result.current.liteMode).toBe(true);
+    act(() => result.current.updateLiteMode(false));
+    expect(result.current.liteMode).toBe(false);
+    expect(mocks.saveSettings.mock.calls.every(([settings]) => !("liteMode" in settings))).toBe(true);
+  });
 });

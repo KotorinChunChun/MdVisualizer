@@ -40,7 +40,8 @@ import { useTauriEvents } from "./hooks/useTauriEvents";
 import { useFileDrop } from "./hooks/useFileDrop";
 import { useApplicationSettings } from "./hooks/useApplicationSettings";
 import { useSharePointAuthentication } from "./hooks/useSharePointAuthentication";
-import { createMarkdown, deleteDocumentAsset, diagnoseDocument, discardStagedAssets, getInitialFiles, hasImageBackup, loadMarkdown, openContainingFolder, openExternalApp, openInEditor, openInNewWindow, readDocumentAsset, renameDocument, renameImageAndReferences, reportDebugWindowState, restoreImage, saveFoldState, saveMarkdown, saveSettings, saveSharePointAsset, stageClipboardImage, stageDocumentAsset, updateImageCaption, updateStagedTextAsset } from "./lib/commands";
+import { createMarkdown, deleteDocumentAsset, diagnoseDocument, discardStagedAssets, hasImageBackup, loadMarkdown, openContainingFolder, openExternalApp, openInEditor, openInNewWindow, readDocumentAsset, renameDocument, renameImageAndReferences, reportDebugWindowState, restoreImage, saveFoldState, saveMarkdown, saveSettings, saveSharePointAsset, stageClipboardImage, stageDocumentAsset, updateImageCaption, updateStagedTextAsset } from "./lib/commands";
+import { openSecondaryLaunch, type DesktopStartup } from "./lib/desktopLaunch";
 import { ToastState, type MarkdownLoadResult, type StagedDocumentAsset } from "./types/app";
 import { ClosedTabState, initialTabsState, tabsReducer, type EditorWorkspaceMode, type TabsAction } from "./state/tabsReducer";
 import { getMermaidStatus, subscribeMermaidStatus } from "./lib/mermaidStatus";
@@ -127,7 +128,9 @@ interface PreviewContextState {
   rowTsv: string;
 }
 
-export function App() {
+export function App({ startup }: { startup: DesktopStartup }) {
+  const firstDocument = useRef(startup.firstDocument);
+  const LitePreview = startup.litePreview ?? LiteMarkdownPreview;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const markdownRef = useRef<HTMLDivElement | null>(null);
   const editorRef = useRef<MarkdownEditorHandle | null>(null);
@@ -155,7 +158,9 @@ export function App() {
   const presentationSourceLines = useRef<Record<string, number>>({});
   const wasPresentationMode = useRef(false);
   const presentationRestorePending = useRef(false);
-  const [toast, setToast] = useState<ToastState | null>(null);
+  const [toast, setToast] = useState<ToastState | null>(() => startup.error
+    ? { id: "startup", message: startup.error, type: "error" }
+    : null);
   const [viewMode, setViewMode] = useState<ViewMode>("auto");
   const [searchExpandedIds, setSearchExpandedIds] = useState<string[]>([]);
   const [codeHighlightRevision, setCodeHighlightRevision] = useState(0);
@@ -189,7 +194,7 @@ export function App() {
     saveExternalAppSettings,
     reloadMarkdownStyle,
     openMarkdownStyleFile,
-  } = useApplicationSettings(setToast);
+  } = useApplicationSettings(setToast, startup.launch.liteMode);
 
   const {
     sharePointAuthPrompt,
@@ -292,7 +297,10 @@ export function App() {
   const [interactionMode, setInteractionMode] = useState<InteractionMode>("browse");
   const [splitDirection, setSplitDirection] = useState<SplitDirection>("auto");
   const visualEditing = interactionMode === "edit";
-  const [tabsState, reactDispatch] = useReducer(tabsReducer, initialTabsState);
+  const [tabsState, reactDispatch] = useReducer(tabsReducer, startup.launch.paths, paths =>
+    paths.reduce((state, path) => tabsReducer(state, sharePointLaunchNeedsSettings(path)
+      ? { type: "OPEN_SETTINGS" }
+      : { type: "OPEN", path }), initialTabsState));
   const editorHistoryKeys = tabsState.tabs.filter(tab => tab.kind !== "settings").map(tab => `${tab.id}:${tab.editorResetSequence ?? 0}`).join("\0");
   useEffect(() => {
     const alive = new Set(editorHistoryKeys.split("\0"));
@@ -612,6 +620,7 @@ export function App() {
   }, [activeTab?.id, activeTab?.generation, activeTab?.loading]);
 
   useEffect(() => {
+    if (liteMode) return;
     const paths = activeTab?.document?.image_paths ?? [];
     if (paths.length === 0) return;
     let disposed = false;
@@ -624,14 +633,18 @@ export function App() {
         // their own operations and should not interrupt document viewing.
       });
     return () => { disposed = true; };
-  }, [activeTab?.id, activeTab?.document?.image_paths]);
+  }, [activeTab?.id, activeTab?.document?.image_paths, liteMode]);
 
   const loadTab = useCallback(async (id: string, path: string, generation: number) => {
     const loadKey = `${id}:${generation}`;
     if (inFlightLoads.current.has(loadKey)) return;
     inFlightLoads.current.add(loadKey);
     try {
-      const document = await loadMarkdown(path);
+      const initial = firstDocument.current?.path === path ? firstDocument.current : undefined;
+      if (initial) firstDocument.current = undefined;
+      const result = initial ? await initial.result : { document: await loadMarkdown(path) };
+      if ("error" in result) throw result.error;
+      const { document } = result;
       const current = tabsStateRef.current.tabs.find((tab) => tab.id === id);
       const discardedAssets = current?.generation === generation && !current.saving
         && (current.changeSequence ?? 0) === (current.reloadSequence ?? 0) ? current.pendingAssets ?? [] : [];
@@ -644,13 +657,6 @@ export function App() {
       inFlightLoads.current.delete(loadKey);
     }
   }, [dismissAuthentication]);
-
-  useEffect(() => {
-    void (async () => {
-      const paths = await getInitialFiles();
-      paths.forEach((path) => dispatch(sharePointLaunchNeedsSettings(path) ? { type: "OPEN_SETTINGS" } : { type: "OPEN", path }));
-    })();
-  }, []);
 
   useEffect(() => {
     for (const tab of tabsState.tabs) {
@@ -670,9 +676,9 @@ export function App() {
     let unlisten: (() => void) | undefined;
     let disposed = false;
     void listenForSecondaryLaunches((event) => {
-      for (const path of event.payload) {
+      for (const path of event.payload.paths) {
         if (sharePointLaunchNeedsSettings(path)) { dispatch({ type: "OPEN_SETTINGS" }); continue; }
-        void openInNewWindow(path).catch((error) => setToast({ id: String(Date.now()), message: String(error), type: "error" }));
+        void openSecondaryLaunch(path, event.payload.liteMode).catch((error) => setToast({ id: String(Date.now()), message: String(error), type: "error" }));
       }
     }).then((dispose) => {
       if (disposed) dispose();
@@ -2430,7 +2436,7 @@ export function App() {
             enableCodex={canEditActive && !printing && !liteMode}
           />
         ) : activeTab?.document && liteMode ? (
-          <div ref={markdownRef}><LiteMarkdownPreview document={activeTab.document} content={previewContent} theme={theme} windowId={windowLabel} tabId={activeTab.id} onOpenDocument={handleOpenDocument} onError={handlePreviewError} /></div>
+          <div ref={markdownRef}><LitePreview document={activeTab.document} content={previewContent} theme={theme} windowId={windowLabel} tabId={activeTab.id} onOpenDocument={handleOpenDocument} onError={handlePreviewError} /></div>
         ) : activeTab?.document && viewMode === "presentation" ? (
           <PresentationView
            content={previewContent}

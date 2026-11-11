@@ -47,7 +47,7 @@ pub use external::{
     PowerShellRunResult, RunPowerShellRequest,
 };
 pub use window_settings::{
-    get_initial_files, load_markdown_style, load_settings, load_settings_status,
+    get_initial_files, get_initial_launch, load_markdown_style, load_settings, load_settings_status,
     open_in_new_window, open_markdown_style, restore_saved_window_geometry, save_fold_state,
     save_markdown_style, save_settings, save_window_geometry, update_external_app_settings,
     window_geometry,

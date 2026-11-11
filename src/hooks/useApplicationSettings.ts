@@ -27,8 +27,9 @@ import {
 
 export type AutoReloadSetting = "on" | "off" | "manual";
 
-export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastState | null>>) {
-  const [liteMode, setLiteMode] = useState(false);
+export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastState | null>>, startInLiteMode = false) {
+  const [liteMode, setLiteMode] = useState(startInLiteMode);
+  const liteModeChanged = useRef(false);
   const [theme, setTheme] = useState("system");
   const [zoom, setZoom] = useState(100);
   const [documentViewModes, setDocumentViewModes] = useState<Record<string, ViewMode>>({});
@@ -71,9 +72,11 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
   }, [setToast]);
 
   const updateLiteMode = useCallback((enabled: boolean) => {
+    liteModeChanged.current = true;
     setLiteMode(enabled);
+    if (startInLiteMode) return;
     void saveSettings({ liteMode: enabled }).catch(error => setToast({ id: crypto.randomUUID(), message: `ライトモード設定を保存できません: ${String(error)}`, type: "error" }));
-  }, [setToast]);
+  }, [setToast, startInLiteMode]);
 
   const updateTheme = useCallback((value: string) => {
     if (themeRef.current === value) return;
@@ -118,7 +121,7 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
 
   useEffect(() => {
     void loadSettingsStatus().then(({ settings, recoveredFiles }) => {
-      setLiteMode(settings.liteMode === true);
+      if (!startInLiteMode && !liteModeChanged.current) setLiteMode(settings.liteMode === true);
       if (typeof settings.theme === "string") {
         themeRef.current = settings.theme;
         setTheme(settings.theme);
@@ -202,7 +205,7 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
     }).catch((error) => {
       setToast({ id: String(Date.now()), message: `設定の読込に失敗しました: ${String(error)}`, type: "error" });
     });
-  }, [acceptMarkdownStyleFile, setToast]);
+  }, [acceptMarkdownStyleFile, setToast, startInLiteMode]);
 
   useEffect(() => {
     if (!markdownStylePath) return;

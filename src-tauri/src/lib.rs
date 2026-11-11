@@ -200,7 +200,8 @@ pub fn run() {
         &std::env::current_dir().expect("Could not determine the current directory"),
     );
 
-    let state = AppState::new(initial_files).expect("Failed to initialize AppState");
+    let launch = launch_options::WindowLaunch::new(initial_files, options.origin == "standalone");
+    let state = AppState::new(launch).expect("Failed to initialize AppState");
     state.received_uri.arguments(&options.documents, "起動引数");
     let mut context = tauri::generate_context!();
     if let Some(key) = options.isolation_key() {
@@ -227,8 +228,9 @@ pub fn run() {
                 let _ = app.emit("sharepoint-uri-received", received);
             }
             let files = document_launch_arguments(options.documents, Path::new(&cwd));
+            let launch = launch_options::WindowLaunch::new(files, options.origin == "standalone");
             let _ = management::show(app);
-            if !files.is_empty() {
+            if !launch.paths.is_empty() {
                 let labels = app.webview_windows().into_keys();
                 if let Some(label) = launch_owner_label(labels) {
                     // Emitter::emit is app-wide even when called on a
@@ -243,7 +245,7 @@ pub fn run() {
                     let _ = window.emit_to(
                         EventTarget::webview_window(label),
                         "open-markdown-in-new-window",
-                        files,
+                        launch,
                     );
                 }
             }
@@ -369,6 +371,7 @@ pub fn run() {
             update_external_app_settings,
             save_fold_state,
             get_initial_files,
+            get_initial_launch,
             open_in_new_window,
             load_markdown,
             create_markdown,
