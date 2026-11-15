@@ -39,14 +39,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2231,
+        "sourceLine": 2271,
         "sourceColumn": 11,
         "ordinal": 1
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2231,
+        "line": 2271,
         "column": 11
       },
       "interactions": [
@@ -91,14 +91,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2232,
+        "sourceLine": 2272,
         "sourceColumn": 47,
         "ordinal": 2
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2232,
+        "line": 2272,
         "column": 47
       },
       "interactions": [
@@ -143,14 +143,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2236,
+        "sourceLine": 2276,
         "sourceColumn": 11,
         "ordinal": 3
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2236,
+        "line": 2276,
         "column": 11
       },
       "interactions": [
@@ -195,14 +195,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2237,
+        "sourceLine": 2277,
         "sourceColumn": 11,
         "ordinal": 4
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2237,
+        "line": 2277,
         "column": 11
       },
       "interactions": [
@@ -247,14 +247,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2240,
+        "sourceLine": 2280,
         "sourceColumn": 154,
         "ordinal": 5
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2240,
+        "line": 2280,
         "column": 154
       },
       "interactions": [
@@ -299,14 +299,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2251,
+        "sourceLine": 2291,
         "sourceColumn": 67,
         "ordinal": 6
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2251,
+        "line": 2291,
         "column": 67
       },
       "interactions": [
@@ -351,14 +351,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2252,
+        "sourceLine": 2292,
         "sourceColumn": 45,
         "ordinal": 7
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2252,
+        "line": 2292,
         "column": 45
       },
       "interactions": [
@@ -403,14 +403,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2253,
+        "sourceLine": 2293,
         "sourceColumn": 23,
         "ordinal": 8
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2253,
+        "line": 2293,
         "column": 23
       },
       "interactions": [
@@ -455,14 +455,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2356,
+        "sourceLine": 2399,
         "sourceColumn": 13,
         "ordinal": 9
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2356,
+        "line": 2399,
         "column": 13
       },
       "interactions": [
@@ -507,14 +507,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2361,
+        "sourceLine": 2404,
         "sourceColumn": 15,
         "ordinal": 10
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2361,
+        "line": 2404,
         "column": 15
       },
       "interactions": [],
@@ -557,14 +557,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2361,
+        "sourceLine": 2404,
         "sourceColumn": 55,
         "ordinal": 11
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2361,
+        "line": 2404,
         "column": 55
       },
       "interactions": [],
@@ -607,14 +607,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2361,
+        "sourceLine": 2404,
         "sourceColumn": 92,
         "ordinal": 12
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2361,
+        "line": 2404,
         "column": 92
       },
       "interactions": [],
@@ -657,14 +657,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2361,
+        "sourceLine": 2404,
         "sourceColumn": 134,
         "ordinal": 13
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2361,
+        "line": 2404,
         "column": 134
       },
       "interactions": [],
@@ -707,14 +707,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2361,
+        "sourceLine": 2404,
         "sourceColumn": 168,
         "ordinal": 14
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2361,
+        "line": 2404,
         "column": 168
       },
       "interactions": [],
@@ -757,14 +757,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2361,
+        "sourceLine": 2404,
         "sourceColumn": 202,
         "ordinal": 15
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2361,
+        "line": 2404,
         "column": 202
       },
       "interactions": [],
@@ -807,14 +807,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2361,
+        "sourceLine": 2404,
         "sourceColumn": 236,
         "ordinal": 16
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2361,
+        "line": 2404,
         "column": 236
       },
       "interactions": [],
@@ -857,14 +857,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2361,
+        "sourceLine": 2404,
         "sourceColumn": 281,
         "ordinal": 17
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2361,
+        "line": 2404,
         "column": 281
       },
       "interactions": [],
@@ -907,14 +907,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2365,
+        "sourceLine": 2408,
         "sourceColumn": 13,
         "ordinal": 18
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2365,
+        "line": 2408,
         "column": 13
       },
       "interactions": [
@@ -959,14 +959,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2366,
+        "sourceLine": 2409,
         "sourceColumn": 41,
         "ordinal": 19
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2366,
+        "line": 2409,
         "column": 41
       },
       "interactions": [],
@@ -1009,14 +1009,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2366,
+        "sourceLine": 2409,
         "sourceColumn": 74,
         "ordinal": 20
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2366,
+        "line": 2409,
         "column": 74
       },
       "interactions": [],
@@ -1059,14 +1059,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2366,
+        "sourceLine": 2409,
         "sourceColumn": 114,
         "ordinal": 21
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2366,
+        "line": 2409,
         "column": 114
       },
       "interactions": [],
@@ -1109,14 +1109,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2367,
+        "sourceLine": 2410,
         "sourceColumn": 39,
         "ordinal": 22
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2367,
+        "line": 2410,
         "column": 39
       },
       "interactions": [],
@@ -1159,14 +1159,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2367,
+        "sourceLine": 2410,
         "sourceColumn": 81,
         "ordinal": 23
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2367,
+        "line": 2410,
         "column": 81
       },
       "interactions": [],
@@ -41135,27 +41135,27 @@
       "controlKind": "input",
       "tag": "input",
       "role": null,
-      "displayName": "{{!embedded && <button type=\"button\" onClick={onClose} aria-label=\"検索を閉じる\">×</button>}}",
-      "labelKind": "dynamic",
-      "labelExpression": "{{!embedded && <button type=\"button\" onClick={onClose} aria-label=\"検索を閉じる\">×</button>}}",
+      "displayName": "検索キーワードを入力",
+      "labelKind": "static",
+      "labelExpression": null,
       "orderScope": {
         "component": "SearchBar",
         "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "sourceLine": 9,
-        "sourceColumn": 7,
+        "sourceLine": 26,
+        "sourceColumn": 17,
         "ordinal": 1
       },
       "source": {
         "kind": "shared",
         "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "line": 9,
-        "column": 7
+        "line": 26,
+        "column": 17
       },
       "interactions": [
         "onChange",
         "onKeyDown"
       ],
-      "signature": "sha256:cab0acd236caa9b7cc0bedc8381c4017bdd671e32daa2ccf398463be7187cbde",
+      "signature": "sha256:876d451c31bb7de099dbeffcd854dfba2643f2f575eb464d2234d66b81517b91",
       "targetSourcePresence": {
         "desktop": "shared-source",
         "html": "shared-source",
@@ -41170,15 +41170,15 @@
         "php": "共通正本",
         "spfx": "共有部品:ホストでの使用条件確認"
       },
-      "nameCheck": "要実画面確認:動的表示/子要素",
+      "nameCheck": "静的照合",
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
         "groupId": "UI204",
-        "name": "共通／SearchBar／検索ツールバー",
+        "name": "共通／SearchBar／SearchBarの操作領域",
         "order": 1,
         "number": "UI204-01",
-        "basis": "コンテナー内のソース順（条件付き項目も含む）"
+        "basis": "定義順（実表示順は要確認）"
       }
     },
     {
@@ -41193,20 +41193,20 @@
       "orderScope": {
         "component": "SearchBar",
         "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "sourceLine": 10,
-        "sourceColumn": 14,
+        "sourceLine": 27,
+        "sourceColumn": 48,
         "ordinal": 2
       },
       "source": {
         "kind": "shared",
         "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "line": 10,
-        "column": 14
+        "line": 27,
+        "column": 48
       },
       "interactions": [
         "onChange"
       ],
-      "signature": "sha256:14abb76cc73fd4d61badfcf6001911294421eaf672286f04955949e7ceeaed72",
+      "signature": "sha256:96da84315577a413ee33ad917e9143c65a891d974af5664a266d4d56b93f2594",
       "targetSourcePresence": {
         "desktop": "shared-source",
         "html": "shared-source",
@@ -41226,10 +41226,10 @@
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
         "groupId": "UI204",
-        "name": "共通／SearchBar／検索ツールバー",
+        "name": "共通／SearchBar／SearchBarの操作領域",
         "order": 2,
         "number": "UI204-02",
-        "basis": "コンテナー内のソース順（条件付き項目も含む）"
+        "basis": "定義順（実表示順は要確認）"
       }
     },
     {
@@ -41244,20 +41244,20 @@
       "orderScope": {
         "component": "SearchBar",
         "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "sourceLine": 11,
-        "sourceColumn": 14,
+        "sourceLine": 28,
+        "sourceColumn": 46,
         "ordinal": 3
       },
       "source": {
         "kind": "shared",
         "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "line": 11,
-        "column": 14
+        "line": 28,
+        "column": 46
       },
       "interactions": [
         "onChange"
       ],
-      "signature": "sha256:1f2bde6654cd391936a8647f0de20639c5f92f9b4a56af211e6e74e958cbb32c",
+      "signature": "sha256:5277e951eea92a447e624e04798d8a043834a7bdd74c70c1363455a6ec3df52e",
       "targetSourcePresence": {
         "desktop": "shared-source",
         "html": "shared-source",
@@ -41277,10 +41277,10 @@
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
         "groupId": "UI204",
-        "name": "共通／SearchBar／検索ツールバー",
+        "name": "共通／SearchBar／SearchBarの操作領域",
         "order": 3,
         "number": "UI204-03",
-        "basis": "コンテナー内のソース順（条件付き項目も含む）"
+        "basis": "定義順（実表示順は要確認）"
       }
     },
     {
@@ -41295,15 +41295,15 @@
       "orderScope": {
         "component": "SearchBar",
         "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "sourceLine": 12,
-        "sourceColumn": 17,
+        "sourceLine": 29,
+        "sourceColumn": 35,
         "ordinal": 4
       },
       "source": {
         "kind": "shared",
         "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "line": 12,
-        "column": 17
+        "line": 29,
+        "column": 35
       },
       "interactions": [
         "onChange"
@@ -41328,10 +41328,10 @@
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
         "groupId": "UI204",
-        "name": "共通／SearchBar／検索ツールバー",
+        "name": "共通／SearchBar／SearchBarの操作領域",
         "order": 4,
         "number": "UI204-04",
-        "basis": "コンテナー内のソース順（条件付き項目も含む）"
+        "basis": "定義順（実表示順は要確認）"
       }
     },
     {
@@ -41346,15 +41346,15 @@
       "orderScope": {
         "component": "SearchBar",
         "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "sourceLine": 12,
-        "sourceColumn": 179,
+        "sourceLine": 29,
+        "sourceColumn": 197,
         "ordinal": 5
       },
       "source": {
         "kind": "shared",
         "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "line": 12,
-        "column": 179
+        "line": 29,
+        "column": 197
       },
       "interactions": [],
       "signature": "sha256:63e2de06abf45e4b1137e4a9b15ff4495a9c74b11428b2d00791f77927c46d92",
@@ -41395,20 +41395,20 @@
       "orderScope": {
         "component": "SearchBar",
         "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "sourceLine": 13,
-        "sourceColumn": 7,
+        "sourceLine": 31,
+        "sourceColumn": 5,
         "ordinal": 6
       },
       "source": {
         "kind": "shared",
         "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "line": 13,
-        "column": 7
+        "line": 31,
+        "column": 5
       },
       "interactions": [
         "onClick"
       ],
-      "signature": "sha256:4af39ba5c50e9400c7fe0a2e886027392914ef916fdcb0b97483333a659655ab",
+      "signature": "sha256:8cea7b0976ec48d948eac3f856fa4e4c7cdc0356c883f7360dbeae4980931b9b",
       "targetSourcePresence": {
         "desktop": "shared-source",
         "html": "shared-source",
@@ -41428,10 +41428,10 @@
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
         "groupId": "UI204",
-        "name": "共通／SearchBar／検索ツールバー",
+        "name": "共通／SearchBar／SearchBarの操作領域",
         "order": 5,
         "number": "UI204-05",
-        "basis": "コンテナー内のソース順（条件付き項目も含む）"
+        "basis": "定義順（実表示順は要確認）"
       }
     },
     {
@@ -41446,20 +41446,20 @@
       "orderScope": {
         "component": "SearchBar",
         "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "sourceLine": 14,
-        "sourceColumn": 7,
+        "sourceLine": 32,
+        "sourceColumn": 5,
         "ordinal": 7
       },
       "source": {
         "kind": "shared",
         "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "line": 14,
-        "column": 7
+        "line": 32,
+        "column": 5
       },
       "interactions": [
         "onClick"
       ],
-      "signature": "sha256:a5a027e2c6629be190cf4c086c93506b6a2045e729ed83033beaa0bbefcdb2fe",
+      "signature": "sha256:df8e0daeb80a83adc71ca2d9269c67a4021475b31d9b505ab54da9a97d96b84f",
       "targetSourcePresence": {
         "desktop": "shared-source",
         "html": "shared-source",
@@ -41479,10 +41479,10 @@
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
         "groupId": "UI204",
-        "name": "共通／SearchBar／検索ツールバー",
+        "name": "共通／SearchBar／SearchBarの操作領域",
         "order": 6,
         "number": "UI204-06",
-        "basis": "コンテナー内のソース順（条件付き項目も含む）"
+        "basis": "定義順（実表示順は要確認）"
       }
     },
     {
@@ -41497,15 +41497,15 @@
       "orderScope": {
         "component": "SearchBar",
         "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "sourceLine": 16,
-        "sourceColumn": 21,
+        "sourceLine": 34,
+        "sourceColumn": 23,
         "ordinal": 8
       },
       "source": {
         "kind": "shared",
         "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
-        "line": 16,
-        "column": 21
+        "line": 34,
+        "column": 23
       },
       "interactions": [
         "onClick"
@@ -41530,9 +41530,218 @@
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
         "groupId": "UI204",
-        "name": "共通／SearchBar／検索ツールバー",
+        "name": "共通／SearchBar／SearchBarの操作領域",
         "order": 7,
         "number": "UI204-07",
+        "basis": "定義順（実表示順は要確認）"
+      }
+    },
+    {
+      "id": "ui-52ea3dafb6e3",
+      "featureGroup": "components",
+      "controlKind": "input",
+      "tag": "input",
+      "role": null,
+      "displayName": "置換後のテキスト",
+      "labelKind": "static",
+      "labelExpression": null,
+      "orderScope": {
+        "component": "SearchBar",
+        "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
+        "sourceLine": 35,
+        "sourceColumn": 28,
+        "ordinal": 9
+      },
+      "source": {
+        "kind": "shared",
+        "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
+        "line": 35,
+        "column": 28
+      },
+      "interactions": [
+        "onChange",
+        "onKeyDown"
+      ],
+      "signature": "sha256:c0e9740d1bd7f0b68f304bc0924b9f084dff1f45f73be2adc71fcfe7eec73322",
+      "targetSourcePresence": {
+        "desktop": "shared-source",
+        "html": "shared-source",
+        "php": "shared-source",
+        "spfx": "shared-source"
+      },
+      "comparisonStatus": "unmapped",
+      "exclusionReason": null,
+      "hosts": {
+        "desktop": "実装: Markdown検索パネルから下書きを置換",
+        "html": "対象外: WebAppの検索は置換操作を渡さない",
+        "php": "対象外: WebAppの検索は置換操作を渡さない",
+        "spfx": "対象外: デスクトップの検索パネル置換"
+      },
+      "nameCheck": "静的照合",
+      "orderCheck": "共通ソース順序",
+      "designCheck": "共有CSS+ホスト上書きを別検査",
+      "evidence": "src/App.tsxのSearchBar replace、web-platform/apps/web/src/WebApp.tsxのSearchBar呼び出しを確認。",
+      "location": {
+        "groupId": "UI204",
+        "name": "共通／SearchBar／SearchBarの操作領域",
+        "order": 8,
+        "number": "UI204-08",
+        "basis": "定義順（実表示順は要確認）"
+      }
+    },
+    {
+      "id": "ui-6ae75d1f89dd",
+      "featureGroup": "components",
+      "controlKind": "button",
+      "tag": "button",
+      "role": null,
+      "displayName": "置換 {{replace.open ? \" ▴\" : \" ▾\"}}",
+      "labelKind": "dynamic",
+      "labelExpression": "置換 {{replace.open ? \" ▴\" : \" ▾\"}}",
+      "orderScope": {
+        "component": "SearchBar",
+        "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
+        "sourceLine": 44,
+        "sourceColumn": 23,
+        "ordinal": 10
+      },
+      "source": {
+        "kind": "shared",
+        "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
+        "line": 44,
+        "column": 23
+      },
+      "interactions": [
+        "onClick"
+      ],
+      "signature": "sha256:7fff837afcc7ccb2248e89b70ed126b11a599e66b7f391b3236945ec39502180",
+      "targetSourcePresence": {
+        "desktop": "shared-source",
+        "html": "shared-source",
+        "php": "shared-source",
+        "spfx": "shared-source"
+      },
+      "comparisonStatus": "unmapped",
+      "exclusionReason": null,
+      "hosts": {
+        "desktop": "実装: Markdown検索パネルから下書きを置換",
+        "html": "対象外: WebAppの検索は置換操作を渡さない",
+        "php": "対象外: WebAppの検索は置換操作を渡さない",
+        "spfx": "対象外: デスクトップの検索パネル置換"
+      },
+      "nameCheck": "要実画面確認:動的表示/子要素",
+      "orderCheck": "共通ソース順序",
+      "designCheck": "共有CSS+ホスト上書きを別検査",
+      "evidence": "src/App.tsxのSearchBar replace、web-platform/apps/web/src/WebApp.tsxのSearchBar呼び出しを確認。",
+      "location": {
+        "groupId": "UI206",
+        "name": "共通／SearchBar／search-bar__options",
+        "order": 1,
+        "number": "UI206-01",
+        "basis": "コンテナー内のソース順（条件付き項目も含む）"
+      }
+    },
+    {
+      "id": "ui-d77fe6b277b8",
+      "featureGroup": "components",
+      "controlKind": "button",
+      "tag": "button",
+      "role": null,
+      "displayName": "現在の一致を置換",
+      "labelKind": "static",
+      "labelExpression": null,
+      "orderScope": {
+        "component": "SearchBar",
+        "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
+        "sourceLine": 51,
+        "sourceColumn": 13,
+        "ordinal": 11
+      },
+      "source": {
+        "kind": "shared",
+        "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
+        "line": 51,
+        "column": 13
+      },
+      "interactions": [
+        "onClick"
+      ],
+      "signature": "sha256:8a3edcfcd914a458a4a1948fbed2e9a60c5d4989767dcb289bed229cb4a1bf78",
+      "targetSourcePresence": {
+        "desktop": "shared-source",
+        "html": "shared-source",
+        "php": "shared-source",
+        "spfx": "shared-source"
+      },
+      "comparisonStatus": "unmapped",
+      "exclusionReason": null,
+      "hosts": {
+        "desktop": "実装: Markdown検索パネルから下書きを置換",
+        "html": "対象外: WebAppの検索は置換操作を渡さない",
+        "php": "対象外: WebAppの検索は置換操作を渡さない",
+        "spfx": "対象外: デスクトップの検索パネル置換"
+      },
+      "nameCheck": "静的照合",
+      "orderCheck": "共通ソース順序",
+      "designCheck": "共有CSS+ホスト上書きを別検査",
+      "evidence": "src/App.tsxのSearchBar replace、web-platform/apps/web/src/WebApp.tsxのSearchBar呼び出しを確認。",
+      "location": {
+        "groupId": "UI207",
+        "name": "共通／SearchBar／search-bar__replace-actions",
+        "order": 1,
+        "number": "UI207-01",
+        "basis": "コンテナー内のソース順（条件付き項目も含む）"
+      }
+    },
+    {
+      "id": "ui-7d2e523fb9ea",
+      "featureGroup": "components",
+      "controlKind": "button",
+      "tag": "button",
+      "role": null,
+      "displayName": "すべて置換",
+      "labelKind": "static",
+      "labelExpression": null,
+      "orderScope": {
+        "component": "SearchBar",
+        "sourceFile": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
+        "sourceLine": 52,
+        "sourceColumn": 13,
+        "ordinal": 12
+      },
+      "source": {
+        "kind": "shared",
+        "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
+        "line": 52,
+        "column": 13
+      },
+      "interactions": [
+        "onClick"
+      ],
+      "signature": "sha256:698500b188e867c7e4fd5cbb56767588939721438a8cc884ecbd4a2421bb86fd",
+      "targetSourcePresence": {
+        "desktop": "shared-source",
+        "html": "shared-source",
+        "php": "shared-source",
+        "spfx": "shared-source"
+      },
+      "comparisonStatus": "unmapped",
+      "exclusionReason": null,
+      "hosts": {
+        "desktop": "実装: Markdown検索パネルから下書きを置換",
+        "html": "対象外: WebAppの検索は置換操作を渡さない",
+        "php": "対象外: WebAppの検索は置換操作を渡さない",
+        "spfx": "対象外: デスクトップの検索パネル置換"
+      },
+      "nameCheck": "静的照合",
+      "orderCheck": "共通ソース順序",
+      "designCheck": "共有CSS+ホスト上書きを別検査",
+      "evidence": "src/App.tsxのSearchBar replace、web-platform/apps/web/src/WebApp.tsxのSearchBar呼び出しを確認。",
+      "location": {
+        "groupId": "UI207",
+        "name": "共通／SearchBar／search-bar__replace-actions",
+        "order": 2,
+        "number": "UI207-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -41580,10 +41789,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI206",
+        "groupId": "UI208",
         "name": "共通／SearchResults／SearchResultsの操作領域",
         "order": 1,
-        "number": "UI206-01",
+        "number": "UI208-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -41632,10 +41841,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI206",
+        "groupId": "UI208",
         "name": "共通／SearchResults／SearchResultsの操作領域",
         "order": 2,
-        "number": "UI206-02",
+        "number": "UI208-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -41687,10 +41896,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI207",
+        "groupId": "UI209",
         "name": "共通／TableEditorDialog／TableEditorDialogの操作領域",
         "order": 1,
-        "number": "UI207-01",
+        "number": "UI209-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -41738,10 +41947,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI208",
+        "groupId": "UI210",
         "name": "共通／TableEditorDialog／table-editor-aggregate-menu",
         "order": 1,
-        "number": "UI208-01",
+        "number": "UI210-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -41787,10 +41996,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI208",
+        "groupId": "UI210",
         "name": "共通／TableEditorDialog／table-editor-aggregate-menu",
         "order": 2,
-        "number": "UI208-02",
+        "number": "UI210-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -41838,10 +42047,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI209",
+        "groupId": "UI211",
         "name": "共通／TableEditorDialog／集計を追加",
         "order": 1,
-        "number": "UI209-01",
+        "number": "UI211-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -41889,10 +42098,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI209",
+        "groupId": "UI211",
         "name": "共通／TableEditorDialog／集計を追加",
         "order": 2,
-        "number": "UI209-02",
+        "number": "UI211-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -41940,10 +42149,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 1,
-        "number": "UI210-01",
+        "number": "UI212-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -41991,10 +42200,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 2,
-        "number": "UI210-02",
+        "number": "UI212-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42042,10 +42251,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 3,
-        "number": "UI210-03",
+        "number": "UI212-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42094,10 +42303,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 4,
-        "number": "UI210-04",
+        "number": "UI212-04",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42145,10 +42354,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 5,
-        "number": "UI210-05",
+        "number": "UI212-05",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42196,10 +42405,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 6,
-        "number": "UI210-06",
+        "number": "UI212-06",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42247,10 +42456,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 7,
-        "number": "UI210-07",
+        "number": "UI212-07",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42298,10 +42507,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 8,
-        "number": "UI210-08",
+        "number": "UI212-08",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42349,10 +42558,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 9,
-        "number": "UI210-09",
+        "number": "UI212-09",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42400,10 +42609,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 10,
-        "number": "UI210-10",
+        "number": "UI212-10",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42451,10 +42660,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 11,
-        "number": "UI210-11",
+        "number": "UI212-11",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42503,10 +42712,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 12,
-        "number": "UI210-12",
+        "number": "UI212-12",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42554,10 +42763,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 13,
-        "number": "UI210-13",
+        "number": "UI212-13",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42605,10 +42814,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 14,
-        "number": "UI210-14",
+        "number": "UI212-14",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42656,10 +42865,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 15,
-        "number": "UI210-15",
+        "number": "UI212-15",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42708,10 +42917,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI210",
+        "groupId": "UI212",
         "name": "共通／TableEditorDialog／dialog",
         "order": 16,
-        "number": "UI210-16",
+        "number": "UI212-16",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42759,10 +42968,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI211",
+        "groupId": "UI213",
         "name": "共通／TableEditorDialog／表編集操作",
         "order": 1,
-        "number": "UI211-01",
+        "number": "UI213-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42810,10 +43019,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI211",
+        "groupId": "UI213",
         "name": "共通／TableEditorDialog／表編集操作",
         "order": 2,
-        "number": "UI211-02",
+        "number": "UI213-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42861,10 +43070,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI211",
+        "groupId": "UI213",
         "name": "共通／TableEditorDialog／表編集操作",
         "order": 3,
-        "number": "UI211-03",
+        "number": "UI213-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42912,10 +43121,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI211",
+        "groupId": "UI213",
         "name": "共通／TableEditorDialog／表編集操作",
         "order": 4,
-        "number": "UI211-04",
+        "number": "UI213-04",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -42963,10 +43172,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI211",
+        "groupId": "UI213",
         "name": "共通／TableEditorDialog／表編集操作",
         "order": 5,
-        "number": "UI211-05",
+        "number": "UI213-05",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43014,10 +43223,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI211",
+        "groupId": "UI213",
         "name": "共通／TableEditorDialog／表編集操作",
         "order": 6,
-        "number": "UI211-06",
+        "number": "UI213-06",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43065,10 +43274,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI211",
+        "groupId": "UI213",
         "name": "共通／TableEditorDialog／表編集操作",
         "order": 7,
-        "number": "UI211-07",
+        "number": "UI213-07",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43116,10 +43325,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI211",
+        "groupId": "UI213",
         "name": "共通／TableEditorDialog／表編集操作",
         "order": 8,
-        "number": "UI211-08",
+        "number": "UI213-08",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43165,10 +43374,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI207",
+        "groupId": "UI209",
         "name": "共通／TableEditorDialog／TableEditorDialogの操作領域",
         "order": 2,
-        "number": "UI207-02",
+        "number": "UI209-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -43216,10 +43425,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI207",
+        "groupId": "UI209",
         "name": "共通／TableEditorDialog／TableEditorDialogの操作領域",
         "order": 3,
-        "number": "UI207-03",
+        "number": "UI209-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -43267,10 +43476,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI207",
+        "groupId": "UI209",
         "name": "共通／TableEditorDialog／TableEditorDialogの操作領域",
         "order": 4,
-        "number": "UI207-04",
+        "number": "UI209-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -43318,10 +43527,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI212",
+        "groupId": "UI214",
         "name": "共通／WorkspaceViewControls／表示モード",
         "order": 1,
-        "number": "UI212-01",
+        "number": "UI214-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43369,10 +43578,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI212",
+        "groupId": "UI214",
         "name": "共通／WorkspaceViewControls／表示モード",
         "order": 2,
-        "number": "UI212-02",
+        "number": "UI214-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43420,10 +43629,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI212",
+        "groupId": "UI214",
         "name": "共通／WorkspaceViewControls／表示モード",
         "order": 3,
-        "number": "UI212-03",
+        "number": "UI214-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43471,10 +43680,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI213",
+        "groupId": "UI215",
         "name": "共通／WorkspaceViewControls／操作モード",
         "order": 1,
-        "number": "UI213-01",
+        "number": "UI215-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43522,10 +43731,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI213",
+        "groupId": "UI215",
         "name": "共通／WorkspaceViewControls／操作モード",
         "order": 2,
-        "number": "UI213-02",
+        "number": "UI215-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43573,10 +43782,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI214",
+        "groupId": "UI216",
         "name": "共通／WorkspaceViewControls／表示切替",
         "order": 1,
-        "number": "UI214-01",
+        "number": "UI216-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43622,10 +43831,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI215",
+        "groupId": "UI217",
         "name": "共通／WorkspaceViewControls／分割方向",
         "order": 1,
-        "number": "UI215-01",
+        "number": "UI217-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43671,10 +43880,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI215",
+        "groupId": "UI217",
         "name": "共通／WorkspaceViewControls／分割方向",
         "order": 2,
-        "number": "UI215-02",
+        "number": "UI217-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43720,10 +43929,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI215",
+        "groupId": "UI217",
         "name": "共通／WorkspaceViewControls／分割方向",
         "order": 3,
-        "number": "UI215-03",
+        "number": "UI217-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43772,10 +43981,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI216",
+        "groupId": "UI218",
         "name": "共通／CodexBlockMenu／CodexBlockMenuの操作領域",
         "order": 1,
-        "number": "UI216-01",
+        "number": "UI218-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -43823,10 +44032,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI216",
+        "groupId": "UI218",
         "name": "共通／CodexBlockMenu／CodexBlockMenuの操作領域",
         "order": 2,
-        "number": "UI216-02",
+        "number": "UI218-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -43874,10 +44083,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI217",
+        "groupId": "UI219",
         "name": "共通／CodexBlockMenu／AIブロック操作",
         "order": 1,
-        "number": "UI217-01",
+        "number": "UI219-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43925,10 +44134,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI217",
+        "groupId": "UI219",
         "name": "共通／CodexBlockMenu／AIブロック操作",
         "order": 2,
-        "number": "UI217-02",
+        "number": "UI219-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -43976,10 +44185,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI217",
+        "groupId": "UI219",
         "name": "共通／CodexBlockMenu／AIブロック操作",
         "order": 3,
-        "number": "UI217-03",
+        "number": "UI219-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44027,10 +44236,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI217",
+        "groupId": "UI219",
         "name": "共通／CodexBlockMenu／AIブロック操作",
         "order": 4,
-        "number": "UI217-04",
+        "number": "UI219-04",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44078,10 +44287,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI218",
+        "groupId": "UI220",
         "name": "共通／CodexConversationHistory／主ツールバー",
         "order": 1,
-        "number": "UI218-01",
+        "number": "UI220-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44129,10 +44338,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI219",
+        "groupId": "UI221",
         "name": "共通／CodexConversationHistory／保存した会話",
         "order": 1,
-        "number": "UI219-01",
+        "number": "UI221-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44181,10 +44390,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI219",
+        "groupId": "UI221",
         "name": "共通／CodexConversationHistory／保存した会話",
         "order": 2,
-        "number": "UI219-02",
+        "number": "UI221-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44232,10 +44441,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI220",
+        "groupId": "UI222",
         "name": "共通／CodexConversationHistory／主ツールバー",
         "order": 1,
-        "number": "UI220-01",
+        "number": "UI222-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44283,10 +44492,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI220",
+        "groupId": "UI222",
         "name": "共通／CodexConversationHistory／主ツールバー",
         "order": 2,
-        "number": "UI220-02",
+        "number": "UI222-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44332,10 +44541,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI221",
+        "groupId": "UI223",
         "name": "共通／CodexConversationHistory／折りたたみメニュー",
         "order": 1,
-        "number": "UI221-01",
+        "number": "UI223-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44383,10 +44592,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI222",
+        "groupId": "UI224",
         "name": "共通／CodexConversationHistory／CodexConversationHistoryの操作領域",
         "order": 1,
-        "number": "UI222-01",
+        "number": "UI224-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -44434,10 +44643,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI222",
+        "groupId": "UI224",
         "name": "共通／CodexConversationHistory／CodexConversationHistoryの操作領域",
         "order": 2,
-        "number": "UI222-02",
+        "number": "UI224-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -44485,10 +44694,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI223",
+        "groupId": "UI225",
         "name": "共通／CodexConversationHistory／dialog",
         "order": 1,
-        "number": "UI223-01",
+        "number": "UI225-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44536,10 +44745,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI223",
+        "groupId": "UI225",
         "name": "共通／CodexConversationHistory／dialog",
         "order": 2,
-        "number": "UI223-02",
+        "number": "UI225-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44587,10 +44796,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI224",
+        "groupId": "UI226",
         "name": "共通／CodexImageComparison／画像の比較方法",
         "order": 1,
-        "number": "UI224-01",
+        "number": "UI226-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44638,10 +44847,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI224",
+        "groupId": "UI226",
         "name": "共通／CodexImageComparison／画像の比較方法",
         "order": 2,
-        "number": "UI224-02",
+        "number": "UI226-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44690,10 +44899,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 1,
-        "number": "UI225-01",
+        "number": "UI227-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -44741,10 +44950,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 2,
-        "number": "UI225-02",
+        "number": "UI227-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -44792,10 +45001,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI226",
+        "groupId": "UI228",
         "name": "共通／CodexImageEdit／codex-image-edit__send-actions",
         "order": 1,
-        "number": "UI226-01",
+        "number": "UI228-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44843,10 +45052,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI226",
+        "groupId": "UI228",
         "name": "共通／CodexImageEdit／codex-image-edit__send-actions",
         "order": 2,
-        "number": "UI226-02",
+        "number": "UI228-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -44894,10 +45103,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 3,
-        "number": "UI225-03",
+        "number": "UI227-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -44945,10 +45154,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 4,
-        "number": "UI225-04",
+        "number": "UI227-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -44996,10 +45205,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 5,
-        "number": "UI225-05",
+        "number": "UI227-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -45047,10 +45256,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 6,
-        "number": "UI225-06",
+        "number": "UI227-06",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -45098,10 +45307,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 7,
-        "number": "UI225-07",
+        "number": "UI227-07",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -45149,10 +45358,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 8,
-        "number": "UI225-08",
+        "number": "UI227-08",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -45200,10 +45409,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 9,
-        "number": "UI225-09",
+        "number": "UI227-09",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -45251,10 +45460,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI225",
+        "groupId": "UI227",
         "name": "共通／CodexImageEdit／CodexImageEditの操作領域",
         "order": 10,
-        "number": "UI225-10",
+        "number": "UI227-10",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -45302,10 +45511,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI227",
+        "groupId": "UI229",
         "name": "共通／CodexLogViewer／imagesの操作領域",
         "order": 1,
-        "number": "UI227-01",
+        "number": "UI229-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -45353,10 +45562,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI228",
+        "groupId": "UI230",
         "name": "共通／CodexLogViewer／CodexLogViewerの操作領域",
         "order": 1,
-        "number": "UI228-01",
+        "number": "UI230-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -45404,10 +45613,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI229",
+        "groupId": "UI231",
         "name": "共通／CodexLogViewer／主ツールバー",
         "order": 1,
-        "number": "UI229-01",
+        "number": "UI231-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45455,10 +45664,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI230",
+        "groupId": "UI232",
         "name": "共通／CodexLogViewer／AI通信記録一覧",
         "order": 1,
-        "number": "UI230-01",
+        "number": "UI232-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45508,10 +45717,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI230",
+        "groupId": "UI232",
         "name": "共通／CodexLogViewer／AI通信記録一覧",
         "order": 2,
-        "number": "UI230-02",
+        "number": "UI232-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45557,10 +45766,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI231",
+        "groupId": "UI233",
         "name": "共通／CodexLogViewer／折りたたみメニュー",
         "order": 1,
-        "number": "UI231-01",
+        "number": "UI233-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45606,10 +45815,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI232",
+        "groupId": "UI234",
         "name": "共通／CodexLogViewer／折りたたみメニュー",
         "order": 1,
-        "number": "UI232-01",
+        "number": "UI234-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45657,10 +45866,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI233",
+        "groupId": "UI235",
         "name": "共通／CodexLogViewer／codex-log-viewer__response-controls",
         "order": 1,
-        "number": "UI233-01",
+        "number": "UI235-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45708,10 +45917,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI233",
+        "groupId": "UI235",
         "name": "共通／CodexLogViewer／codex-log-viewer__response-controls",
         "order": 2,
-        "number": "UI233-02",
+        "number": "UI235-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45759,10 +45968,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI234",
+        "groupId": "UI236",
         "name": "共通／CodexLogViewer／AI通信記録",
         "order": 1,
-        "number": "UI234-01",
+        "number": "UI236-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45810,10 +46019,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI234",
+        "groupId": "UI236",
         "name": "共通／CodexLogViewer／AI通信記録",
         "order": 2,
-        "number": "UI234-02",
+        "number": "UI236-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45859,10 +46068,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI235",
+        "groupId": "UI237",
         "name": "共通／CodexLogViewer／折りたたみメニュー",
         "order": 1,
-        "number": "UI235-01",
+        "number": "UI237-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45908,10 +46117,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI234",
+        "groupId": "UI236",
         "name": "共通／CodexLogViewer／AI通信記録",
         "order": 3,
-        "number": "UI234-03",
+        "number": "UI236-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -45959,10 +46168,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI236",
+        "groupId": "UI238",
         "name": "共通／CodexLogViewer／通信記録の画像",
         "order": 1,
-        "number": "UI236-01",
+        "number": "UI238-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46008,10 +46217,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI237",
+        "groupId": "UI239",
         "name": "共通／CodexPanel／CandidateDialogの操作領域",
         "order": 1,
-        "number": "UI237-01",
+        "number": "UI239-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -46059,10 +46268,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 1,
-        "number": "UI238-01",
+        "number": "UI240-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -46108,10 +46317,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI239",
+        "groupId": "UI241",
         "name": "共通／CodexPanel／編集の許可",
         "order": 1,
-        "number": "UI239-01",
+        "number": "UI241-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46157,10 +46366,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI239",
+        "groupId": "UI241",
         "name": "共通／CodexPanel／編集の許可",
         "order": 2,
-        "number": "UI239-02",
+        "number": "UI241-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46206,10 +46415,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI239",
+        "groupId": "UI241",
         "name": "共通／CodexPanel／編集の許可",
         "order": 3,
-        "number": "UI239-03",
+        "number": "UI241-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46257,10 +46466,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 2,
-        "number": "UI238-02",
+        "number": "UI240-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -46310,10 +46519,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 3,
-        "number": "UI238-03",
+        "number": "UI240-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -46361,10 +46570,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI240",
+        "groupId": "UI242",
         "name": "共通／CodexPanel／主ツールバー",
         "order": 1,
-        "number": "UI240-01",
+        "number": "UI242-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46412,10 +46621,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI240",
+        "groupId": "UI242",
         "name": "共通／CodexPanel／主ツールバー",
         "order": 2,
-        "number": "UI240-02",
+        "number": "UI242-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46463,10 +46672,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI240",
+        "groupId": "UI242",
         "name": "共通／CodexPanel／主ツールバー",
         "order": 3,
-        "number": "UI240-03",
+        "number": "UI242-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46514,10 +46723,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI240",
+        "groupId": "UI242",
         "name": "共通／CodexPanel／主ツールバー",
         "order": 4,
-        "number": "UI240-04",
+        "number": "UI242-04",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46565,10 +46774,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI240",
+        "groupId": "UI242",
         "name": "共通／CodexPanel／主ツールバー",
         "order": 5,
-        "number": "UI240-05",
+        "number": "UI242-05",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46616,10 +46825,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 4,
-        "number": "UI238-04",
+        "number": "UI240-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -46667,10 +46876,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI241",
+        "groupId": "UI243",
         "name": "共通／CodexPanel／codex-response-actions",
         "order": 1,
-        "number": "UI241-01",
+        "number": "UI243-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46718,10 +46927,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI241",
+        "groupId": "UI243",
         "name": "共通／CodexPanel／codex-response-actions",
         "order": 2,
-        "number": "UI241-02",
+        "number": "UI243-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46769,10 +46978,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI241",
+        "groupId": "UI243",
         "name": "共通／CodexPanel／codex-response-actions",
         "order": 3,
-        "number": "UI241-03",
+        "number": "UI243-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -46820,10 +47029,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 5,
-        "number": "UI238-05",
+        "number": "UI240-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -46873,10 +47082,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 6,
-        "number": "UI238-06",
+        "number": "UI240-06",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -46925,10 +47134,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 7,
-        "number": "UI238-07",
+        "number": "UI240-07",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -46976,10 +47185,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI242",
+        "groupId": "UI244",
         "name": "共通／CodexPanel／codex-panel__send-actions",
         "order": 1,
-        "number": "UI242-01",
+        "number": "UI244-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47027,10 +47236,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI242",
+        "groupId": "UI244",
         "name": "共通／CodexPanel／codex-panel__send-actions",
         "order": 2,
-        "number": "UI242-02",
+        "number": "UI244-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47078,10 +47287,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 8,
-        "number": "UI238-08",
+        "number": "UI240-08",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -47127,10 +47336,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI243",
+        "groupId": "UI245",
         "name": "共通／CodexPanel／ツール",
         "order": 1,
-        "number": "UI243-01",
+        "number": "UI245-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47176,10 +47385,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI243",
+        "groupId": "UI245",
         "name": "共通／CodexPanel／ツール",
         "order": 2,
-        "number": "UI243-02",
+        "number": "UI245-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47225,10 +47434,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI243",
+        "groupId": "UI245",
         "name": "共通／CodexPanel／ツール",
         "order": 3,
-        "number": "UI243-03",
+        "number": "UI245-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47274,10 +47483,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI243",
+        "groupId": "UI245",
         "name": "共通／CodexPanel／ツール",
         "order": 4,
-        "number": "UI243-04",
+        "number": "UI245-04",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47323,10 +47532,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI243",
+        "groupId": "UI245",
         "name": "共通／CodexPanel／ツール",
         "order": 5,
-        "number": "UI243-05",
+        "number": "UI245-05",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47372,10 +47581,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI243",
+        "groupId": "UI245",
         "name": "共通／CodexPanel／ツール",
         "order": 6,
-        "number": "UI243-06",
+        "number": "UI245-06",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47423,10 +47632,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 9,
-        "number": "UI238-09",
+        "number": "UI240-09",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -47472,10 +47681,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 10,
-        "number": "UI238-10",
+        "number": "UI240-10",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -47523,10 +47732,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 11,
-        "number": "UI238-11",
+        "number": "UI240-11",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -47574,10 +47783,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI244",
+        "groupId": "UI246",
         "name": "共通／CodexPanel／codex-panel__tool-actions",
         "order": 1,
-        "number": "UI244-01",
+        "number": "UI246-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47625,10 +47834,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI245",
+        "groupId": "UI247",
         "name": "共通／CodexPanel／codex-panel__actions",
         "order": 1,
-        "number": "UI245-01",
+        "number": "UI247-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47676,10 +47885,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI245",
+        "groupId": "UI247",
         "name": "共通／CodexPanel／codex-panel__actions",
         "order": 2,
-        "number": "UI245-02",
+        "number": "UI247-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47728,10 +47937,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 12,
-        "number": "UI238-12",
+        "number": "UI240-12",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -47779,10 +47988,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 13,
-        "number": "UI238-13",
+        "number": "UI240-13",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -47830,10 +48039,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI246",
+        "groupId": "UI248",
         "name": "共通／CodexPanel／codex-panel__actions",
         "order": 1,
-        "number": "UI246-01",
+        "number": "UI248-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47881,10 +48090,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI246",
+        "groupId": "UI248",
         "name": "共通／CodexPanel／codex-panel__actions",
         "order": 2,
-        "number": "UI246-02",
+        "number": "UI248-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47932,10 +48141,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI246",
+        "groupId": "UI248",
         "name": "共通／CodexPanel／codex-panel__actions",
         "order": 3,
-        "number": "UI246-03",
+        "number": "UI248-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -47984,10 +48193,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 14,
-        "number": "UI238-14",
+        "number": "UI240-14",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48035,10 +48244,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 15,
-        "number": "UI238-15",
+        "number": "UI240-15",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48084,10 +48293,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 16,
-        "number": "UI238-16",
+        "number": "UI240-16",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48135,10 +48344,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI247",
+        "groupId": "UI249",
         "name": "共通／CodexPanel／主ツールバー",
         "order": 1,
-        "number": "UI247-01",
+        "number": "UI249-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -48186,10 +48395,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 17,
-        "number": "UI238-17",
+        "number": "UI240-17",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48237,10 +48446,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 18,
-        "number": "UI238-18",
+        "number": "UI240-18",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48288,10 +48497,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI238",
+        "groupId": "UI240",
         "name": "共通／CodexPanel／CodexPanelの操作領域",
         "order": 19,
-        "number": "UI238-19",
+        "number": "UI240-19",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48339,10 +48548,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI248",
+        "groupId": "UI250",
         "name": "共通／CodexProposalReview／主ツールバー",
         "order": 1,
-        "number": "UI248-01",
+        "number": "UI250-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -48390,10 +48599,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI249",
+        "groupId": "UI251",
         "name": "共通／CodexProposalReview／CodexProposalReviewの操作領域",
         "order": 1,
-        "number": "UI249-01",
+        "number": "UI251-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48441,10 +48650,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI249",
+        "groupId": "UI251",
         "name": "共通／CodexProposalReview／CodexProposalReviewの操作領域",
         "order": 2,
-        "number": "UI249-02",
+        "number": "UI251-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48492,10 +48701,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI249",
+        "groupId": "UI251",
         "name": "共通／CodexProposalReview／CodexProposalReviewの操作領域",
         "order": 3,
-        "number": "UI249-03",
+        "number": "UI251-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48543,10 +48752,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI249",
+        "groupId": "UI251",
         "name": "共通／CodexProposalReview／CodexProposalReviewの操作領域",
         "order": 4,
-        "number": "UI249-04",
+        "number": "UI251-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48594,10 +48803,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI249",
+        "groupId": "UI251",
         "name": "共通／CodexProposalReview／CodexProposalReviewの操作領域",
         "order": 5,
-        "number": "UI249-05",
+        "number": "UI251-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48645,10 +48854,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI250",
+        "groupId": "UI252",
         "name": "共通／CodexProposalReview／主ツールバー",
         "order": 1,
-        "number": "UI250-01",
+        "number": "UI252-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -48696,10 +48905,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI251",
+        "groupId": "UI253",
         "name": "共通／CodexProposalReview／主ツールバー",
         "order": 1,
-        "number": "UI251-01",
+        "number": "UI253-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -48747,10 +48956,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI249",
+        "groupId": "UI251",
         "name": "共通／CodexProposalReview／CodexProposalReviewの操作領域",
         "order": 6,
-        "number": "UI249-06",
+        "number": "UI251-06",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -48798,10 +49007,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI252",
+        "groupId": "UI254",
         "name": "共通／CodexProposalReview／codex-proposal-review__row-actions",
         "order": 1,
-        "number": "UI252-01",
+        "number": "UI254-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -48849,10 +49058,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI252",
+        "groupId": "UI254",
         "name": "共通／CodexProposalReview／codex-proposal-review__row-actions",
         "order": 2,
-        "number": "UI252-02",
+        "number": "UI254-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -48898,10 +49107,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI253",
+        "groupId": "UI255",
         "name": "共通／CodexProposalReview／折りたたみメニュー",
         "order": 1,
-        "number": "UI253-01",
+        "number": "UI255-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -48949,10 +49158,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI253",
+        "groupId": "UI255",
         "name": "共通／CodexProposalReview／折りたたみメニュー",
         "order": 2,
-        "number": "UI253-02",
+        "number": "UI255-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -49000,10 +49209,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI249",
+        "groupId": "UI251",
         "name": "共通／CodexProposalReview／CodexProposalReviewの操作領域",
         "order": 7,
-        "number": "UI249-07",
+        "number": "UI251-07",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49051,10 +49260,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI249",
+        "groupId": "UI251",
         "name": "共通／CodexProposalReview／CodexProposalReviewの操作領域",
         "order": 8,
-        "number": "UI249-08",
+        "number": "UI251-08",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49102,10 +49311,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI249",
+        "groupId": "UI251",
         "name": "共通／CodexProposalReview／CodexProposalReviewの操作領域",
         "order": 9,
-        "number": "UI249-09",
+        "number": "UI251-09",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49154,10 +49363,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI254",
+        "groupId": "UI256",
         "name": "共通／DiagramCodexAction／DiagramCodexActionの操作領域",
         "order": 1,
-        "number": "UI254-01",
+        "number": "UI256-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49205,10 +49414,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI254",
+        "groupId": "UI256",
         "name": "共通／DiagramCodexAction／DiagramCodexActionの操作領域",
         "order": 2,
-        "number": "UI254-02",
+        "number": "UI256-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49256,10 +49465,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI255",
+        "groupId": "UI257",
         "name": "共通／DiagramCodexAction／図のAI操作",
         "order": 1,
-        "number": "UI255-01",
+        "number": "UI257-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -49307,10 +49516,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI255",
+        "groupId": "UI257",
         "name": "共通／DiagramCodexAction／図のAI操作",
         "order": 2,
-        "number": "UI255-02",
+        "number": "UI257-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -49358,10 +49567,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI256",
+        "groupId": "UI258",
         "name": "共通／DiagramCodexAction／DiagramCodexDialogの操作領域",
         "order": 1,
-        "number": "UI256-01",
+        "number": "UI258-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49409,10 +49618,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI257",
+        "groupId": "UI259",
         "name": "共通／FileSvgCodexAction／FileSvgCodexActionの操作領域",
         "order": 1,
-        "number": "UI257-01",
+        "number": "UI259-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49460,10 +49669,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI257",
+        "groupId": "UI259",
         "name": "共通／FileSvgCodexAction／FileSvgCodexActionの操作領域",
         "order": 2,
-        "number": "UI257-02",
+        "number": "UI259-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49511,10 +49720,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI258",
+        "groupId": "UI260",
         "name": "共通／FileSvgCodexAction／図のAI操作",
         "order": 1,
-        "number": "UI258-01",
+        "number": "UI260-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -49562,10 +49771,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI258",
+        "groupId": "UI260",
         "name": "共通／FileSvgCodexAction／図のAI操作",
         "order": 2,
-        "number": "UI258-02",
+        "number": "UI260-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -49614,10 +49823,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI259",
+        "groupId": "UI261",
         "name": "共通／TableCodexAction／TableCodexActionの操作領域",
         "order": 1,
-        "number": "UI259-01",
+        "number": "UI261-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49665,10 +49874,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI259",
+        "groupId": "UI261",
         "name": "共通／TableCodexAction／TableCodexActionの操作領域",
         "order": 2,
-        "number": "UI259-02",
+        "number": "UI261-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49716,10 +49925,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI260",
+        "groupId": "UI262",
         "name": "共通／TableCodexAction／表のAI操作",
         "order": 1,
-        "number": "UI260-01",
+        "number": "UI262-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -49767,10 +49976,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI260",
+        "groupId": "UI262",
         "name": "共通／TableCodexAction／表のAI操作",
         "order": 2,
-        "number": "UI260-02",
+        "number": "UI262-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -49818,10 +50027,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI261",
+        "groupId": "UI263",
         "name": "共通／useConsultationMenu／useConsultationMenuの操作領域",
         "order": 1,
-        "number": "UI261-01",
+        "number": "UI263-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -49869,10 +50078,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI262",
+        "groupId": "UI264",
         "name": "共通／useConsultationMenu／対象部分の操作",
         "order": 1,
-        "number": "UI262-01",
+        "number": "UI264-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -49920,10 +50129,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI262",
+        "groupId": "UI264",
         "name": "共通／useConsultationMenu／対象部分の操作",
         "order": 2,
-        "number": "UI262-02",
+        "number": "UI264-02",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -49971,10 +50180,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI262",
+        "groupId": "UI264",
         "name": "共通／useConsultationMenu／対象部分の操作",
         "order": 3,
-        "number": "UI262-03",
+        "number": "UI264-03",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -50022,10 +50231,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI262",
+        "groupId": "UI264",
         "name": "共通／useConsultationMenu／対象部分の操作",
         "order": 4,
-        "number": "UI262-04",
+        "number": "UI264-04",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -50073,10 +50282,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI262",
+        "groupId": "UI264",
         "name": "共通／useConsultationMenu／対象部分の操作",
         "order": 5,
-        "number": "UI262-05",
+        "number": "UI264-05",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -50124,10 +50333,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI262",
+        "groupId": "UI264",
         "name": "共通／useConsultationMenu／対象部分の操作",
         "order": 6,
-        "number": "UI262-06",
+        "number": "UI264-06",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -50175,10 +50384,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI262",
+        "groupId": "UI264",
         "name": "共通／useConsultationMenu／対象部分の操作",
         "order": 7,
-        "number": "UI262-07",
+        "number": "UI264-07",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -50226,10 +50435,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI262",
+        "groupId": "UI264",
         "name": "共通／useConsultationMenu／対象部分の操作",
         "order": 8,
-        "number": "UI262-08",
+        "number": "UI264-08",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -50277,10 +50486,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 1,
-        "number": "UI263-01",
+        "number": "UI265-01",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50328,10 +50537,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 2,
-        "number": "UI263-02",
+        "number": "UI265-02",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50379,10 +50588,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 3,
-        "number": "UI263-03",
+        "number": "UI265-03",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50430,10 +50639,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 4,
-        "number": "UI263-04",
+        "number": "UI265-04",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50481,10 +50690,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 5,
-        "number": "UI263-05",
+        "number": "UI265-05",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50532,10 +50741,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 6,
-        "number": "UI263-06",
+        "number": "UI265-06",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50583,10 +50792,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 7,
-        "number": "UI263-07",
+        "number": "UI265-07",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50634,10 +50843,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 8,
-        "number": "UI263-08",
+        "number": "UI265-08",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50685,10 +50894,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 9,
-        "number": "UI263-09",
+        "number": "UI265-09",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50736,10 +50945,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 10,
-        "number": "UI263-10",
+        "number": "UI265-10",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50787,10 +50996,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 11,
-        "number": "UI263-11",
+        "number": "UI265-11",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50838,10 +51047,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 12,
-        "number": "UI263-12",
+        "number": "UI265-12",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50889,10 +51098,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 13,
-        "number": "UI263-13",
+        "number": "UI265-13",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50940,10 +51149,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 14,
-        "number": "UI263-14",
+        "number": "UI265-14",
         "basis": "共通コマンド配列順"
       }
     },
@@ -50991,10 +51200,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 15,
-        "number": "UI263-15",
+        "number": "UI265-15",
         "basis": "共通コマンド配列順"
       }
     },
@@ -51042,10 +51251,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 16,
-        "number": "UI263-16",
+        "number": "UI265-16",
         "basis": "共通コマンド配列順"
       }
     },
@@ -51093,10 +51302,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI263",
+        "groupId": "UI265",
         "name": "共通／コード書式ツールバー",
         "order": 17,
-        "number": "UI263-17",
+        "number": "UI265-17",
         "basis": "共通コマンド配列順"
       }
     },
@@ -51144,10 +51353,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI264",
+        "groupId": "UI266",
         "name": "共通／app／DOM assemblyの操作領域",
         "order": 1,
-        "number": "UI264-01",
+        "number": "UI266-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51193,10 +51402,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI264",
+        "groupId": "UI266",
         "name": "共通／app／DOM assemblyの操作領域",
         "order": 2,
-        "number": "UI264-02",
+        "number": "UI266-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51244,10 +51453,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI265",
+        "groupId": "UI267",
         "name": "共通／app／DOM dynamic factoryの操作領域",
         "order": 1,
-        "number": "UI265-01",
+        "number": "UI267-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51296,10 +51505,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI264",
+        "groupId": "UI266",
         "name": "共通／app／DOM assemblyの操作領域",
         "order": 3,
-        "number": "UI264-03",
+        "number": "UI266-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51347,10 +51556,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI264",
+        "groupId": "UI266",
         "name": "共通／app／DOM assemblyの操作領域",
         "order": 4,
-        "number": "UI264-04",
+        "number": "UI266-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51398,10 +51607,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI266",
+        "groupId": "UI268",
         "name": "共通／app／drawGalleryの操作領域",
         "order": 1,
-        "number": "UI266-01",
+        "number": "UI268-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51449,10 +51658,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI266",
+        "groupId": "UI268",
         "name": "共通／app／drawGalleryの操作領域",
         "order": 2,
-        "number": "UI266-02",
+        "number": "UI268-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51500,10 +51709,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI266",
+        "groupId": "UI268",
         "name": "共通／app／drawGalleryの操作領域",
         "order": 3,
-        "number": "UI266-03",
+        "number": "UI268-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51551,10 +51760,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI264",
+        "groupId": "UI266",
         "name": "共通／app／DOM assemblyの操作領域",
         "order": 5,
-        "number": "UI264-05",
+        "number": "UI266-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51602,10 +51811,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI267",
+        "groupId": "UI269",
         "name": "共通／app／insertSnippetの操作領域",
         "order": 1,
-        "number": "UI267-01",
+        "number": "UI269-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51653,10 +51862,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 1,
-        "number": "UI268-01",
+        "number": "UI270-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51704,10 +51913,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 2,
-        "number": "UI268-02",
+        "number": "UI270-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51755,10 +51964,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 3,
-        "number": "UI268-03",
+        "number": "UI270-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51806,10 +52015,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 4,
-        "number": "UI268-04",
+        "number": "UI270-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51857,10 +52066,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 5,
-        "number": "UI268-05",
+        "number": "UI270-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51908,10 +52117,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI264",
+        "groupId": "UI266",
         "name": "共通／app／DOM assemblyの操作領域",
         "order": 6,
-        "number": "UI264-06",
+        "number": "UI266-06",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -51959,10 +52168,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI269",
+        "groupId": "UI271",
         "name": "共通／app／addSelectedの操作領域",
         "order": 1,
-        "number": "UI269-01",
+        "number": "UI271-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52010,10 +52219,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI269",
+        "groupId": "UI271",
         "name": "共通／app／addSelectedの操作領域",
         "order": 2,
-        "number": "UI269-02",
+        "number": "UI271-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52061,10 +52270,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI269",
+        "groupId": "UI271",
         "name": "共通／app／addSelectedの操作領域",
         "order": 3,
-        "number": "UI269-03",
+        "number": "UI271-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52112,10 +52321,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI269",
+        "groupId": "UI271",
         "name": "共通／app／addSelectedの操作領域",
         "order": 4,
-        "number": "UI269-04",
+        "number": "UI271-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52163,10 +52372,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI269",
+        "groupId": "UI271",
         "name": "共通／app／addSelectedの操作領域",
         "order": 5,
-        "number": "UI269-05",
+        "number": "UI271-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52214,10 +52423,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI269",
+        "groupId": "UI271",
         "name": "共通／app／addSelectedの操作領域",
         "order": 6,
-        "number": "UI269-06",
+        "number": "UI271-06",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52265,10 +52474,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI270",
+        "groupId": "UI272",
         "name": "共通／app／removeSelectedの操作領域",
         "order": 1,
-        "number": "UI270-01",
+        "number": "UI272-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52316,10 +52525,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI270",
+        "groupId": "UI272",
         "name": "共通／app／removeSelectedの操作領域",
         "order": 2,
-        "number": "UI270-02",
+        "number": "UI272-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52367,10 +52576,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI270",
+        "groupId": "UI272",
         "name": "共通／app／removeSelectedの操作領域",
         "order": 3,
-        "number": "UI270-03",
+        "number": "UI272-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52418,10 +52627,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 1,
-        "number": "UI271-01",
+        "number": "UI273-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52469,10 +52678,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 2,
-        "number": "UI271-02",
+        "number": "UI273-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52520,10 +52729,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 3,
-        "number": "UI271-03",
+        "number": "UI273-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52571,10 +52780,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 4,
-        "number": "UI271-04",
+        "number": "UI273-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52622,10 +52831,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 5,
-        "number": "UI271-05",
+        "number": "UI273-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52673,10 +52882,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 6,
-        "number": "UI271-06",
+        "number": "UI273-06",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52724,10 +52933,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 7,
-        "number": "UI271-07",
+        "number": "UI273-07",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52775,10 +52984,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 8,
-        "number": "UI271-08",
+        "number": "UI273-08",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52826,10 +53035,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 9,
-        "number": "UI271-09",
+        "number": "UI273-09",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52877,10 +53086,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 10,
-        "number": "UI271-10",
+        "number": "UI273-10",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52928,10 +53137,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 11,
-        "number": "UI271-11",
+        "number": "UI273-11",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -52979,10 +53188,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 12,
-        "number": "UI271-12",
+        "number": "UI273-12",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53030,10 +53239,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 13,
-        "number": "UI271-13",
+        "number": "UI273-13",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53081,10 +53290,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 14,
-        "number": "UI271-14",
+        "number": "UI273-14",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53132,10 +53341,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 15,
-        "number": "UI271-15",
+        "number": "UI273-15",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53183,10 +53392,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 16,
-        "number": "UI271-16",
+        "number": "UI273-16",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53234,10 +53443,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 17,
-        "number": "UI271-17",
+        "number": "UI273-17",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53285,10 +53494,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 18,
-        "number": "UI271-18",
+        "number": "UI273-18",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53336,10 +53545,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 19,
-        "number": "UI271-19",
+        "number": "UI273-19",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53387,10 +53596,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 20,
-        "number": "UI271-20",
+        "number": "UI273-20",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53438,10 +53647,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 21,
-        "number": "UI271-21",
+        "number": "UI273-21",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53489,10 +53698,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 22,
-        "number": "UI271-22",
+        "number": "UI273-22",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53540,10 +53749,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 23,
-        "number": "UI271-23",
+        "number": "UI273-23",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53591,10 +53800,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 24,
-        "number": "UI271-24",
+        "number": "UI273-24",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53642,10 +53851,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 25,
-        "number": "UI271-25",
+        "number": "UI273-25",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53693,10 +53902,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 26,
-        "number": "UI271-26",
+        "number": "UI273-26",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53744,10 +53953,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 27,
-        "number": "UI271-27",
+        "number": "UI273-27",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53795,10 +54004,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 28,
-        "number": "UI271-28",
+        "number": "UI273-28",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53846,10 +54055,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 29,
-        "number": "UI271-29",
+        "number": "UI273-29",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53897,10 +54106,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 30,
-        "number": "UI271-30",
+        "number": "UI273-30",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53948,10 +54157,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 31,
-        "number": "UI271-31",
+        "number": "UI273-31",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -53999,10 +54208,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 32,
-        "number": "UI271-32",
+        "number": "UI273-32",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54050,10 +54259,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 33,
-        "number": "UI271-33",
+        "number": "UI273-33",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54101,10 +54310,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 34,
-        "number": "UI271-34",
+        "number": "UI273-34",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54152,10 +54361,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 35,
-        "number": "UI271-35",
+        "number": "UI273-35",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54203,10 +54412,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 36,
-        "number": "UI271-36",
+        "number": "UI273-36",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54254,10 +54463,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 37,
-        "number": "UI271-37",
+        "number": "UI273-37",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54305,10 +54514,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI271",
+        "groupId": "UI273",
         "name": "共通／app／editSelectedの操作領域",
         "order": 38,
-        "number": "UI271-38",
+        "number": "UI273-38",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54356,10 +54565,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 6,
-        "number": "UI268-06",
+        "number": "UI270-06",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54407,10 +54616,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 7,
-        "number": "UI268-07",
+        "number": "UI270-07",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54458,10 +54667,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 8,
-        "number": "UI268-08",
+        "number": "UI270-08",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54509,10 +54718,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI264",
+        "groupId": "UI266",
         "name": "共通／app／DOM assemblyの操作領域",
         "order": 7,
-        "number": "UI264-07",
+        "number": "UI266-07",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54560,10 +54769,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 9,
-        "number": "UI268-09",
+        "number": "UI270-09",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54611,10 +54820,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 10,
-        "number": "UI268-10",
+        "number": "UI270-10",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54662,10 +54871,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 11,
-        "number": "UI268-11",
+        "number": "UI270-11",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54713,10 +54922,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 12,
-        "number": "UI268-12",
+        "number": "UI270-12",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54764,10 +54973,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 13,
-        "number": "UI268-13",
+        "number": "UI270-13",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54815,10 +55024,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 14,
-        "number": "UI268-14",
+        "number": "UI270-14",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54866,10 +55075,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 15,
-        "number": "UI268-15",
+        "number": "UI270-15",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54917,10 +55126,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 16,
-        "number": "UI268-16",
+        "number": "UI270-16",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -54968,10 +55177,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 17,
-        "number": "UI268-17",
+        "number": "UI270-17",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55019,10 +55228,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 18,
-        "number": "UI268-18",
+        "number": "UI270-18",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55070,10 +55279,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI268",
+        "groupId": "UI270",
         "name": "共通／app／moduleの操作領域",
         "order": 19,
-        "number": "UI268-19",
+        "number": "UI270-19",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55121,10 +55330,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI272",
+        "groupId": "UI274",
         "name": "共通／app／addToGroupの操作領域",
         "order": 1,
-        "number": "UI272-01",
+        "number": "UI274-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55170,10 +55379,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI264",
+        "groupId": "UI266",
         "name": "共通／app／DOM assemblyの操作領域",
         "order": 8,
-        "number": "UI264-08",
+        "number": "UI266-08",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55221,10 +55430,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI273",
+        "groupId": "UI275",
         "name": "共通／form-widgets／choiceFieldの操作領域",
         "order": 1,
-        "number": "UI273-01",
+        "number": "UI275-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55273,10 +55482,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI274",
+        "groupId": "UI276",
         "name": "共通／form-widgets／DOM assemblyの操作領域",
         "order": 1,
-        "number": "UI274-01",
+        "number": "UI276-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55325,10 +55534,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI274",
+        "groupId": "UI276",
         "name": "共通／form-widgets／DOM assemblyの操作領域",
         "order": 2,
-        "number": "UI274-02",
+        "number": "UI276-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55376,10 +55585,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI274",
+        "groupId": "UI276",
         "name": "共通／form-widgets／DOM assemblyの操作領域",
         "order": 3,
-        "number": "UI274-03",
+        "number": "UI276-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55425,10 +55634,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI274",
+        "groupId": "UI276",
         "name": "共通／form-widgets／DOM assemblyの操作領域",
         "order": 4,
-        "number": "UI274-04",
+        "number": "UI276-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55476,10 +55685,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI275",
+        "groupId": "UI277",
         "name": "共通／index／static HTMLの操作領域",
         "order": 1,
-        "number": "UI275-01",
+        "number": "UI277-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55527,10 +55736,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI275",
+        "groupId": "UI277",
         "name": "共通／index／static HTMLの操作領域",
         "order": 2,
-        "number": "UI275-02",
+        "number": "UI277-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55578,10 +55787,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI276",
+        "groupId": "UI278",
         "name": "Mermaid／library",
         "order": 1,
-        "number": "UI276-01",
+        "number": "UI278-01",
         "basis": "HTML内の配置順"
       }
     },
@@ -55629,10 +55838,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI276",
+        "groupId": "UI278",
         "name": "Mermaid／library",
         "order": 2,
-        "number": "UI276-02",
+        "number": "UI278-02",
         "basis": "HTML内の配置順"
       }
     },
@@ -55680,10 +55889,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI277",
+        "groupId": "UI279",
         "name": "Mermaid／ファイルツールバー",
         "order": 1,
-        "number": "UI277-01",
+        "number": "UI279-01",
         "basis": "HTML内の配置順"
       }
     },
@@ -55731,10 +55940,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI277",
+        "groupId": "UI279",
         "name": "Mermaid／ファイルツールバー",
         "order": 2,
-        "number": "UI277-02",
+        "number": "UI279-02",
         "basis": "HTML内の配置順"
       }
     },
@@ -55782,10 +55991,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI277",
+        "groupId": "UI279",
         "name": "Mermaid／ファイルツールバー",
         "order": 3,
-        "number": "UI277-03",
+        "number": "UI279-03",
         "basis": "HTML内の配置順"
       }
     },
@@ -55833,10 +56042,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI277",
+        "groupId": "UI279",
         "name": "Mermaid／ファイルツールバー",
         "order": 4,
-        "number": "UI277-04",
+        "number": "UI279-04",
         "basis": "HTML内の配置順"
       }
     },
@@ -55884,10 +56093,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI276",
+        "groupId": "UI278",
         "name": "Mermaid／library",
         "order": 3,
-        "number": "UI276-03",
+        "number": "UI278-03",
         "basis": "HTML内の配置順"
       }
     },
@@ -55935,10 +56144,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI275",
+        "groupId": "UI277",
         "name": "共通／index／static HTMLの操作領域",
         "order": 3,
-        "number": "UI275-03",
+        "number": "UI277-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -55986,10 +56195,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI275",
+        "groupId": "UI277",
         "name": "共通／index／static HTMLの操作領域",
         "order": 4,
-        "number": "UI275-04",
+        "number": "UI277-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -56037,10 +56246,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 1,
-        "number": "UI278-01",
+        "number": "UI280-01",
         "basis": "HTML内の配置順"
       }
     },
@@ -56088,10 +56297,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 2,
-        "number": "UI278-02",
+        "number": "UI280-02",
         "basis": "HTML内の配置順"
       }
     },
@@ -56139,10 +56348,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 3,
-        "number": "UI278-03",
+        "number": "UI280-03",
         "basis": "HTML内の配置順"
       }
     },
@@ -56190,10 +56399,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 4,
-        "number": "UI278-04",
+        "number": "UI280-04",
         "basis": "HTML内の配置順"
       }
     },
@@ -56241,10 +56450,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 5,
-        "number": "UI278-05",
+        "number": "UI280-05",
         "basis": "HTML内の配置順"
       }
     },
@@ -56292,10 +56501,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 6,
-        "number": "UI278-06",
+        "number": "UI280-06",
         "basis": "HTML内の配置順"
       }
     },
@@ -56343,10 +56552,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 7,
-        "number": "UI278-07",
+        "number": "UI280-07",
         "basis": "HTML内の配置順"
       }
     },
@@ -56394,10 +56603,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 8,
-        "number": "UI278-08",
+        "number": "UI280-08",
         "basis": "HTML内の配置順"
       }
     },
@@ -56445,10 +56654,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 9,
-        "number": "UI278-09",
+        "number": "UI280-09",
         "basis": "HTML内の配置順"
       }
     },
@@ -56496,10 +56705,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 10,
-        "number": "UI278-10",
+        "number": "UI280-10",
         "basis": "HTML内の配置順"
       }
     },
@@ -56547,10 +56756,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 11,
-        "number": "UI278-11",
+        "number": "UI280-11",
         "basis": "HTML内の配置順"
       }
     },
@@ -56598,10 +56807,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 12,
-        "number": "UI278-12",
+        "number": "UI280-12",
         "basis": "HTML内の配置順"
       }
     },
@@ -56649,10 +56858,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 13,
-        "number": "UI278-13",
+        "number": "UI280-13",
         "basis": "HTML内の配置順"
       }
     },
@@ -56700,10 +56909,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 14,
-        "number": "UI278-14",
+        "number": "UI280-14",
         "basis": "HTML内の配置順"
       }
     },
@@ -56751,10 +56960,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 15,
-        "number": "UI278-15",
+        "number": "UI280-15",
         "basis": "HTML内の配置順"
       }
     },
@@ -56802,10 +57011,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 16,
-        "number": "UI278-16",
+        "number": "UI280-16",
         "basis": "HTML内の配置順"
       }
     },
@@ -56853,10 +57062,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 17,
-        "number": "UI278-17",
+        "number": "UI280-17",
         "basis": "HTML内の配置順"
       }
     },
@@ -56904,10 +57113,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 18,
-        "number": "UI278-18",
+        "number": "UI280-18",
         "basis": "HTML内の配置順"
       }
     },
@@ -56955,10 +57164,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI278",
+        "groupId": "UI280",
         "name": "Mermaid／編集ツールバー",
         "order": 19,
-        "number": "UI278-19",
+        "number": "UI280-19",
         "basis": "HTML内の配置順"
       }
     },
@@ -57006,10 +57215,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI275",
+        "groupId": "UI277",
         "name": "共通／index／static HTMLの操作領域",
         "order": 5,
-        "number": "UI275-05",
+        "number": "UI277-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57057,10 +57266,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI279",
+        "groupId": "UI281",
         "name": "Mermaid／プレビューツールバー",
         "order": 1,
-        "number": "UI279-01",
+        "number": "UI281-01",
         "basis": "HTML内の配置順"
       }
     },
@@ -57108,10 +57317,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI279",
+        "groupId": "UI281",
         "name": "Mermaid／プレビューツールバー",
         "order": 2,
-        "number": "UI279-02",
+        "number": "UI281-02",
         "basis": "HTML内の配置順"
       }
     },
@@ -57159,10 +57368,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI279",
+        "groupId": "UI281",
         "name": "Mermaid／プレビューツールバー",
         "order": 3,
-        "number": "UI279-03",
+        "number": "UI281-03",
         "basis": "HTML内の配置順"
       }
     },
@@ -57210,10 +57419,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI279",
+        "groupId": "UI281",
         "name": "Mermaid／プレビューツールバー",
         "order": 4,
-        "number": "UI279-04",
+        "number": "UI281-04",
         "basis": "HTML内の配置順"
       }
     },
@@ -57261,10 +57470,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI275",
+        "groupId": "UI277",
         "name": "共通／index／static HTMLの操作領域",
         "order": 6,
-        "number": "UI275-06",
+        "number": "UI277-06",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57312,10 +57521,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI275",
+        "groupId": "UI277",
         "name": "共通／index／static HTMLの操作領域",
         "order": 7,
-        "number": "UI275-07",
+        "number": "UI277-07",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57363,10 +57572,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI280",
+        "groupId": "UI282",
         "name": "Mermaid／図のテンプレートメニュー",
         "order": 1,
-        "number": "UI280-01",
+        "number": "UI282-01",
         "basis": "HTML内の配置順"
       }
     },
@@ -57414,10 +57623,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI275",
+        "groupId": "UI277",
         "name": "共通／index／static HTMLの操作領域",
         "order": 8,
-        "number": "UI275-08",
+        "number": "UI277-08",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57465,10 +57674,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI281",
+        "groupId": "UI283",
         "name": "Mermaid／図の編集フォーム",
         "order": 1,
-        "number": "UI281-01",
+        "number": "UI283-01",
         "basis": "HTML内の配置順"
       }
     },
@@ -57516,10 +57725,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI281",
+        "groupId": "UI283",
         "name": "Mermaid／図の編集フォーム",
         "order": 2,
-        "number": "UI281-02",
+        "number": "UI283-02",
         "basis": "HTML内の配置順"
       }
     },
@@ -57567,10 +57776,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI281",
+        "groupId": "UI283",
         "name": "Mermaid／図の編集フォーム",
         "order": 3,
-        "number": "UI281-03",
+        "number": "UI283-03",
         "basis": "HTML内の配置順"
       }
     },
@@ -57618,10 +57827,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI282",
+        "groupId": "UI284",
         "name": "共通／sequence-actions／participantOptionsの操作領域",
         "order": 1,
-        "number": "UI282-01",
+        "number": "UI284-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57667,10 +57876,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI283",
+        "groupId": "UI285",
         "name": "共通／sequence-surface／DOM assemblyの操作領域",
         "order": 1,
-        "number": "UI283-01",
+        "number": "UI285-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57718,10 +57927,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI283",
+        "groupId": "UI285",
         "name": "共通／sequence-surface／DOM assemblyの操作領域",
         "order": 2,
-        "number": "UI283-02",
+        "number": "UI285-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57769,10 +57978,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI284",
+        "groupId": "UI286",
         "name": "共通／sequence-surface／refreshの操作領域",
         "order": 1,
-        "number": "UI284-01",
+        "number": "UI286-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57820,10 +58029,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI284",
+        "groupId": "UI286",
         "name": "共通／sequence-surface／refreshの操作領域",
         "order": 2,
-        "number": "UI284-02",
+        "number": "UI286-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57871,10 +58080,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI284",
+        "groupId": "UI286",
         "name": "共通／sequence-surface／refreshの操作領域",
         "order": 3,
-        "number": "UI284-03",
+        "number": "UI286-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57922,10 +58131,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI285",
+        "groupId": "UI287",
         "name": "共通／sequence-ui／anchorsの操作領域",
         "order": 1,
-        "number": "UI285-01",
+        "number": "UI287-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -57973,10 +58182,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI285",
+        "groupId": "UI287",
         "name": "共通／sequence-ui／anchorsの操作領域",
         "order": 2,
-        "number": "UI285-02",
+        "number": "UI287-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58024,10 +58233,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI285",
+        "groupId": "UI287",
         "name": "共通／sequence-ui／anchorsの操作領域",
         "order": 3,
-        "number": "UI285-03",
+        "number": "UI287-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58075,10 +58284,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI286",
+        "groupId": "UI288",
         "name": "共通／sequence-ui／partiesの操作領域",
         "order": 1,
-        "number": "UI286-01",
+        "number": "UI288-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58126,10 +58335,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI286",
+        "groupId": "UI288",
         "name": "共通／sequence-ui／partiesの操作領域",
         "order": 2,
-        "number": "UI286-02",
+        "number": "UI288-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58177,10 +58386,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI287",
+        "groupId": "UI289",
         "name": "共通／sequence-ui／participantの操作領域",
         "order": 1,
-        "number": "UI287-01",
+        "number": "UI289-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58228,10 +58437,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI287",
+        "groupId": "UI289",
         "name": "共通／sequence-ui／participantの操作領域",
         "order": 2,
-        "number": "UI287-02",
+        "number": "UI289-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58279,10 +58488,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI287",
+        "groupId": "UI289",
         "name": "共通／sequence-ui／participantの操作領域",
         "order": 3,
-        "number": "UI287-03",
+        "number": "UI289-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58330,10 +58539,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI287",
+        "groupId": "UI289",
         "name": "共通／sequence-ui／participantの操作領域",
         "order": 4,
-        "number": "UI287-04",
+        "number": "UI289-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58381,10 +58590,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI287",
+        "groupId": "UI289",
         "name": "共通／sequence-ui／participantの操作領域",
         "order": 5,
-        "number": "UI287-05",
+        "number": "UI289-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58432,10 +58641,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI288",
+        "groupId": "UI290",
         "name": "共通／sequence-ui／messageの操作領域",
         "order": 1,
-        "number": "UI288-01",
+        "number": "UI290-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58483,10 +58692,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI289",
+        "groupId": "UI291",
         "name": "共通／sequence-ui／arrowsの操作領域",
         "order": 1,
-        "number": "UI289-01",
+        "number": "UI291-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58534,10 +58743,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI289",
+        "groupId": "UI291",
         "name": "共通／sequence-ui／arrowsの操作領域",
         "order": 2,
-        "number": "UI289-02",
+        "number": "UI291-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58585,10 +58794,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI289",
+        "groupId": "UI291",
         "name": "共通／sequence-ui／arrowsの操作領域",
         "order": 3,
-        "number": "UI289-03",
+        "number": "UI291-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58636,10 +58845,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI289",
+        "groupId": "UI291",
         "name": "共通／sequence-ui／arrowsの操作領域",
         "order": 4,
-        "number": "UI289-04",
+        "number": "UI291-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58687,10 +58896,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI289",
+        "groupId": "UI291",
         "name": "共通／sequence-ui／arrowsの操作領域",
         "order": 5,
-        "number": "UI289-05",
+        "number": "UI291-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58738,10 +58947,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI290",
+        "groupId": "UI292",
         "name": "共通／sequence-ui／noteの操作領域",
         "order": 1,
-        "number": "UI290-01",
+        "number": "UI292-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58789,10 +58998,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI290",
+        "groupId": "UI292",
         "name": "共通／sequence-ui／noteの操作領域",
         "order": 2,
-        "number": "UI290-02",
+        "number": "UI292-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58840,10 +59049,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI290",
+        "groupId": "UI292",
         "name": "共通／sequence-ui／noteの操作領域",
         "order": 3,
-        "number": "UI290-03",
+        "number": "UI292-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58891,10 +59100,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI290",
+        "groupId": "UI292",
         "name": "共通／sequence-ui／noteの操作領域",
         "order": 4,
-        "number": "UI290-04",
+        "number": "UI292-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58942,10 +59151,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI290",
+        "groupId": "UI292",
         "name": "共通／sequence-ui／noteの操作領域",
         "order": 5,
-        "number": "UI290-05",
+        "number": "UI292-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -58993,10 +59202,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI291",
+        "groupId": "UI293",
         "name": "共通／sequence-ui／editの操作領域",
         "order": 1,
-        "number": "UI291-01",
+        "number": "UI293-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59044,10 +59253,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI291",
+        "groupId": "UI293",
         "name": "共通／sequence-ui／editの操作領域",
         "order": 2,
-        "number": "UI291-02",
+        "number": "UI293-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59095,10 +59304,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI291",
+        "groupId": "UI293",
         "name": "共通／sequence-ui／editの操作領域",
         "order": 3,
-        "number": "UI291-03",
+        "number": "UI293-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59146,10 +59355,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI291",
+        "groupId": "UI293",
         "name": "共通／sequence-ui／editの操作領域",
         "order": 4,
-        "number": "UI291-04",
+        "number": "UI293-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59197,10 +59406,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI291",
+        "groupId": "UI293",
         "name": "共通／sequence-ui／editの操作領域",
         "order": 5,
-        "number": "UI291-05",
+        "number": "UI293-05",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59248,10 +59457,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI291",
+        "groupId": "UI293",
         "name": "共通／sequence-ui／editの操作領域",
         "order": 6,
-        "number": "UI291-06",
+        "number": "UI293-06",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59299,10 +59508,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI292",
+        "groupId": "UI294",
         "name": "共通／sequence-ui／groupの操作領域",
         "order": 1,
-        "number": "UI292-01",
+        "number": "UI294-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59350,10 +59559,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI292",
+        "groupId": "UI294",
         "name": "共通／sequence-ui／groupの操作領域",
         "order": 2,
-        "number": "UI292-02",
+        "number": "UI294-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59401,10 +59610,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI293",
+        "groupId": "UI295",
         "name": "共通／sequence-ui／boxesの操作領域",
         "order": 1,
-        "number": "UI293-01",
+        "number": "UI295-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59452,10 +59661,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI293",
+        "groupId": "UI295",
         "name": "共通／sequence-ui／boxesの操作領域",
         "order": 2,
-        "number": "UI293-02",
+        "number": "UI295-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59503,10 +59712,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI293",
+        "groupId": "UI295",
         "name": "共通／sequence-ui／boxesの操作領域",
         "order": 3,
-        "number": "UI293-03",
+        "number": "UI295-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59554,10 +59763,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI293",
+        "groupId": "UI295",
         "name": "共通／sequence-ui／boxesの操作領域",
         "order": 4,
-        "number": "UI293-04",
+        "number": "UI295-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59605,10 +59814,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI294",
+        "groupId": "UI296",
         "name": "共通／sequence-ui／rangeFieldsの操作領域",
         "order": 1,
-        "number": "UI294-01",
+        "number": "UI296-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59656,10 +59865,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI294",
+        "groupId": "UI296",
         "name": "共通／sequence-ui／rangeFieldsの操作領域",
         "order": 2,
-        "number": "UI294-02",
+        "number": "UI296-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59707,10 +59916,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI294",
+        "groupId": "UI296",
         "name": "共通／sequence-ui／rangeFieldsの操作領域",
         "order": 3,
-        "number": "UI294-03",
+        "number": "UI296-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59758,10 +59967,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI295",
+        "groupId": "UI297",
         "name": "共通／sequence-ui／fragmentの操作領域",
         "order": 1,
-        "number": "UI295-01",
+        "number": "UI297-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59809,10 +60018,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI295",
+        "groupId": "UI297",
         "name": "共通／sequence-ui／fragmentの操作領域",
         "order": 2,
-        "number": "UI295-02",
+        "number": "UI297-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59860,10 +60069,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI295",
+        "groupId": "UI297",
         "name": "共通／sequence-ui／fragmentの操作領域",
         "order": 3,
-        "number": "UI295-03",
+        "number": "UI297-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59911,10 +60120,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI295",
+        "groupId": "UI297",
         "name": "共通／sequence-ui／fragmentの操作領域",
         "order": 4,
-        "number": "UI295-04",
+        "number": "UI297-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -59962,10 +60171,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI296",
+        "groupId": "UI298",
         "name": "共通／sequence-ui／boxAtの操作領域",
         "order": 1,
-        "number": "UI296-01",
+        "number": "UI298-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -60013,10 +60222,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI296",
+        "groupId": "UI298",
         "name": "共通／sequence-ui／boxAtの操作領域",
         "order": 2,
-        "number": "UI296-02",
+        "number": "UI298-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -60064,10 +60273,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI296",
+        "groupId": "UI298",
         "name": "共通／sequence-ui／boxAtの操作領域",
         "order": 3,
-        "number": "UI296-03",
+        "number": "UI298-03",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -60115,10 +60324,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI296",
+        "groupId": "UI298",
         "name": "共通／sequence-ui／boxAtの操作領域",
         "order": 4,
-        "number": "UI296-04",
+        "number": "UI298-04",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -60166,10 +60375,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI297",
+        "groupId": "UI299",
         "name": "共通／sequence-ui／activationの操作領域",
         "order": 1,
-        "number": "UI297-01",
+        "number": "UI299-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -60217,10 +60426,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI298",
+        "groupId": "UI300",
         "name": "共通／sequence-ui／lifelineの操作領域",
         "order": 1,
-        "number": "UI298-01",
+        "number": "UI300-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -60268,10 +60477,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI299",
+        "groupId": "UI301",
         "name": "共通／sequence-ui／editActivationの操作領域",
         "order": 1,
-        "number": "UI299-01",
+        "number": "UI301-01",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -60319,10 +60528,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI299",
+        "groupId": "UI301",
         "name": "共通／sequence-ui／editActivationの操作領域",
         "order": 2,
-        "number": "UI299-02",
+        "number": "UI301-02",
         "basis": "定義順（実表示順は要確認）"
       }
     },
@@ -60370,10 +60579,10 @@
       "orderCheck": "共通ソース順序",
       "designCheck": "共有CSS+ホスト上書きを別検査",
       "location": {
-        "groupId": "UI299",
+        "groupId": "UI301",
         "name": "共通／sequence-ui／editActivationの操作領域",
         "order": 3,
-        "number": "UI299-03",
+        "number": "UI301-03",
         "basis": "定義順（実表示順は要確認）"
       }
     }
@@ -61805,20 +62014,66 @@
       "signature": "51f1a59ceab81f3081d82c42f2e15b2a671b6b0231a8861af09c8bb953662216"
     },
     {
-      "id": "37a75dcefb8cd52a",
-      "key": "web-platform/packages/editor-ui/src/styles/app.css||.search-bar-wrap--embedded .search-bar > input",
+      "id": "40b1f07458b496fa",
+      "key": "web-platform/packages/editor-ui/src/styles/app.css||.search-bar__options, .search-bar__replace-actions",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 159,
+      "line": 160,
       "values": [
-        "min-height:2rem"
+        "gap:.25rem .5rem"
       ],
-      "signature": "8fce925b8577ae18586fc29a5631b07ecfc401255645f4cac49896481e920346"
+      "signature": "29fc14e19660f3e37fba79167674b6bc6a3491304ae8a4662d8be85f194cc48a"
+    },
+    {
+      "id": "6165f5044ad76f48",
+      "key": "web-platform/packages/editor-ui/src/styles/app.css||.search-bar-wrap--embedded .search-bar input:not([type])",
+      "file": "web-platform/packages/editor-ui/src/styles/app.css",
+      "line": 161,
+      "values": [
+        "min-height:2rem",
+        "border-radius:.3rem"
+      ],
+      "signature": "2cb411daf263d25d176f545263166ec82cd39d673c49776ab68e11a8fe4a65c1"
+    },
+    {
+      "id": "f28b55d6e5367ba6",
+      "key": "web-platform/packages/editor-ui/src/styles/app.css||.search-bar-wrap--embedded .search-bar button",
+      "file": "web-platform/packages/editor-ui/src/styles/app.css",
+      "line": 162,
+      "values": [
+        "min-height:1.65rem",
+        "padding:.15rem .4rem",
+        "border:1px solid var(--border-color)",
+        "border-radius:.3rem",
+        "background:var(--btn-bg)",
+        "font:inherit"
+      ],
+      "signature": "69d8a24b42e871ceb533c2b6dc78318c52d7d3ce118a8212207f02c9c6c644c5"
+    },
+    {
+      "id": "a0ae37aa70b88caf",
+      "key": "web-platform/packages/editor-ui/src/styles/app.css||.search-bar-wrap--embedded .search-bar button.search-bar__arrow",
+      "file": "web-platform/packages/editor-ui/src/styles/app.css",
+      "line": 163,
+      "values": [
+        "padding:0"
+      ],
+      "signature": "35eecf3e83115ad51ecab831cde475e1ee1821ae76ce47980a6fe41dc8f35062"
+    },
+    {
+      "id": "151336c205b58a18",
+      "key": "web-platform/packages/editor-ui/src/styles/app.css||.search-bar-wrap--embedded .search-bar button:not(:disabled):hover, .search-bar-wrap--embedded .search-bar button[aria-expanded=\"true\"]",
+      "file": "web-platform/packages/editor-ui/src/styles/app.css",
+      "line": 164,
+      "values": [
+        "background:var(--btn-hover)"
+      ],
+      "signature": "e203c6147f325486609e817c2d12fef4eb78651413e4722cf73ac308ee08a353"
     },
     {
       "id": "6a31eae7176d3fec",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.search-results button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 164,
+      "line": 171,
       "values": [
         "gap:.1rem",
         "padding:.45rem",
@@ -61833,7 +62088,7 @@
       "id": "bb096a747a2a6b02",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.search-results button[aria-selected=\"true\"]",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 165,
+      "line": 172,
       "values": [
         "background:var(--btn-hover)"
       ],
@@ -61843,7 +62098,7 @@
       "id": "9246159d55fd16ef",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.diagnostics-root > button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 171,
+      "line": 178,
       "values": [
         "padding:2px 8px",
         "color:var(--text-primary)",
@@ -61857,7 +62112,7 @@
       "id": "97984f973d9a4a74",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.diagnostics-panel__summary",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 174,
+      "line": 181,
       "values": [
         "color:var(--text-secondary)",
         "font-size:.85rem"
@@ -61868,7 +62123,7 @@
       "id": "a4d783dcd3c7eb87",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.diagnostics-sr-summary",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 175,
+      "line": 182,
       "values": [
         "height:1px",
         "padding:0",
@@ -61880,7 +62135,7 @@
       "id": "4b991f4cdfb18e8a",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.diagnostics-panel li button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 176,
+      "line": 183,
       "values": [
         "gap:.12rem",
         "padding:.45rem",
@@ -61895,7 +62150,7 @@
       "id": "f114459177eca896",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.external-actions",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 178,
+      "line": 185,
       "values": [
         "gap:4px"
       ],
@@ -61905,7 +62160,7 @@
       "id": "386ad1d80fd50d8b",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.external-actions button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 179,
+      "line": 186,
       "values": [
         "padding:2px 6px",
         "color:var(--text-primary)",
@@ -61919,7 +62174,7 @@
       "id": "936ad53a86d476de",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.external-more__menu",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 181,
+      "line": 188,
       "values": [
         "padding:4px",
         "background:var(--panel-bg)",
@@ -61932,7 +62187,7 @@
       "id": "513c5b648a532f9f",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.document-action-button,\r\n.document-actions button,\r\n.codex-toolbar-action",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 183,
+      "line": 190,
       "values": [
         "padding:2px 8px",
         "color:var(--text-primary)",
@@ -61946,7 +62201,7 @@
       "id": "e9e538fff568e6ee",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.editor-mode-segments button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 188,
+      "line": 195,
       "values": [
         "min-height:26px",
         "padding:2px 10px",
@@ -61961,7 +62216,7 @@
       "id": "a15247ead8ef5a60",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.editor-mode-segments button:first-child",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 189,
+      "line": 196,
       "values": [
         "border-radius:4px 0 0 4px"
       ],
@@ -61971,7 +62226,7 @@
       "id": "860385ecd9697abd",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.editor-mode-segments button:last-child",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 190,
+      "line": 197,
       "values": [
         "border-radius:0 4px 4px 0"
       ],
@@ -61981,7 +62236,7 @@
       "id": "48598aae2eca3606",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.editor-mode-segments button:hover:not(:disabled):not(.is-active)",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 191,
+      "line": 198,
       "values": [
         "background:var(--btn-hover)"
       ],
@@ -61991,7 +62246,7 @@
       "id": "ffd395eb05955c6c",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.editor-mode-segments button.is-active",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 193,
+      "line": 200,
       "values": [
         "color:#fff",
         "background:var(--accent-color)"
@@ -62002,7 +62257,7 @@
       "id": "2978fda98eb6bf45",
       "key": "web-platform/packages/editor-ui/src/styles/app.css|@media (max-width: 760px)|.btn",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 201,
+      "line": 208,
       "values": [
         "padding:5px 8px"
       ],
@@ -62012,7 +62267,7 @@
       "id": "f5ff1476f3ee1d53",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.header-actions",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 243,
+      "line": 250,
       "values": [
         "gap:8px"
       ],
@@ -62022,7 +62277,7 @@
       "id": "2ad7db898aff07b7",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 248,
+      "line": 255,
       "values": [
         "gap:6px",
         "padding:6px 12px",
@@ -62036,7 +62291,7 @@
       "id": "32a3886f9436cf64",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn-secondary",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 261,
+      "line": 268,
       "values": [
         "background-color:var(--btn-bg)",
         "color:var(--text-primary)"
@@ -62047,7 +62302,7 @@
       "id": "a4c7739f72809932",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn-secondary:hover:not(:disabled)",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 267,
+      "line": 274,
       "values": [
         "background-color:var(--btn-hover)"
       ],
@@ -62057,7 +62312,7 @@
       "id": "5b5895fecedce5ce",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn-primary",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 271,
+      "line": 278,
       "values": [
         "background-color:var(--accent-color)",
         "color:#ffffff"
@@ -62068,7 +62323,7 @@
       "id": "a5bbb517c56ec514",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn-primary:hover:not(:disabled)",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 276,
+      "line": 283,
       "values": [
         "background-color:var(--accent-hover)"
       ],
@@ -62078,7 +62333,7 @@
       "id": "f441e4f388aa0f34",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.code-actions",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 510,
+      "line": 517,
       "values": [
         "gap:0.35rem"
       ],
@@ -62088,7 +62343,7 @@
       "id": "abd59850f837d57a",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.code-copy, .code-run, .code-storage, .code-wrap, .diagram-action-button, .block-copy-menu",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 511,
+      "line": 518,
       "values": [
         "min-height:30px",
         "padding:4px 9px",
@@ -62103,7 +62358,7 @@
       "id": "e0964dc096769633",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.code-run-confirmation__directory input",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 538,
+      "line": 545,
       "values": [
         "padding:0.45rem 0.55rem",
         "color:var(--text-primary)",
@@ -62118,7 +62373,7 @@
       "id": "27fbbceaad6d03b0",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.code-run-confirmation footer button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 544,
+      "line": 551,
       "values": [
         "padding:0.45rem 0.8rem",
         "color:var(--text-primary)",
@@ -62132,7 +62387,7 @@
       "id": "2a883a96bf70d6c0",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.diagram-block__header > .mermaid-toolbar",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 559,
+      "line": 566,
       "values": [
         "padding:0"
       ],
@@ -62142,7 +62397,7 @@
       "id": "f77d45b0d2851cd9",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.diagram-edit-button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 560,
+      "line": 567,
       "values": [
         "height:30px",
         "min-height:30px",
@@ -62156,7 +62411,7 @@
       "id": "35bfdf214ca679ba",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.plantuml-container > .mermaid-toolbar strong",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 564,
+      "line": 571,
       "values": [
         "color:var(--text-secondary)",
         "font-size:12px"
@@ -62167,7 +62422,7 @@
       "id": "dc232a056e9dae8b",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.mermaid-editor-modal header button,.mermaid-editor-modal footer button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 581,
+      "line": 588,
       "values": [
         "min-height:var(--toolbar-control-height)",
         "padding:4px 12px",
@@ -62184,7 +62439,7 @@
       "id": "5ffd7d106f10496f",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.mermaid-editor-modal header button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 582,
+      "line": 589,
       "values": [
         "padding-inline:0"
       ],
@@ -62194,7 +62449,7 @@
       "id": "bceef2a90c3396e4",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.mermaid-editor-modal footer button.primary",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 583,
+      "line": 590,
       "values": [
         "color:var(--accent-contrast, #fff)",
         "background:var(--accent-color)"
@@ -62205,7 +62460,7 @@
       "id": "9557cb9f024975b3",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.mermaid-toolbar",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 588,
+      "line": 595,
       "values": [
         "gap:6px",
         "padding:6px 0"
@@ -62216,7 +62471,7 @@
       "id": "15349772cb20afca",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.mermaid-toolbar button[aria-pressed=\"true\"]",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 589,
+      "line": 596,
       "values": [
         "color:var(--accent-contrast, #fff)",
         "background:var(--accent-color)"
@@ -62227,7 +62482,7 @@
       "id": "9b8a0de5efcfeb0c",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.mermaid-toolbar__view",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 591,
+      "line": 598,
       "values": [
         "gap:6px"
       ],
@@ -62237,7 +62492,7 @@
       "id": "720711467f33b093",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.mermaid-toolbar__copy",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 592,
+      "line": 599,
       "values": [
         "gap:6px"
       ],
@@ -62247,7 +62502,7 @@
       "id": "3c2f42378700ed43",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.media-preview__toolbar",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 604,
+      "line": 611,
       "values": [
         "gap:0.55rem"
       ],
@@ -62257,7 +62512,7 @@
       "id": "5427a43a26c32327",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.media-preview__toolbar .mermaid-toolbar",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 611,
+      "line": 618,
       "values": [
         "padding:0"
       ],
@@ -62267,7 +62522,7 @@
       "id": "151af10d25629a0e",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.image-metadata-editor input",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 629,
+      "line": 636,
       "values": [
         "padding:0.4rem 0.55rem",
         "color:#f8fafc",
@@ -62281,7 +62536,7 @@
       "id": "e34d7be9a5c356bd",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.image-metadata-editor button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 630,
+      "line": 637,
       "values": [
         "min-height:2.1rem"
       ],
@@ -62291,7 +62546,7 @@
       "id": "fca78e2ae6e26f90",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.media-preview__toolbar button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 632,
+      "line": 639,
       "values": [
         "min-height:2.5rem",
         "padding:0.45rem 0.9rem",
@@ -62306,7 +62561,7 @@
       "id": "ebeb4d947fe1afa7",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.media-preview__toolbar button:hover",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 641,
+      "line": 648,
       "values": [
         "background:rgba(51, 65, 85, 0.98)"
       ],
@@ -62316,7 +62571,7 @@
       "id": "8a5e476fb2841f6d",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn-restore",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 821,
+      "line": 828,
       "values": [
         "background-color:var(--accent-color)",
         "color:white",
@@ -62329,7 +62584,7 @@
       "id": "148d976440bf587d",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn-restore:hover",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 828,
+      "line": 835,
       "values": [
         "background-color:var(--accent-hover)"
       ],
@@ -62339,7 +62594,7 @@
       "id": "2b4426370323eadb",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn-toast-action",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 832,
+      "line": 839,
       "values": [
         "padding:4px 10px",
         "font-size:12px"
@@ -62350,7 +62605,7 @@
       "id": "00a4f27ee1f09ce4",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn-close",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 837,
+      "line": 844,
       "values": [
         "background:none",
         "border:none",
@@ -62363,7 +62618,7 @@
       "id": "22851a8ff751a769",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.btn-close:hover",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 845,
+      "line": 852,
       "values": [
         "color:var(--text-primary)"
       ],
@@ -62373,7 +62628,7 @@
       "id": "7090063074db2ce0",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.diagram-block__header .responsive-toolbar__label,\r\n.code-block__header .code-block__heading,\r\n.data-grid-toolbar .responsive-toolbar__label",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 919,
+      "line": 926,
       "values": [
         "font-size:12px"
       ],
@@ -62383,7 +62638,7 @@
       "id": "e98d782977e1355c",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.responsive-toolbar select",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 922,
+      "line": 929,
       "values": [
         "min-height:30px",
         "padding:3px 6px",
@@ -62399,7 +62654,7 @@
       "id": "83c46cc60b3ecd61",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.editor-mode-controls .workspace-view-controls > .document-action-button[aria-pressed=\"true\"]",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 924,
+      "line": 931,
       "values": [
         "color:#fff",
         "background:var(--accent-color)"
@@ -62410,7 +62665,7 @@
       "id": "5f16b9473e170cf1",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.view-controls .document-actions button,\r\n.view-controls .document-action-button,\r\n.view-controls .editor-mode-segments button,\r\n.view-controls .external-actions button,\r\n.view-controls .codex-toolbar-action,\r\n.view-controls select,\r\n.responsive-toolbar .diagram-action-button,\r\n.responsive-toolbar .block-copy-menu,\r\n.responsive-toolbar .code-copy,\r\n.responsive-toolbar .code-run,\r\n.responsive-toolbar .code-storage,\r\n.responsive-toolbar .code-wrap,\r\n.responsive-toolbar select",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 927,
+      "line": 934,
       "values": [
         "min-height:var(--toolbar-control-height)",
         "font-family:inherit",
@@ -62423,7 +62678,7 @@
       "id": "27276b20ae93499e",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.preview-panel-toolbar",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 946,
+      "line": 953,
       "values": [
         "gap:8px",
         "padding:6px 12px",
@@ -62437,7 +62692,7 @@
       "id": "0de2bb7d12eee17a",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.preview-panel-toolbar label",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 947,
+      "line": 954,
       "values": [
         "gap:5px"
       ],
@@ -62447,7 +62702,7 @@
       "id": "43dca56c227f47f1",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.preview-panel-toolbar select",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 948,
+      "line": 955,
       "values": [
         "min-height:26px",
         "padding:2px 5px",
@@ -62462,7 +62717,7 @@
       "id": "a01b103035e0daa4",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.document-action-button[aria-pressed=\"true\"]",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 959,
+      "line": 966,
       "values": [
         "background:var(--accent-color)",
         "color:#fff"
@@ -62473,7 +62728,7 @@
       "id": "d5867bc5964211be",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.codex-log-images button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 963,
+      "line": 970,
       "values": [
         "gap:4px",
         "padding:8px",
@@ -62488,7 +62743,7 @@
       "id": "8f99f54bf5e20d99",
       "key": "web-platform/packages/editor-ui/src/styles/app.css||.codex-log-image-preview button",
       "file": "web-platform/packages/editor-ui/src/styles/app.css",
-      "line": 967,
+      "line": 974,
       "values": [
         "padding:4px 10px",
         "color:var(--text-primary)",

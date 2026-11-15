@@ -36,6 +36,7 @@ import type { MarkdownEditorHandle, MarkdownEditorHistoryStore } from "./compone
 import { useCropEditor, type ImageEditTarget } from "./hooks/useCropEditor";
 import type { ImageSize } from "./hooks/useInlineImageResize";
 import { useSearch } from "./hooks/useSearch";
+import { findSearchResults, replaceSearchMatches } from "./lib/searchResults";
 import { useTauriEvents } from "./hooks/useTauriEvents";
 import { useFileDrop } from "./hooks/useFileDrop";
 import { useApplicationSettings } from "./hooks/useApplicationSettings";
@@ -148,6 +149,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const pendingPreviewScrollTop = useRef<{ value: number; until: number } | null>(null);
   const pendingEditorLine = useRef<number | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const [replaceTabId, setReplaceTabId] = useState<string | null>(null);
   const searchFocusOriginRef = useRef<{ tabId: string; element: HTMLElement | null } | null>(null);
   const inFlightLoads = useRef(new Set<string>());
   const recentSelfSaves = useRef(new Map<string, number>());
@@ -1827,6 +1829,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
 
   const closeSearch = useCallback(() => {
     if (!activeTab) return;
+    setReplaceTabId(null);
     search.clear();
     dispatch({ type: "SEARCH_VISIBILITY", id: activeTab.id, open: false });
     const restore = panelBeforeSearchRef.current[activeTab.id] ?? null;
@@ -1851,6 +1854,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
       return;
     }
     if (activeTab.searchOpen) {
+      setReplaceTabId(null);
       search.clear();
       dispatch({ type: "SEARCH_VISIBILITY", id: activeTab.id, open: false });
       delete panelBeforeSearchRef.current[activeTab.id];
@@ -1891,6 +1895,31 @@ export function App({ startup }: { startup: DesktopStartup }) {
   });
 
   useDocumentOpenShortcut(openDocument, !printing && !shortcutHelpOpen && !annotationTarget && !cropTarget);
+
+  const replaceAvailable = markdownDocument && canEditActive && viewMode !== "presentation" && !printing && !documentDiff;
+  const openReplace = useCallback(() => {
+    if (!replaceAvailable || !activeTab) return;
+    setReplaceTabId(activeTab.id);
+    openSearch();
+  }, [activeTab, openSearch, replaceAvailable]);
+
+  function applySearchReplacement(replacement: string, all: boolean): number {
+    const current = tabsStateRef.current;
+    const tab = current.tabs.find(item => item.id === current.activeId);
+    if (!replaceAvailable || !tab || tab.id !== activeTab?.id || tab.generation !== activeTab.generation || tab.saving || tab.draft !== previewContent || !search.ready) return 0;
+    const target = all ? undefined : search.results[search.activeIndex];
+    if (!all && !target) return 0;
+    const options = { caseSensitive: search.caseSensitive, regex: search.regex };
+    const updated = replaceSearchMatches(tab.draft, search.query, replacement, options, target);
+    if (updated.count === 0) return 0;
+    dispatch({ type: "DRAFT_CHANGED", id: tab.id, content: updated.content });
+    if (target) {
+      const results = findSearchResults(updated.content, search.query, { ...options, contextLines: 0 }).results;
+      const next = results.findIndex(result => result.line > target.line || (result.line === target.line && result.column >= target.column + replacement.length));
+      search.setActiveIndex(next < 0 ? 0 : next);
+    } else search.setActiveIndex(0);
+    return updated.count;
+  }
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -1966,6 +1995,11 @@ export function App({ startup }: { startup: DesktopStartup }) {
         openSearch();
         return;
       }
+      if (replaceAvailable && event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey && event.key.toLowerCase() === "h") {
+        event.preventDefault();
+        openReplace();
+        return;
+      }
       if (event.ctrlKey && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "p") {
         event.preventDefault();
         void printDocument();
@@ -2009,7 +2043,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeTab, activateRelativeTab, annotationTarget, closeActiveTab, closeSearch, closedTabs, cropTarget, editorMode, goBack, goForward, openSearch, printDocument, reload, renameCodeTarget, saveTab, search, shortcutHelpOpen, toggleFoldAll, updateZoom]);
+  }, [activeTab, activateRelativeTab, annotationTarget, closeActiveTab, closeSearch, closedTabs, cropTarget, editorMode, goBack, goForward, openReplace, openSearch, printDocument, reload, renameCodeTarget, replaceAvailable, saveTab, search, shortcutHelpOpen, toggleFoldAll, updateZoom]);
 
   useEffect(() => {
     const onMouseUp = (event: MouseEvent) => {
@@ -2290,10 +2324,13 @@ export function App({ startup }: { startup: DesktopStartup }) {
           onMove={canEditActive && viewMode !== "presentation" ? moveTocHeading : undefined}
         />}
         search={<div className="document-side-panel__search">
-          <SearchBar search={search} inputRef={searchInputRef} onClose={closeSearch} embedded />
-          {search.results.length > 0
-            ? <SearchResults results={search.results} activeIndex={search.activeIndex} truncated={search.truncated} onSelect={search.setActiveIndex} onActivate={(result) => jumpToSearchResult(result.index)} />
-            : <p className="document-side-panel__empty">{search.query ? "一致する結果はありません。" : "検索語を入力してください。"}</p>}
+          <SearchBar key={activeTab.id} search={search} inputRef={searchInputRef} onClose={closeSearch} embedded replace={replaceAvailable ? {
+            open: replaceTabId === activeTab.id,
+            enabled: !activeTab.saving && activeTab.draft === previewContent,
+            onToggle: () => setReplaceTabId(current => current === activeTab.id ? null : activeTab.id),
+            apply: applySearchReplacement,
+          } : undefined} />
+          {search.ready && search.results.length > 0 && <SearchResults results={search.results} activeIndex={search.activeIndex} truncated={search.truncated} onSelect={search.setActiveIndex} onActivate={(result) => jumpToSearchResult(result.index)} />}
         </div>}
         images={documentSidePanel === "images" && !liteMode && <ImageGallery
           items={imageGalleryItems}

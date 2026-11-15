@@ -2,6 +2,22 @@
   "schemaVersion": 1,
   "overrides": [
     {
+      "file": "web-platform/packages/editor-ui/src/components/SearchBar.tsx",
+      "displayNames": [
+        "置換 {{replace.open ? \" ▴\" : \" ▾\"}}",
+        "置換後のテキスト",
+        "現在の一致を置換",
+        "すべて置換"
+      ],
+      "hosts": {
+        "desktop": "実装: Markdown検索パネルから下書きを置換",
+        "html": "対象外: WebAppの検索は置換操作を渡さない",
+        "php": "対象外: WebAppの検索は置換操作を渡さない",
+        "spfx": "対象外: デスクトップの検索パネル置換"
+      },
+      "evidence": "src/App.tsxのSearchBar replace、web-platform/apps/web/src/WebApp.tsxのSearchBar呼び出しを確認。"
+    },
+    {
       "file": "src/App.tsx",
       "hosts": {
         "desktop": "実装: デスクトップ文書・タブ操作",

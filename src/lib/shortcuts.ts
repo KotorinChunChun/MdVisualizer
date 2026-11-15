@@ -8,6 +8,7 @@ export const SHORTCUTS: ShortcutDefinition[] = [
   { keys: "Ctrl + N", description: "新しい未保存Markdownを作成" },
   { keys: "Ctrl + S", description: "編集中のローカルMarkdownを保存" },
   { keys: "Ctrl + F", description: "文書内を検索" },
+  { keys: "Ctrl + H", description: "Markdown文書内を置換" },
   { keys: "Ctrl + P", description: "印刷／PDF" },
   { keys: "F5", description: "文書を再読込" },
   { keys: "Ctrl + + / Ctrl + ;", description: "表示を拡大" },
