@@ -88,4 +88,17 @@ describe("useApplicationSettings print migration", () => {
     expect(result.current.liteMode).toBe(false);
     expect(mocks.saveSettings.mock.calls.every(([settings]) => !("liteMode" in settings))).toBe(true);
   });
+
+  it("起動時の設定を初回描画から使い、関連付けウィンドウの切替と既定値を分ける", async () => {
+    const initialSettings = { data: { settings: { liteMode: false, defaultMarkdownDisplay: "split", defaultInteractionMode: "edit" }, recoveredFiles: [] } };
+    const setToast = vi.fn();
+    const { result } = renderHook(() => useApplicationSettings(setToast, true, initialSettings));
+    expect(result.current.liteMode).toBe(true);
+    expect(result.current.startupPreferences).toEqual(initialSettings.data.settings);
+    await waitFor(() => expect(mocks.loadMarkdownStyle).toHaveBeenCalled());
+    expect(mocks.loadSettingsStatus).not.toHaveBeenCalled();
+    act(() => { result.current.updateLiteMode(false); result.current.updateLiteMode(true); });
+    expect(result.current.startupPreferences.liteMode).toBe(false);
+    expect(mocks.saveSettings.mock.calls.every(([settings]) => !("liteMode" in settings))).toBe(true);
+  });
 });

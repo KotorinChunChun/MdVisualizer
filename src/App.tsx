@@ -171,6 +171,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const {
     liteMode,
     updateLiteMode,
+    startupPreferences,
     theme,
     zoom,
     documentViewModes,
@@ -196,7 +197,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     saveExternalAppSettings,
     reloadMarkdownStyle,
     openMarkdownStyleFile,
-  } = useApplicationSettings(setToast, startup.launch.liteMode);
+  } = useApplicationSettings(setToast, startup.launch.liteMode, startup.settingsStatus);
 
   const {
     sharePointAuthPrompt,
@@ -295,8 +296,8 @@ export function App({ startup }: { startup: DesktopStartup }) {
   }, []);
   const [contextTab, setContextTab] = useState<{ id: string; x: number; y: number } | null>(null);
   const [closedTabs, setClosedTabs] = useState<ClosedTabState[]>([]);
-  const [previewMode, setPreviewMode] = useState<PreviewMode>("preview");
-  const [interactionMode, setInteractionMode] = useState<InteractionMode>("browse");
+  const [previewMode, setPreviewMode] = useState<PreviewMode>(() => startupPreferences.defaultInteractionMode === "edit" ? "visual" : "preview");
+  const [interactionMode, setInteractionMode] = useState<InteractionMode>(startupPreferences.defaultInteractionMode);
   const [splitDirection, setSplitDirection] = useState<SplitDirection>("auto");
   const visualEditing = interactionMode === "edit";
   const [tabsState, reactDispatch] = useReducer(tabsReducer, startup.launch.paths, paths =>
@@ -358,7 +359,11 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const editorMode: EditorWorkspaceMode = canEditActive && markdownDocument ? activeTab?.editorMode ?? "preview" : "preview";
 
   useEffect(() => {
-    if (!focusNewDocumentRef.current || !activeTab?.untitled || editorMode === "preview") return;
+    if (!focusNewDocumentRef.current || !activeTab?.untitled) return;
+    if (editorMode === "preview") {
+      focusNewDocumentRef.current = false;
+      return;
+    }
     let frame = 0;
     let attempts = 0;
     const focusEditor = () => {
@@ -650,7 +655,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
       const current = tabsStateRef.current.tabs.find((tab) => tab.id === id);
       const discardedAssets = current?.generation === generation && !current.saving
         && (current.changeSequence ?? 0) === (current.reloadSequence ?? 0) ? current.pendingAssets ?? [] : [];
-      dispatch({ type: "LOADED", id, generation, document });
+      dispatch({ type: "LOADED", id, generation, document, markdownDisplay: startupPreferences.defaultMarkdownDisplay });
       if (discardedAssets.length) void discardStagedAssets(discardedAssets.map((asset) => asset.id));
     } catch (error) {
       dispatch({ type: "FAILED", id, generation, error: String(error) });
@@ -658,7 +663,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
       if (path.toLowerCase().startsWith("spmd://")) dismissAuthentication();
       inFlightLoads.current.delete(loadKey);
     }
-  }, [dismissAuthentication]);
+  }, [dismissAuthentication, startupPreferences.defaultMarkdownDisplay]);
 
   useEffect(() => {
     for (const tab of tabsState.tabs) {
@@ -1948,7 +1953,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
       if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "n") {
         event.preventDefault();
         focusNewDocumentRef.current = true;
-        dispatch({ type: "NEW_MARKDOWN" });
+        dispatch({ type: "NEW_MARKDOWN", markdownDisplay: startupPreferences.defaultMarkdownDisplay });
         return;
       }
       if (event.altKey && !event.ctrlKey && !event.metaKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
@@ -2043,7 +2048,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeTab, activateRelativeTab, annotationTarget, closeActiveTab, closeSearch, closedTabs, cropTarget, editorMode, goBack, goForward, openReplace, openSearch, printDocument, reload, renameCodeTarget, replaceAvailable, saveTab, search, shortcutHelpOpen, toggleFoldAll, updateZoom]);
+  }, [activeTab, activateRelativeTab, annotationTarget, closeActiveTab, closeSearch, closedTabs, cropTarget, editorMode, goBack, goForward, openReplace, openSearch, printDocument, reload, renameCodeTarget, replaceAvailable, saveTab, search, shortcutHelpOpen, startupPreferences.defaultMarkdownDisplay, toggleFoldAll, updateZoom]);
 
   useEffect(() => {
     const onMouseUp = (event: MouseEvent) => {
@@ -2267,7 +2272,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
       <TabBar tabs={tabsState.tabs} activeId={tabsState.activeId} onActivate={activateTab} onClose={closeTab} onMove={(id, toIndex) => dispatch({ type: "MOVE", id, toIndex })} onContext={(id, x, y) => setContextTab({ id, x, y })} />
       {activeTab?.kind !== "settings" && <div className="view-controls" aria-label="表示と文書の操作" onDragOver={event => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.dataTransfer.dropEffect = "copy"; } }} onDrop={event => { if (!event.dataTransfer.files.length) return; event.preventDefault(); event.stopPropagation(); for (const file of event.dataTransfer.files) { const path = droppedFilePath(file); if (path && isSupportedDocumentPath(path)) handleOpenDocument(path); } }}>
         <div className="control-group document-actions">
-          <NewDocumentMenu disabled={printing} onNew={extension => { focusNewDocumentRef.current = true; dispatch({ type: "NEW_DOCUMENT", extension }); }} />
+          <NewDocumentMenu disabled={printing} onNew={extension => { focusNewDocumentRef.current = true; dispatch({ type: "NEW_DOCUMENT", extension, markdownDisplay: startupPreferences.defaultMarkdownDisplay }); }} />
           <button type="button" title="開く（Ctrl+O）" aria-keyshortcuts="Control+O" disabled={printing} onClick={() => void openDocument()}>開く</button>
           {markdownDocument && !liteMode && <><button data-ui-command="document.print" type="button" title="印刷／PDF（Ctrl+P）" aria-keyshortcuts="Control+P" disabled={!activeTab?.document || printing || editorMode === "edit"} onClick={() => void printDocument()}>印刷</button>
           <DesktopHtmlExport disabled={!activeTab?.document || printing} getSnapshot={() => activeTab?.document ? { document: activeTab.document, content: activeMarkdownContent, theme: theme === "system" ? document.documentElement.dataset.theme ?? "light" : theme, css: markdownStyleCss, assets: activeTab.pendingAssets ?? [] } : null} />
@@ -2430,6 +2435,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
             onSharePointSettled={dismissAuthentication}
             sharePointAuthenticationReady={authenticationReady}
             apps={externalApps}
+            startupPreferences={startupPreferences}
             presentationLineThreshold={presentationLineThreshold}
             codeBlockFoldMinLines={codeBlockFoldMinLines}
             imageA4TargetWidth={imageA4TargetWidth}

@@ -19,7 +19,7 @@ describe("new Markdown shortcut wiring", () => {
   it("maps Ctrl+N to the untitled Markdown reducer action", () => {
     const source = readFileSync(join(process.cwd(), "src", "App.tsx"), "utf8");
     expect(source).toContain('event.key.toLowerCase() === "n"');
-    expect(source).toContain('dispatch({ type: "NEW_MARKDOWN" })');
+    expect(source).toContain('dispatch({ type: "NEW_MARKDOWN", markdownDisplay: startupPreferences.defaultMarkdownDisplay })');
   });
 });
 

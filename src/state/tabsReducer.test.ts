@@ -14,6 +14,22 @@ const loadedDocument = (path: string) => ({
 });
 
 describe("tabsReducer", () => {
+  it("uses the Markdown default for new and opened documents without resetting a tab on reload", () => {
+    let state = tabsReducer(initialTabsState, { type: "NEW_MARKDOWN", markdownDisplay: "preview" });
+    expect(state.tabs[0].editorMode).toBe("preview");
+    state = tabsReducer(state, { type: "OPEN", path: "C:/docs/opened.md" });
+    const id = state.activeId!;
+    const document = loadedDocument("C:/docs/opened.md");
+    state = tabsReducer(state, { type: "LOADED", id, generation: 1, document, markdownDisplay: "split" });
+    expect(state.tabs[1].editorMode).toBe("split");
+    state = tabsReducer(state, { type: "EDITOR_MODE", id, mode: "edit" });
+    state = tabsReducer(state, { type: "RELOAD", id });
+    state = tabsReducer(state, { type: "LOADED", id, generation: 2, document, markdownDisplay: "preview" });
+    expect(state.tabs[1].editorMode).toBe("edit");
+    state = tabsReducer(state, { type: "NEW_DOCUMENT", extension: "csv", markdownDisplay: "edit" });
+    expect(state.tabs[2].editorMode).toBe("preview");
+  });
+
   it("creates independent dirty untitled Markdown tabs in Edit mode", () => {
     let state = tabsReducer(initialTabsState, { type: "NEW_MARKDOWN" });
     state = tabsReducer(state, { type: "NEW_MARKDOWN" });

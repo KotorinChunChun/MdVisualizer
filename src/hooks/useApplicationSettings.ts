@@ -6,7 +6,8 @@ import { applySyntaxHighlightSettings, DEFAULT_SYNTAX_HIGHLIGHT_SETTINGS, normal
 import { normalizeDocumentViewModes, type ViewMode } from "../lib/viewMode";
 import { normalizeZoom } from "../lib/zoom";
 import type { ToastState } from "../types/app";
-import { DEFAULT_CODE_BLOCK_FOLD_MIN_LINES, normalizeCodeBlockFoldMinLines } from "../lib/editorPreferences";
+import { DEFAULT_CODE_BLOCK_FOLD_MIN_LINES, normalizeCodeBlockFoldMinLines, normalizeStartupPreferences, type StartupPreferences } from "../lib/editorPreferences";
+import type { DesktopStartup } from "../lib/desktopLaunch";
 import {
   DEFAULT_EXTERNAL_APPS,
   DEFAULT_CLIPBOARD_IMAGE_SETTINGS,
@@ -27,8 +28,9 @@ import {
 
 export type AutoReloadSetting = "on" | "off" | "manual";
 
-export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastState | null>>, startInLiteMode = false) {
-  const [liteMode, setLiteMode] = useState(startInLiteMode);
+export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastState | null>>, startInLiteMode = false, initialSettings?: DesktopStartup["settingsStatus"]) {
+  const [startupPreferences, setStartupPreferences] = useState(() => normalizeStartupPreferences(initialSettings && "data" in initialSettings ? initialSettings.data.settings : undefined));
+  const [liteMode, setLiteMode] = useState(startInLiteMode || startupPreferences.liteMode);
   const liteModeChanged = useRef(false);
   const [theme, setTheme] = useState("system");
   const [zoom, setZoom] = useState(100);
@@ -75,6 +77,7 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
     liteModeChanged.current = true;
     setLiteMode(enabled);
     if (startInLiteMode) return;
+    setStartupPreferences(current => ({ ...current, liteMode: enabled }));
     void saveSettings({ liteMode: enabled }).catch(error => setToast({ id: crypto.randomUUID(), message: `ライトモード設定を保存できません: ${String(error)}`, type: "error" }));
   }, [setToast, startInLiteMode]);
 
@@ -120,8 +123,12 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
   }, [printStyle]);
 
   useEffect(() => {
-    void loadSettingsStatus().then(({ settings, recoveredFiles }) => {
-      if (!startInLiteMode && !liteModeChanged.current) setLiteMode(settings.liteMode === true);
+    const settingsResult = !initialSettings ? loadSettingsStatus()
+      : "data" in initialSettings ? Promise.resolve(initialSettings.data) : Promise.reject(initialSettings.error);
+    void settingsResult.then(({ settings, recoveredFiles }) => {
+      const preferences = normalizeStartupPreferences(settings);
+      setStartupPreferences(current => liteModeChanged.current && !startInLiteMode ? { ...preferences, liteMode: current.liteMode } : preferences);
+      if (!startInLiteMode && !liteModeChanged.current) setLiteMode(preferences.liteMode);
       if (typeof settings.theme === "string") {
         themeRef.current = settings.theme;
         setTheme(settings.theme);
@@ -205,7 +212,7 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
     }).catch((error) => {
       setToast({ id: String(Date.now()), message: `設定の読込に失敗しました: ${String(error)}`, type: "error" });
     });
-  }, [acceptMarkdownStyleFile, setToast, startInLiteMode]);
+  }, [acceptMarkdownStyleFile, initialSettings, setToast, startInLiteMode]);
 
   useEffect(() => {
     if (!markdownStylePath) return;
@@ -230,6 +237,7 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
     nextClipboardImage: ClipboardImageSettings,
     nextEmbeddedPathStyle: EmbeddedPathStyle,
     nextCodeBlockFoldMinLines: number = DEFAULT_CODE_BLOCK_FOLD_MIN_LINES,
+    nextStartupPreferences?: StartupPreferences,
   ) => {
     try {
       const previousById = new Map(externalApps.map((app) => [app.id, app]));
@@ -244,7 +252,8 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
       const normalizedEmbeddedPathStyle = normalizeEmbeddedPathStyle(nextEmbeddedPathStyle);
       const styleFile = await saveMarkdownStyle(generateMarkdownStyleCss(normalizedMarkdownStyle));
       const foldMinLines = normalizeCodeBlockFoldMinLines(nextCodeBlockFoldMinLines);
-      await saveSettings({ syntaxHighlight: normalizedSyntaxHighlight, printStyle: normalizedPrintStyle, markdownStyle: normalizedMarkdownStyle, clipboardImage: normalizedClipboardImage, embeddedPathStyle: normalizedEmbeddedPathStyle, codeBlockFoldMinLines: foldMinLines });
+      await saveSettings({ ...nextStartupPreferences, syntaxHighlight: normalizedSyntaxHighlight, printStyle: normalizedPrintStyle, markdownStyle: normalizedMarkdownStyle, clipboardImage: normalizedClipboardImage, embeddedPathStyle: normalizedEmbeddedPathStyle, codeBlockFoldMinLines: foldMinLines });
+      if (nextStartupPreferences) setStartupPreferences(nextStartupPreferences);
       setCodeBlockFoldMinLines(foldMinLines);
       setExternalApps(normalizeExternalApps(saved.externalApps));
       setPresentationLineThreshold(lineThreshold);
@@ -274,6 +283,7 @@ export function useApplicationSettings(setToast: Dispatch<SetStateAction<ToastSt
 
   return {
     liteMode,
+    startupPreferences,
     updateLiteMode,
     theme,
     zoom,

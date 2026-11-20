@@ -15,11 +15,46 @@ import {
 } from "../lib/markdownStyle";
 import "../styles/settings.css";
 import { CodexSkillSettings } from "../features/codex/CodexSkillSettings";
-import { DEFAULT_CODE_BLOCK_FOLD_MIN_LINES, normalizeCodeBlockFoldMinLines } from "../lib/editorPreferences";
+import { DEFAULT_CODE_BLOCK_FOLD_MIN_LINES, normalizeCodeBlockFoldMinLines, normalizeStartupPreferences, type StartupPreferences } from "../lib/editorPreferences";
 import { SharePointSettings } from "./SharePointSettings";
+
+const DEFAULT_STARTUP_PREFERENCES = normalizeStartupPreferences();
+
+function StartupPreferenceFields({ preferences, onChange, saving }: {
+  preferences: StartupPreferences;
+  onChange: (preferences: StartupPreferences) => void;
+  saving: boolean;
+}) {
+  return (
+    <fieldset className="settings-section" disabled={saving}>
+      <legend>起動と初期表示</legend>
+      <label>通常起動時のモード
+        <select aria-label="通常起動時のモード" value={preferences.liteMode ? "lite" : "normal"} onChange={event => onChange({ ...preferences, liteMode: event.target.value === "lite" })} title="次回起動から適用。関連付けで開くファイルはライトモードで起動します。">
+          <option value="normal">通常</option>
+          <option value="lite">ライト</option>
+        </select>
+      </label>
+      <label>Markdownの初期表示
+        <select aria-label="Markdownの初期表示" value={preferences.defaultMarkdownDisplay} onChange={event => onChange({ ...preferences, defaultMarkdownDisplay: event.target.value as StartupPreferences["defaultMarkdownDisplay"] })} title="自動では既存文書をビジュアル、新規文書をコードで開きます。">
+          <option value="auto">自動</option>
+          <option value="edit">コード</option>
+          <option value="split">コード＋ビジュアル</option>
+          <option value="preview">ビジュアル</option>
+        </select>
+      </label>
+      <label>起動時の操作モード
+        <select aria-label="起動時の操作モード" value={preferences.defaultInteractionMode} onChange={event => onChange({ ...preferences, defaultInteractionMode: event.target.value as StartupPreferences["defaultInteractionMode"] })} title="ビジュアル表示の閲覧／編集。次回起動から適用します。">
+          <option value="browse">閲覧</option>
+          <option value="edit">編集</option>
+        </select>
+      </label>
+    </fieldset>
+  );
+}
 
 export function SettingsPanel({
   apps,
+  startupPreferences = DEFAULT_STARTUP_PREFERENCES,
   presentationLineThreshold,
   codeBlockFoldMinLines = DEFAULT_CODE_BLOCK_FOLD_MIN_LINES,
   imageA4TargetWidth = DEFAULT_IMAGE_A4_TARGET_WIDTH,
@@ -39,6 +74,7 @@ export function SettingsPanel({
   sharePointAuthenticationReady = true,
 }: {
   apps: ExternalAppConfig[];
+  startupPreferences?: StartupPreferences;
   onOpenSharePoint?: (path: string) => void;
   onSharePointSettled?: () => void;
   sharePointAuthenticationReady?: boolean;
@@ -55,9 +91,10 @@ export function SettingsPanel({
   markdownStylePath?: string;
   onOpenMarkdownStyle?: () => Promise<void>;
   onReloadMarkdownStyle?: () => Promise<void>;
-  onSave: (apps: ExternalAppConfig[], presentationLineThreshold: number, imageA4TargetWidth: number, imageEqualPadding: number, syntaxHighlight: SyntaxHighlightSettings, printStyle: PrintStyleSettings, markdownStyle: MarkdownStyleSettings, clipboardImage: ClipboardImageSettings, embeddedPathStyle: EmbeddedPathStyle, codeBlockFoldMinLines: number) => Promise<void>;
+  onSave: (apps: ExternalAppConfig[], presentationLineThreshold: number, imageA4TargetWidth: number, imageEqualPadding: number, syntaxHighlight: SyntaxHighlightSettings, printStyle: PrintStyleSettings, markdownStyle: MarkdownStyleSettings, clipboardImage: ClipboardImageSettings, embeddedPathStyle: EmbeddedPathStyle, codeBlockFoldMinLines: number, startupPreferences: StartupPreferences) => Promise<void>;
 }) {
   const [draft, setDraft] = useState(() => apps.map((app) => ({ ...app, args: [...app.args] })));
+  const [startupDraft, setStartupDraft] = useState(startupPreferences);
   const [lineThreshold, setLineThreshold] = useState(presentationLineThreshold);
   const [foldMinLines, setFoldMinLines] = useState(codeBlockFoldMinLines);
   const [a4TargetWidth, setA4TargetWidth] = useState(imageA4TargetWidth);
@@ -71,6 +108,7 @@ export function SettingsPanel({
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   useEffect(() => setDraft(apps.map((app) => ({ ...app, args: [...app.args] }))), [apps]);
+  useEffect(() => setStartupDraft(startupPreferences), [startupPreferences]);
   useEffect(() => setLineThreshold(presentationLineThreshold), [presentationLineThreshold]);
   useEffect(() => setFoldMinLines(codeBlockFoldMinLines), [codeBlockFoldMinLines]);
   useEffect(() => setA4TargetWidth(imageA4TargetWidth), [imageA4TargetWidth]);
@@ -120,7 +158,7 @@ export function SettingsPanel({
     setSaving(true);
     setError(null);
     try {
-      await onSave(draft.map((app, order) => ({ ...app, order })), lineThreshold, a4TargetWidth, equalPadding, syntaxDraft, normalizePrintStyleSettings(printDraft), normalizeMarkdownStyleSettings(markdownStyleDraft), normalizeClipboardImageSettings(clipboardImageDraft), normalizeEmbeddedPathStyle(embeddedPathStyleDraft), normalizeCodeBlockFoldMinLines(foldMinLines));
+      await onSave(draft.map((app, order) => ({ ...app, order })), lineThreshold, a4TargetWidth, equalPadding, syntaxDraft, normalizePrintStyleSettings(printDraft), normalizeMarkdownStyleSettings(markdownStyleDraft), normalizeClipboardImageSettings(clipboardImageDraft), normalizeEmbeddedPathStyle(embeddedPathStyleDraft), normalizeCodeBlockFoldMinLines(foldMinLines), startupDraft);
       setMarkdownStyleDirty(false);
     } catch (reason) {
       setError(String(reason));
@@ -145,6 +183,7 @@ export function SettingsPanel({
       <button type="button" className="settings-save" title="設定を保存（Ctrl+S）" aria-keyshortcuts="Control+S" disabled={saving} onClick={() => void save()}>{saving ? "保存中…" : "保存"}</button>
     </header>
     {error && <p role="alert" className="settings-error">{error}</p>}
+    <StartupPreferenceFields preferences={startupDraft} onChange={setStartupDraft} saving={saving} />
     {onOpenSharePoint && <SharePointSettings onOpen={onOpenSharePoint} onSettled={onSharePointSettled} authenticationReady={sharePointAuthenticationReady} />}
     <CodexSkillSettings />
     <fieldset className="settings-section">

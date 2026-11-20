@@ -13,8 +13,7 @@ impl WindowLaunch {
     pub fn new(paths: Vec<String>, from_file_argument: bool) -> Self {
         let lite_mode = from_file_argument
             && matches!(paths.as_slice(), [path] if Path::new(path).is_absolute()
-                && Path::new(path).extension().and_then(|ext| ext.to_str())
-                    .is_some_and(|ext| ext.eq_ignore_ascii_case("md")));
+                && crate::markdown::is_supported_document(Path::new(path)));
         Self { paths, lite_mode }
     }
 }
@@ -113,16 +112,24 @@ mod tests {
         assert_eq!(options.origin, "host_manual");
     }
     #[test]
-    fn lite_mode_applies_only_to_one_local_md_file_argument() {
-        let md = std::env::current_dir().unwrap().join("日本語 文書.MD").to_string_lossy().into_owned();
-        assert!(WindowLaunch::new(vec![md.clone()], true).lite_mode);
-        assert!(!WindowLaunch::new(vec![md.clone()], false).lite_mode);
-        assert!(!WindowLaunch::new(vec![md.clone(), md], true).lite_mode);
+    fn lite_mode_applies_only_to_one_supported_local_file_argument() {
+        let bundle: serde_json::Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        let associations = bundle["bundle"]["fileAssociations"].as_array().unwrap();
+        assert!(!associations.is_empty());
+        for association in associations {
+            for extension in association["ext"].as_array().unwrap() {
+                let extension = extension.as_str().unwrap().to_ascii_uppercase();
+                let path = std::env::current_dir().unwrap().join(format!("日本語 文書.{extension}")).to_string_lossy().into_owned();
+                assert!(WindowLaunch::new(vec![path.clone()], true).lite_mode, "{extension}");
+                assert!(!WindowLaunch::new(vec![path.clone()], false).lite_mode);
+                assert!(!WindowLaunch::new(vec![path.clone(), path], true).lite_mode);
+            }
+        }
         assert!(!WindowLaunch::new(vec![], true).lite_mode);
-        for path in ["spmd://contoso.sharepoint.com/Wiki/README.md", "https://example.com/README.md"] {
+        for path in ["spmd://contoso.sharepoint.com/Wiki/README.md", "https://example.com/README.md", "relative.md"] {
             assert!(!WindowLaunch::new(vec![path.into()], true).lite_mode);
         }
-        for name in ["README.markdown", "data.tsv", "diagram.svg"] {
+        for name in ["archive.zip", "README"] {
             let path = std::env::current_dir().unwrap().join(name);
             assert!(!WindowLaunch::new(vec![path.to_string_lossy().into_owned()], true).lite_mode);
         }

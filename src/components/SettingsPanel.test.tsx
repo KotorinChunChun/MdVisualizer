@@ -4,6 +4,16 @@ import { DEFAULT_EXTERNAL_APPS } from "../types/settings";
 import { SettingsPanel } from "./SettingsPanel";
 
 describe("SettingsPanel", () => {
+  it("起動モード、Markdownの表示、操作モードを保存する", async () => {
+    const onSave = vi.fn().mockResolvedValue(undefined);
+    render(<SettingsPanel apps={DEFAULT_EXTERNAL_APPS} presentationLineThreshold={10} onSave={onSave} />);
+    fireEvent.change(screen.getByLabelText("通常起動時のモード"), { target: { value: "lite" } });
+    fireEvent.change(screen.getByLabelText("Markdownの初期表示"), { target: { value: "split" } });
+    fireEvent.change(screen.getByLabelText("起動時の操作モード"), { target: { value: "edit" } });
+    fireEvent.click(screen.getByRole("button", { name: "保存" }));
+    await waitFor(() => expect(onSave.mock.calls[0]?.[10]).toEqual({ liteMode: true, defaultMarkdownDisplay: "split", defaultInteractionMode: "edit" }));
+  });
+
   it("コード折畳の既定10行を変更して保存する", async () => {
     const onSave = vi.fn().mockResolvedValue(undefined);
     render(<SettingsPanel apps={DEFAULT_EXTERNAL_APPS} presentationLineThreshold={10} onSave={onSave} />);
