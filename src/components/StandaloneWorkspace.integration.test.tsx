@@ -8,6 +8,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BrowserCapabilitiesContext, desktopBrowserCapabilities } from "./BrowserCapabilities";
 import { StandaloneDocumentPreview } from "./StandaloneDocumentPreview";
+import { WorkspaceViewControls } from "./WorkspaceViewControls";
 import { standaloneEditedContent } from "../lib/standaloneDocument";
 import type { MarkdownLoadResult } from "../types/app";
 import { DRAWIO_ORIGIN } from "../lib/drawio";
@@ -21,8 +22,10 @@ function Workspace({ kind, source }: { kind: MarkdownLoadResult["kind"]; source:
   const [draft, setDraft] = useState(source);
   const [mode, setMode] = useState<"edit" | "preview" | "split">("preview");
   return <BrowserCapabilitiesContext.Provider value={{ ...desktopBrowserCapabilities, canUseCodexActions: false }}>
+    <WorkspaceViewControls code={mode !== "preview"} preview={mode === "edit" ? "off" : "preview"} direction="auto"
+      onDirectionChange={() => {}} onChange={(code, preview) => setMode(preview === "off" ? "edit" : code ? "split" : "preview")} />
     <StandaloneDocumentPreview document={{ path: `C:/tests/test.${kind}`, kind, content: draft, base_dir: "C:/tests", image_paths: [], encoding: "UTF-8", modified_at: "", size_bytes: source.length, revision: "r1" }}
-      imageVersions={{}} theme="light" windowId="test" tabId="test-tab" mode={mode} onModeChange={setMode}
+      imageVersions={{}} theme="light" windowId="test" tabId="test-tab" mode={mode}
       onTextChange={text => setDraft(standaloneEditedContent(source, text))}
       onDrawioSave={text => { setDraft(standaloneEditedContent(source, text)); return true; }} />
     <output data-testid="draft">{draft}</output>
@@ -36,7 +39,7 @@ describe("単独ファイルと既存エディターの接続", () => {
     const source = `名前${delimiter}ID\r\n日本語${delimiter}003\r\n`;
     render(<Workspace kind={kind} source={source} />);
     expect(await screen.findByRole("region", { name: `${kind.toUpperCase()}表` })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "テキスト" }));
+    fireEvent.click(screen.getByRole("button", { name: "コード" }));
     const editor = await screen.findByLabelText("ファイルのテキスト");
     fireEvent.change(editor, { target: { value: `名前${delimiter}ID\n変更${delimiter}003\n` } });
     fireEvent.click(screen.getByRole("button", { name: "ビジュアル" }));
@@ -47,7 +50,7 @@ describe("単独ファイルと既存エディターの接続", () => {
     fireEvent.change(within(dialog).getByLabelText("行 1 列 1"), { target: { value: "表編集" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "反映" }));
     await waitFor(() => expect(screen.getByTestId("draft").textContent).toBe(`名前${delimiter}ID\r\n表編集${delimiter}003\r\n`));
-    fireEvent.click(screen.getByRole("button", { name: "分割" }));
+    fireEvent.click(screen.getByRole("button", { name: "コード｜ビジュアル" }));
     expect(await screen.findByLabelText("ファイルのテキスト")).toBeTruthy();
     expect(screen.getByText("表編集", { selector: "td" })).toBeTruthy();
   });
@@ -76,7 +79,7 @@ describe("単独ファイルと既存エディターの接続", () => {
   it("不正なCSVでもテキストへ戻って修正できる", async () => {
     render(<Workspace kind="csv" source={'name\n"unclosed'} />);
     expect(await screen.findByRole("alert")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "テキスト" }));
+    fireEvent.click(screen.getByRole("button", { name: "コード" }));
     fireEvent.change(await screen.findByLabelText("ファイルのテキスト"), { target: { value: "name\nfixed" } });
     fireEvent.click(screen.getByRole("button", { name: "ビジュアル" }));
     expect(await screen.findByText("fixed", { selector: "td" })).toBeTruthy();
@@ -88,7 +91,7 @@ describe("単独ファイルと既存エディターの接続", () => {
     const iframe = await screen.findByTitle("draw.io editor") as HTMLIFrameElement;
     fireEvent(window, new MessageEvent("message", { origin: DRAWIO_ORIGIN, source: iframe.contentWindow, data: { event: "save", xml: '<mxfile><diagram><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="changed" vertex="1" parent="1"><mxGeometry x="10" y="10" width="50" height="30" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>', exit: true } }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    fireEvent.click(screen.getByRole("button", { name: "テキスト" }));
+    fireEvent.click(screen.getByRole("button", { name: "コード" }));
     expect((await screen.findByLabelText("ファイルのテキスト") as HTMLTextAreaElement).value).toContain('id="changed"');
   });
 

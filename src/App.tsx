@@ -255,7 +255,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     if (choice !== "1") return null;
     return stageStorageAsset(request);
   }, [stageStorageAsset]);
-  const [annotationTarget, setAnnotationTarget] = useState<ImageEditTarget | null>(null);
+  const [annotationTarget, setAnnotationTarget] = useState<(ImageEditTarget & { startBlank?: boolean }) | null>(null);
   const [annotationReturnPreview, setAnnotationReturnPreview] = useState<MediaPreviewTarget | null>(null);
   const [svgEditorTarget, setSvgEditorTarget] = useState<SvgSourceEditTarget | null>(null);
   const [shortcutHelpOpen, setShortcutHelpOpen] = useState(false);
@@ -357,6 +357,8 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const canEditActive = canEditMarkdownDocument(activeTab?.document);
   const markdownDocument = activeTab?.document?.kind === "markdown";
   const editorMode: EditorWorkspaceMode = canEditActive && markdownDocument ? activeTab?.editorMode ?? "preview" : "preview";
+  const standaloneSource = canEditActive && !markdownDocument && activeTab?.document?.kind !== "text";
+  const toolbarEditorMode = standaloneSource ? activeTab?.editorMode ?? "preview" : editorMode;
 
   useEffect(() => {
     if (!focusNewDocumentRef.current || !activeTab?.untitled) return;
@@ -381,7 +383,12 @@ export function App({ startup }: { startup: DesktopStartup }) {
     frame = window.requestAnimationFrame(focusEditor);
     return () => window.cancelAnimationFrame(frame);
   }, [activeTab?.id, activeTab?.untitled, editorMode]);
-  useEffect(() => { if (liteMode) { setCodexOpen(false); setDocumentDiff(null); setAnnotationTarget(null); } }, [liteMode]);
+  useEffect(() => {
+    if (!liteMode) return;
+    setCodexOpen(false);
+    setDocumentDiff(null);
+    setAnnotationTarget(target => target?.startBlank ? target : null);
+  }, [liteMode]);
   const activeMarkdownContent = activeTab?.draft ?? "";
   const previewContent = useDeferredValue(activeMarkdownContent);
   const isHeavyMarkdown = Boolean(activeTab?.document?.kind === "markdown" && (activeTab.document.size_bytes ?? activeMarkdownContent.length) >= 100 * 1024);
@@ -1583,6 +1590,18 @@ export function App({ startup }: { startup: DesktopStartup }) {
     void operation.catch((error) => setToast({ id: String(Date.now()), message: String(error), type: "error" }));
   }, []);
 
+  const newPng = async () => {
+    try {
+      const path = await showSaveDialog({ title: "新規PNGの保存先", defaultPath: "無題.png", filters: [{ name: "PNG画像", extensions: ["png"] }] });
+      if (!path) return;
+      const fullPath = /\.png$/i.test(path) ? path : `${path}.png`;
+      setAnnotationReturnPreview(null);
+      setAnnotationTarget({ fullPath, filename: fullPath.split(/[\\/]/).pop()!, rawSrc: "", storage: "external", startBlank: true });
+    } catch (error) {
+      setToast({ id: crypto.randomUUID(), type: "error", message: `新規PNGの保存先を選択できません: ${String(error)}` });
+    }
+  };
+
   const openSettings = useCallback(() => {
     recordNavigationPoint();
     dispatch({ type: "OPEN_SETTINGS" });
@@ -1648,8 +1667,11 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const pendingModeScroll = useRef<{ line: number; mode: EditorWorkspaceMode } | null>(null);
   const changeEditorMode = useCallback((mode: EditorWorkspaceMode) => {
     const tab = tabsStateRef.current.tabs.find((candidate) => candidate.id === tabsStateRef.current.activeId);
-    if (!tab?.document || tab.document.kind !== "markdown") return;
-    if (tab.editorMode === mode) return;
+    if (!tab?.document || tab.editorMode === mode) return;
+    if (tab.document.kind !== "markdown") {
+      dispatch({ type: "EDITOR_MODE", id: tab.id, mode });
+      return;
+    }
     const container = containerRef.current;
     const fromPreview = tab.editorMode === "preview" || (tab.editorMode === "split" && !editorRef.current?.contains(document.activeElement));
     const blocks = fromPreview ? [...(markdownRef.current?.querySelectorAll<HTMLElement>("[data-source-line]") ?? [])].filter(block => block.getClientRects().length > 0) : [];
@@ -2272,7 +2294,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
       <TabBar tabs={tabsState.tabs} activeId={tabsState.activeId} onActivate={activateTab} onClose={closeTab} onMove={(id, toIndex) => dispatch({ type: "MOVE", id, toIndex })} onContext={(id, x, y) => setContextTab({ id, x, y })} />
       {activeTab?.kind !== "settings" && <div className="view-controls" aria-label="表示と文書の操作" onDragOver={event => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.dataTransfer.dropEffect = "copy"; } }} onDrop={event => { if (!event.dataTransfer.files.length) return; event.preventDefault(); event.stopPropagation(); for (const file of event.dataTransfer.files) { const path = droppedFilePath(file); if (path && isSupportedDocumentPath(path)) handleOpenDocument(path); } }}>
         <div className="control-group document-actions">
-          <NewDocumentMenu disabled={printing} onNew={extension => { focusNewDocumentRef.current = true; dispatch({ type: "NEW_DOCUMENT", extension, markdownDisplay: startupPreferences.defaultMarkdownDisplay }); }} />
+          <NewDocumentMenu disabled={printing} onNewPng={() => void newPng()} onNew={extension => { focusNewDocumentRef.current = true; dispatch({ type: "NEW_DOCUMENT", extension, markdownDisplay: startupPreferences.defaultMarkdownDisplay }); }} />
           <button type="button" title="開く（Ctrl+O）" aria-keyshortcuts="Control+O" disabled={printing} onClick={() => void openDocument()}>開く</button>
           {markdownDocument && !liteMode && <><button data-ui-command="document.print" type="button" title="印刷／PDF（Ctrl+P）" aria-keyshortcuts="Control+P" disabled={!activeTab?.document || printing || editorMode === "edit"} onClick={() => void printDocument()}>印刷</button>
           <DesktopHtmlExport disabled={!activeTab?.document || printing} getSnapshot={() => activeTab?.document ? { document: activeTab.document, content: activeMarkdownContent, theme: theme === "system" ? document.documentElement.dataset.theme ?? "light" : theme, css: markdownStyleCss, assets: activeTab.pendingAssets ?? [] } : null} />
@@ -2281,8 +2303,21 @@ export function App({ startup }: { startup: DesktopStartup }) {
           <button type="button" title="再読込（F5）。未保存の編集は保護します" aria-keyshortcuts="F5" disabled={!activeTab?.document || activeTab.untitled} onClick={reload}>再読込</button>
           <button data-ui-command="document.save" type="button" title="保存（Ctrl+S）" aria-keyshortcuts="Control+S" disabled={!activeTab?.dirty || activeTab.saving} onClick={() => activeTab && void saveTab(activeTab.id)}>{activeTab?.saving ? "保存中…" : "保存"}</button>
         </div>
-        {markdownDocument && <div className="control-group editor-mode-controls" aria-label="編集画面">
-          <WorkspaceViewControls interactionMode={interactionMode} onInteractionModeChange={setInteractionMode} betweenPreviewAndDirection={!liteMode && <button data-ui-command="document.diff" type="button" className={`document-action-button${documentDiff !== null ? " is-active" : ""}`} aria-pressed={documentDiff !== null} disabled={!canEditActive || activeTab?.untitled} onClick={() => void toggleDocumentDiff()}>差分</button>} code={editorMode !== "preview"} preview={editorMode === "edit" ? "off" : editorMode === "split" ? "preview" : previewMode} direction={splitDirection} disabled={!canEditActive} onDirectionChange={setSplitDirection} onChange={(code, preview) => { setPreviewMode(preview); changeEditorMode(preview === "off" ? "edit" : code ? "split" : "preview"); }} />
+        {(markdownDocument || standaloneSource) && <div className="control-group editor-mode-controls" aria-label="編集画面">
+          <WorkspaceViewControls
+            interactionMode={markdownDocument ? interactionMode : undefined}
+            onInteractionModeChange={markdownDocument ? setInteractionMode : undefined}
+            betweenPreviewAndDirection={markdownDocument && !liteMode && <button data-ui-command="document.diff" type="button" className={`document-action-button${documentDiff !== null ? " is-active" : ""}`} aria-pressed={documentDiff !== null} disabled={!canEditActive || activeTab?.untitled} onClick={() => void toggleDocumentDiff()}>差分</button>}
+            code={toolbarEditorMode !== "preview"}
+            preview={toolbarEditorMode === "edit" ? "off" : markdownDocument && toolbarEditorMode === "preview" ? previewMode : "preview"}
+            direction={splitDirection}
+            disabled={!canEditActive}
+            onDirectionChange={setSplitDirection}
+            onChange={(code, preview) => {
+              if (markdownDocument) setPreviewMode(preview);
+              changeEditorMode(preview === "off" ? "edit" : code ? "split" : "preview");
+            }}
+          />
         </div>
         }<ExternalActions
           apps={activeSharePoint ? [] : externalApps.filter((app) => app.target === "document")}
@@ -2294,7 +2329,9 @@ export function App({ startup }: { startup: DesktopStartup }) {
           }}
         />
         {autoReload === "manual" && activeTab?.externalChanged && <button type="button" className="pending-reload" onClick={reload}>変更あり: 再読込</button>}
-        <label className="lite-mode-toggle"><input type="checkbox" checked={liteMode} onChange={event => updateLiteMode(event.target.checked)} />ライトモード</label>
+        <div className="workspace-view-controls lite-mode-toggle">
+          <button type="button" data-ui-command="view.lite" aria-pressed={liteMode} title="ライトモードを切り替え" onClick={() => updateLiteMode(!liteMode)}>Lite</button>
+        </div>
         {!liteMode && <button ref={codexButtonRef} className="codex-toolbar-action" type="button" disabled={printing} aria-expanded={codexOpen} onClick={() => {
           setCodexOpen(!codexOpen);
         }}>AI</button>}
@@ -2466,7 +2503,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
           <StandaloneDocumentPreview
             key={activeTab.id}
             mode={activeTab.editorMode}
-            onModeChange={mode => dispatch({ type: "EDITOR_MODE", id: activeTab.id, mode })}
+            direction={splitDirection}
             document={{ ...activeTab.document, content: activeTab.draft }}
             imageVersions={imageVersions}
             contentRef={markdownRef}
@@ -2644,9 +2681,10 @@ export function App({ startup }: { startup: DesktopStartup }) {
           equalPadding={imageEqualPadding}
         />
       )}
-      {!liteMode && annotationTarget && <ImageEditingDialog
+      {annotationTarget && (!liteMode || annotationTarget.startBlank) && <ImageEditingDialog
         target={annotationTarget}
-        onPaint={annotationTarget.storage === "external" && annotationTarget.fullPath ? async (target) => {
+        startBlank={annotationTarget.startBlank}
+        onPaint={!annotationTarget.startBlank && annotationTarget.storage === "external" && annotationTarget.fullPath ? async (target) => {
           if (!target.fullPath) throw new Error("画像パスがありません。");
           if (target.createNew) {
             await createRenderedImage(target.fullPath, (await import("./lib/rasterEditor2Host")).pngBytes(target.rawSrc));

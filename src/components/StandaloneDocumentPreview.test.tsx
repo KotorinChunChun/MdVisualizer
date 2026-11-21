@@ -3,14 +3,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { MarkdownLoadResult } from "../types/app";
 
 vi.mock("./MermaidBlock", () => ({
-  MermaidBlock: ({ source, mode, diagramCount, headingTitle, editable, onSourceChange }: { source: string; mode: string; diagramCount: number; headingTitle?: string; editable?: boolean; onSourceChange?: (source: string) => void }) => (
-    <button type="button" data-testid="mermaid-preview" data-mode={mode} data-count={diagramCount} data-title={headingTitle} data-editable={String(editable)} onClick={() => onSourceChange?.("flowchart LR\nA --> C")}>{source}</button>
+  MermaidBlock: ({ source, mode, diagramCount, headingTitle, editable, onSourceChange, showViewControls }: { source: string; mode: string; diagramCount: number; headingTitle?: string; editable?: boolean; onSourceChange?: (source: string) => void; showViewControls?: boolean }) => (
+    <button type="button" data-testid="mermaid-preview" data-mode={mode} data-count={diagramCount} data-title={headingTitle} data-editable={String(editable)} data-view-controls={String(showViewControls)} onClick={() => onSourceChange?.("flowchart LR\nA --> C")}>{source}</button>
   ),
 }));
 
 vi.mock("./DrawioBlock", () => ({
-  DrawioBlock: ({ source, headingTitle, onSave }: { source: string; headingTitle?: string; onSave?: (source: string) => void }) => (
-    <button type="button" data-testid="drawio-preview" data-title={headingTitle} onClick={() => onSave?.("<mxfile><diagram name=\"saved\"/></mxfile>")}>{source}</button>
+  DrawioBlock: ({ source, headingTitle, onSave, showViewControls }: { source: string; headingTitle?: string; onSave?: (source: string) => void; showViewControls?: boolean }) => (
+    <button type="button" data-testid="drawio-preview" data-title={headingTitle} data-view-controls={String(showViewControls)} onClick={() => onSave?.("<mxfile><diagram name=\"saved\"/></mxfile>")}>{source}</button>
   ),
 }));
 
@@ -49,6 +49,8 @@ describe("StandaloneDocumentPreview", () => {
     expect(screen.getByTestId("mermaid-preview").getAttribute("data-count")).toBe("1");
     expect(screen.getByTestId("mermaid-preview").dataset.title).toBe("flow.mmd");
     expect(screen.getByTestId("mermaid-preview").dataset.editable).toBe("true");
+    expect(screen.getByTestId("mermaid-preview").dataset.viewControls).toBe("false");
+    expect(screen.queryByRole("group", { name: "ファイルの表示" })).toBeNull();
     screen.getByTestId("mermaid-preview").click();
     expect(onTextChange).toHaveBeenCalledWith("flowchart LR\nA --> C");
   });
@@ -67,6 +69,7 @@ describe("StandaloneDocumentPreview", () => {
     (await screen.findByTestId("drawio-preview")).click();
     expect((await screen.findByTestId("drawio-preview")).textContent).toContain("mxfile");
     expect(screen.getByTestId("drawio-preview").dataset.title).toBe("system.drawio");
+    expect(screen.getByTestId("drawio-preview").dataset.viewControls).toBe("false");
     expect(onDrawioSave).toHaveBeenCalledWith("<mxfile><diagram name=\"saved\"/></mxfile>");
   });
 });

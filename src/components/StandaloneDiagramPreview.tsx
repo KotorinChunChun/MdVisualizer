@@ -13,8 +13,8 @@ export function StandaloneDiagramPreview({ document, theme, windowId, tabId, onM
   const [svgEditing, setSvgEditing] = useState(false);
   return <Suspense fallback={<div role="status">図を読み込んでいます…</div>}>
     <div className="standalone-diagram">
-    {document.kind === "mermaid" ? <MermaidBlock source={document.content} theme={theme} mode="on" windowId={windowId} tabId={tabId} blockId="standalone-document" diagramIndex={0} diagramCount={1} headingTitle={title} editable={Boolean(onChange)} onSourceChange={onChange} onMediaOpen={onMediaOpen} />
-      : <DrawioBlock source={document.content} theme={theme} blockId="standalone-document" headingTitle={title} onSave={onChange} onEdit={document.kind === "svg" && onChange ? () => setSvgEditing(true) : undefined} onMediaOpen={onMediaOpen} />}
+    {document.kind === "mermaid" ? <MermaidBlock source={document.content} theme={theme} mode="on" windowId={windowId} tabId={tabId} blockId="standalone-document" diagramIndex={0} diagramCount={1} headingTitle={title} showViewControls={false} editable={Boolean(onChange)} onSourceChange={onChange} onMediaOpen={onMediaOpen} />
+      : <DrawioBlock source={document.content} theme={theme} blockId="standalone-document" headingTitle={title} showViewControls={false} onSave={onChange} onEdit={document.kind === "svg" && onChange ? () => setSvgEditing(true) : undefined} onMediaOpen={onMediaOpen} />}
     </div>
     {svgEditing && onChange && <SvgSourceEditor target={{ filename: title ?? "diagram.svg", svg: document.content }} saveLabel="反映" onCancel={() => setSvgEditing(false)} onSave={async svg => {
       if (await onChange(svg) === false) throw new Error("対象の文書が変更されたため反映できませんでした。");

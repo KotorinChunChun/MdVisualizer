@@ -6,6 +6,18 @@ import { DocumentSaveContext } from "../contexts/DocumentSaveContext";
 describe("TableEditorDialog grid editing", () => {
   afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
+  it("同じ右上の操作欄から反映・キャンセルできる", () => {
+    const onSave = vi.fn(() => true);
+    const onCancel = vi.fn();
+    render(<TableEditorDialog initialHeaders={["A"]} initialRows={[["1"]]} onCancel={onCancel} onSave={onSave} />);
+    const header = screen.getByRole("dialog", { name: "表を編集" }).querySelector("header")!;
+    fireEvent.click(within(header).getByRole("button", { name: "キャンセル" }));
+    expect(onCancel).toHaveBeenCalledOnce();
+    expect(onSave).not.toHaveBeenCalled();
+    fireEvent.click(within(header).getByRole("button", { name: "反映" }));
+    expect(onSave).toHaveBeenCalledOnce();
+  });
+
   it("moves between cells with Enter and arrow keys", async () => {
     render(<TableEditorDialog initialHeaders={["A", "B"]} initialRows={[["1", "2"]]} onCancel={() => undefined} onSave={() => true} />);
     const firstHeader = screen.getByRole("textbox", { name: "列 1の見出し" });

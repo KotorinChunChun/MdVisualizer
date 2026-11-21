@@ -95,24 +95,24 @@ try {
     return { tabs: 4, boundary: 'native event to tabs; physical OS drag not simulated' };
   });
   await step('ライトモード切替', async () => {
-    await evaluate(`document.querySelector('.lite-mode-toggle input').click()`);
+    await evaluate(`document.querySelector('[data-ui-command="view.lite"]').click()`);
     await wait(`!!document.querySelector('[data-ui-command="document.diff"]')`);
-    await evaluate(`document.querySelector('.lite-mode-toggle input').click()`);
+    await evaluate(`document.querySelector('[data-ui-command="view.lite"]').click()`);
     await wait(`!!document.querySelector('.lite-markdown') && !document.querySelector('[data-ui-command="document.diff"]')`);
-    assert.equal(await evaluate(`document.querySelector('.lite-mode-toggle input').checked`), true);
+    assert.equal(await evaluate(`document.querySelector('[data-ui-command="view.lite"]').getAttribute('aria-pressed')`), 'true');
   });
-  await step('新規7形式の候補とTXT作成', async () => {
+  await step('新規8形式の候補とTXT作成', async () => {
     await evaluate(`document.querySelector('.new-document-menu > button').click()`);
     const names = await evaluate(`[...document.querySelectorAll('.new-document-menu [role="menuitem"]')].map(x=>x.textContent)`);
-    assert.deepEqual(names, ['*.md', '*.txt', '*.csv', '*.tsv', '*.svg', '*.drawio', '*.mmd']);
+    assert.deepEqual(names, ['*.md', '*.txt', '*.csv', '*.tsv', '*.svg', '*.drawio', '*.mmd', '*.png']);
     await evaluate(`[...document.querySelectorAll('[role="menuitem"]')].find(x=>x.textContent==='*.txt').click()`);
     await wait(`!!document.querySelector('textarea[aria-label="テキスト本文"]')`);
     await evaluate(`(() => { const input=document.querySelector('textarea'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(input,'# 下書き003'); input.dispatchEvent(new Event('input',{bubbles:true})); })()`);
     await wait(`!document.querySelector('[data-ui-command="document.save"]').disabled`);
-    await evaluate(`document.querySelector('.lite-mode-toggle input').click()`);
-    await wait(`document.querySelector('textarea')?.value === '# 下書き003' && !document.querySelector('.lite-mode-toggle input').checked`);
-    await evaluate(`document.querySelector('.lite-mode-toggle input').click()`);
-    await wait(`document.querySelector('textarea')?.value === '# 下書き003' && document.querySelector('.lite-mode-toggle input').checked`);
+    await evaluate(`document.querySelector('[data-ui-command="view.lite"]').click()`);
+    await wait(`document.querySelector('textarea')?.value === '# 下書き003' && document.querySelector('[data-ui-command="view.lite"]').getAttribute('aria-pressed') === 'false'`);
+    await evaluate(`document.querySelector('[data-ui-command="view.lite"]').click()`);
+    await wait(`document.querySelector('textarea')?.value === '# 下書き003' && document.querySelector('[data-ui-command="view.lite"]').getAttribute('aria-pressed') === 'true'`);
     assert.equal(await evaluate(`document.querySelectorAll('.tab').length`), 5);
     return { names, draftRetained: true, tabsRetained: true };
   });

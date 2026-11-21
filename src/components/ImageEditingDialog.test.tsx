@@ -10,6 +10,17 @@ const safe = "data:image/png;base64,aGVsbG8=";
 const props = () => ({ target: { rawSrc: "http://asset.localhost/C/test.jpg", fullPath: "C:\\test.jpg", filename: "test.jpg", storage: "external" as const }, imageVersion: 0, onApply: vi.fn(), onCancel: vi.fn(), onError: vi.fn() });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.clearAllMocks(); });
 describe("画像編集選択と安全な読込み", () => {
+  it("新規PNGは保存先の画像を読み込まず、白紙を新規作成としてエディターへ渡す", () => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({ fillRect: vi.fn() } as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue(safe);
+    const p = props();
+    render(<ImageEditingDialog {...p} startBlank target={{ ...p.target, filename: "新規.png", fullPath: "C:\\新規.png", rawSrc: "" }} />);
+    fireEvent.click(screen.getByRole("button", { name: "ラスタ編集2" }));
+    expect(JSON.parse(screen.getByTestId("new").textContent!)).toMatchObject({ createNew: true, fullPath: "C:\\新規.png", rawSrc: safe });
+    expect(readImageForEdit).not.toHaveBeenCalled();
+    expect(p.onApply).not.toHaveBeenCalled();
+  });
+
   it("読込み失敗後に元画像を再試行できる", async () => {
     vi.mocked(readImageForEdit).mockRejectedValueOnce(new Error("読込み失敗")).mockResolvedValue(safe);
     render(<ImageEditingDialog {...props()} />);

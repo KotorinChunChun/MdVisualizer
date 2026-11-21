@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NEW_DOCUMENT_FORMATS, type NewDocumentExtension } from "../lib/documentFormats";
 
-export function NewDocumentMenu({ disabled, onNew }: { disabled?: boolean; onNew: (extension: NewDocumentExtension) => void }) {
+export function NewDocumentMenu({ disabled, onNew, onNewPng }: { disabled?: boolean; onNew: (extension: NewDocumentExtension) => void; onNewPng: () => void }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -22,6 +22,9 @@ export function NewDocumentMenu({ disabled, onNew }: { disabled?: boolean; onNew
     }
   }}>
     <button ref={button} type="button" title="新規（Ctrl+NでMarkdown）" aria-haspopup="menu" aria-expanded={open} disabled={disabled} onClick={() => setOpen(!open)}>新規▼</button>
-    {open && <div role="menu" aria-label="新規ファイル">{NEW_DOCUMENT_FORMATS.map(format => <button key={format.extension} role="menuitem" type="button" onClick={() => { setOpen(false); onNew(format.extension); }}>{`*.${format.extension}`}</button>)}</div>}
+    {open && <div role="menu" aria-label="新規ファイル">
+      {NEW_DOCUMENT_FORMATS.map(format => <button key={format.extension} role="menuitem" type="button" onClick={() => { setOpen(false); onNew(format.extension); }}>{`*.${format.extension}`}</button>)}
+      <button role="menuitem" type="button" onClick={() => { setOpen(false); button.current?.focus(); onNewPng(); }}>*.png</button>
+    </div>}
   </div>;
 }

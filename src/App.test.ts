@@ -55,7 +55,8 @@ describe("document workspace controls", () => {
 
   it("places Diff between interaction controls and split direction", () => {
     const source = readFileSync(join(process.cwd(), "src", "App.tsx"), "utf8");
-    expect(source).toContain("<WorkspaceViewControls interactionMode={interactionMode} onInteractionModeChange={setInteractionMode} betweenPreviewAndDirection={<button data-ui-command=\"document.diff\"");
+    expect(source).toContain('interactionMode={markdownDocument ? interactionMode : undefined}');
+    expect(source).toContain('betweenPreviewAndDirection={markdownDocument && !liteMode && <button data-ui-command="document.diff"');
   });
 
   it("keeps the side rail when code is visible and keeps preview actions outside the scrolled body", () => {

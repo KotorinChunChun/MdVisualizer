@@ -5,7 +5,7 @@ export function StandaloneTableView({ source, language, onChange, enableCodex = 
   source: string; language: "csv" | "tsv"; enableCodex?: boolean;
   onChange?: (source: string) => boolean | void | Promise<boolean | void>;
 }) {
-  return <div className="standalone-table-view"><DelimitedTableBlock language={language} source={source} initialPageSize={50} enableCodex={enableCodex} onSave={onChange ? edited => {
+  return <div className="standalone-table-view"><DelimitedTableBlock language={language} source={source} initialPageSize={50} enableCodex={enableCodex} showViewControls={false} onSave={onChange ? edited => {
     const ending = source.match(/\r\n|\r|\n/)?.[0] ?? "\n";
     const terminal = source.match(/(?:\r\n|\r|\n)$/)?.[0] ?? "";
     return onChange(edited.replace(/\r\n|\r|\n/g, ending) + terminal);

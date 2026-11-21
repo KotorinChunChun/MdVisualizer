@@ -18,12 +18,13 @@ await fs.writeFile(path.join(directory, 'harness.html'), `<html><body><div id="r
 await fs.writeFile(path.join(directory, 'harness.tsx'), `
 import React,{useState} from 'react'; import{createRoot}from'react-dom/client';
 import{StandaloneDocumentPreview}from'/src/components/StandaloneDocumentPreview';
+import{WorkspaceViewControls}from'/src/components/WorkspaceViewControls';
 import{BrowserCapabilitiesContext}from'/src/components/BrowserCapabilities';
 import '/src/styles/app.css';import '/src/styles/content.css';import '/src/styles/themes.css';import '/src/styles/file-workspace.css';
 const sources={svg:'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480"></svg>',drawio:'<mxfile><diagram><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>',mermaid:'flowchart LR\\nA-->B',csv:'name,id\\r\\n日本語,003\\r\\n',tsv:'name\\tid\\r\\n日本語\\t003\\r\\n',text:'# plain text'};
 const kind=new URL(location.href).searchParams.get('kind');
 document.documentElement.dataset.theme=new URL(location.href).searchParams.get('theme');
-function Harness(){const[draft,setDraft]=useState(sources[kind]);return <BrowserCapabilitiesContext.Provider value={{canRunPowerShell:false,canUseCodexActions:false,canCopyBitmap:false,canOpenContainingFolder:false}}><div className="app-container"><div style={{height:48,flex:'none'}}>CLI layout fixture</div><div className="ai-document-layout"><div className="document-workspace"><div className="document-panes"><div className="preview-pane"><main className="preview-container view-file"><StandaloneDocumentPreview document={{path:'fixture.'+kind,kind,content:draft,base_dir:'',image_paths:[],encoding:'UTF-8',modified_at:'',size_bytes:0,revision:'r1'}} imageVersions={{}} theme="light" windowId="cli" tabId="cli" onTextChange={setDraft} onDrawioSave={setDraft}/></main></div></div></div></div></div></BrowserCapabilitiesContext.Provider>};
+function Harness(){const[draft,setDraft]=useState(sources[kind]);const[mode,setMode]=useState('preview');const[direction,setDirection]=useState('auto');return <BrowserCapabilitiesContext.Provider value={{canRunPowerShell:false,canUseCodexActions:false,canCopyBitmap:false,canOpenContainingFolder:false}}><div className="app-container"><div className="view-controls">{kind!=='text'&&<WorkspaceViewControls code={mode!=='preview'} preview={mode==='edit'?'off':'preview'} direction={direction} onDirectionChange={setDirection} onChange={(code,preview)=>setMode(preview==='off'?'edit':code?'split':'preview')}/>}</div><div className="ai-document-layout"><div className="document-workspace"><div className="document-panes"><div className="preview-pane"><main className="preview-container view-file"><StandaloneDocumentPreview document={{path:'fixture.'+kind,kind,content:draft,base_dir:'',image_paths:[],encoding:'UTF-8',modified_at:'',size_bytes:0,revision:'r1'}} imageVersions={{}} mode={mode} direction={direction} theme="light" windowId="cli" tabId="cli" onTextChange={setDraft} onDrawioSave={setDraft}/></main></div></div></div></div></div></BrowserCapabilitiesContext.Provider>};
 createRoot(document.getElementById('root')).render(<Harness/>);
 `);
 const server = await createServer({ root, configFile: false, plugins: [react()], optimizeDeps: { entries: [relative + '/harness.html'] }, server: { host: '127.0.0.1', port: 1424, strictPort: true }, logLevel: 'error' });
@@ -62,12 +63,27 @@ try {
     }
     if (kind === 'csv' || kind === 'tsv') assert(!requests.some(url => url.includes('/features/codex/TableCodexAction')), 'AIが無効なら表のAI実装も読み込まない');
     if (kind !== 'text') {
-      await page.getByRole('button', { name: '分割', exact: true }).click();
+      assert.equal(await page.locator('.standalone-file-toolbar, .mermaid-toolbar__view').count(), 0);
+      assert.equal(await page.getByRole('button', { name: 'コード', exact: true }).count(), 1);
+      await page.getByRole('button', { name: 'コード｜ビジュアル', exact: true }).click();
       await page.getByLabel('ファイルのテキスト').waitFor();
       assert.equal(await page.locator('.standalone-file-pane').count(), 2);
       const split = await page.locator('.standalone-file-source').boundingBox();
       assert(split.height > 100 && split.width >= 550, `${kind}: 狭幅では上下分割する`);
+      await page.getByLabel('分割方向').selectOption('horizontal');
+      await page.waitForFunction(() => document.querySelector('.standalone-file-panes')?.dataset.direction === 'horizontal');
+      assert((await page.locator('.standalone-file-source').boundingBox()).width < split.width, `${kind}: 左右分割を選べる`);
       await page.getByRole('button', { name: 'ビジュアル', exact: true }).click();
+      if (kind === 'csv' || kind === 'tsv') {
+        await page.getByRole('button', { name: '表を編集' }).click();
+        const dialog = page.getByRole('dialog', { name: '表を編集' });
+        const actions = dialog.locator('header .table-editor-header-actions');
+        await actions.getByRole('button', { name: '反映' }).waitFor();
+        const [dialogBounds, actionBounds] = await Promise.all([dialog.boundingBox(), actions.boundingBox()]);
+        assert(actionBounds.y - dialogBounds.y < 30, `${kind}: 反映・キャンセルは上端に並ぶ`);
+        assert(dialogBounds.x + dialogBounds.width - actionBounds.x - actionBounds.width < 20, `${kind}: 反映・キャンセルは右端に並ぶ`);
+        await actions.getByRole('button', { name: 'キャンセル' }).click();
+      }
       if (kind === 'svg' || kind === 'drawio') {
         await page.getByRole('button', { name: '編集', exact: true }).click();
         const dialog = page.getByRole('dialog'); await dialog.waitFor();
