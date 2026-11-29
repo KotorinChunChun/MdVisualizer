@@ -17,7 +17,7 @@ import { ContextMenu } from "./components/ContextMenu";
 import { PreviewContextMenu } from "./components/PreviewContextMenu";
 import { StatusBar } from "./components/StatusBar";
 import type { ExternalFileRenameContext, ExternalTableChangeContext } from "./components/MarkdownPreview";
-import { WorkspaceViewControls, type InteractionMode, type PreviewMode, type SplitDirection } from "./components/WorkspaceViewControls";
+import { WorkspaceViewControls, type InteractionMode, type SplitDirection } from "./components/WorkspaceViewControls";
 import { DocumentSaveContext } from "./contexts/DocumentSaveContext";
 import { Toast } from "./components/Toast";
 import { SearchBar } from "./components/SearchBar";
@@ -296,7 +296,6 @@ export function App({ startup }: { startup: DesktopStartup }) {
   }, []);
   const [contextTab, setContextTab] = useState<{ id: string; x: number; y: number } | null>(null);
   const [closedTabs, setClosedTabs] = useState<ClosedTabState[]>([]);
-  const [previewMode, setPreviewMode] = useState<PreviewMode>(() => startupPreferences.defaultInteractionMode === "edit" ? "visual" : "preview");
   const [interactionMode, setInteractionMode] = useState<InteractionMode>(startupPreferences.defaultInteractionMode);
   const [splitDirection, setSplitDirection] = useState<SplitDirection>("auto");
   const visualEditing = interactionMode === "edit";
@@ -359,6 +358,8 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const editorMode: EditorWorkspaceMode = canEditActive && markdownDocument ? activeTab?.editorMode ?? "preview" : "preview";
   const standaloneSource = canEditActive && !markdownDocument && activeTab?.document?.kind !== "text";
   const toolbarEditorMode = standaloneSource ? activeTab?.editorMode ?? "preview" : editorMode;
+  const toolbarPreviewMode = toolbarEditorMode === "edit" ? "off"
+    : toolbarEditorMode === "preview" && markdownDocument && !liteMode && visualEditing ? "visual" : "preview";
 
   useEffect(() => {
     if (!focusNewDocumentRef.current || !activeTab?.untitled) return;
@@ -2309,12 +2310,11 @@ export function App({ startup }: { startup: DesktopStartup }) {
             onInteractionModeChange={markdownDocument ? setInteractionMode : undefined}
             betweenPreviewAndDirection={markdownDocument && !liteMode && <button data-ui-command="document.diff" type="button" className={`document-action-button${documentDiff !== null ? " is-active" : ""}`} aria-pressed={documentDiff !== null} disabled={!canEditActive || activeTab?.untitled} onClick={() => void toggleDocumentDiff()}>差分</button>}
             code={toolbarEditorMode !== "preview"}
-            preview={toolbarEditorMode === "edit" ? "off" : markdownDocument && toolbarEditorMode === "preview" ? previewMode : "preview"}
+            preview={toolbarPreviewMode}
             direction={splitDirection}
             disabled={!canEditActive}
             onDirectionChange={setSplitDirection}
             onChange={(code, preview) => {
-              if (markdownDocument) setPreviewMode(preview);
               changeEditorMode(preview === "off" ? "edit" : code ? "split" : "preview");
             }}
           />
