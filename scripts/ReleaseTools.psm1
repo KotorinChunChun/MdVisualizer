@@ -8,7 +8,12 @@ function ConvertTo-MsixVersion {
         [string]$Version
     )
 
-    $numericVersion = ($Version -split "-", 2)[0]
+    # Cargo/TauriのSemVer表記からMSIXの第4成分を取り出す。
+    $numericVersion = if ($Version -cmatch '^(\d+\.\d+\.\d+)\+(?:beta\.)?(\d+)$') {
+        "$($Matches[1]).$($Matches[2])"
+    } else {
+        ($Version -split "-", 2)[0]
+    }
     $parts = $numericVersion.Split(".")
     if ($parts.Count -lt 1 -or $parts.Count -gt 4) {
         throw "The application version must contain between one and four numeric parts: $Version"
@@ -244,12 +249,40 @@ function Get-ConfiguredMsixVersion {
     return ConvertTo-MsixVersion -Version (Get-ConfiguredApplicationVersion -Configuration $Configuration)
 }
 
+function Get-ReleaseResourceVersion {
+    param([Parameter(Mandatory)][pscustomobject]$Configuration)
+    $applicationVersion = Get-ConfiguredApplicationVersion -Configuration $Configuration
+    $msixVersion = Get-ConfiguredMsixVersion -Configuration $Configuration
+    if ((ConvertTo-MsixVersion $applicationVersion) -cne $msixVersion) {
+        throw 'アプリ、実行ファイル、MSIXの版が一致しません。'
+    }
+    # tauri-buildは数値のbuild metadataをWindows VERSIONINFOの第4成分にする。
+    if ($applicationVersion -cmatch '^(\d+\.\d+\.\d+)(?:\+(?:beta\.)?|\.)(\d+)$') {
+        return "$($Matches[1])+$($Matches[2])"
+    }
+    return $applicationVersion
+}
+
+function Assert-ReleaseExecutableVersion {
+    param(
+        [Parameter(Mandatory)][System.Diagnostics.FileVersionInfo]$Info,
+        [Parameter(Mandatory)][string]$ExpectedVersion
+    )
+    $expected = ConvertTo-MsixVersion $ExpectedVersion
+    $fileVersion = @($Info.FileMajorPart,$Info.FileMinorPart,$Info.FileBuildPart,$Info.FilePrivatePart) -join '.'
+    $productVersion = @($Info.ProductMajorPart,$Info.ProductMinorPart,$Info.ProductBuildPart,$Info.ProductPrivatePart) -join '.'
+    if ((ConvertTo-MsixVersion $Info.ProductVersion) -cne $expected -or
+        $fileVersion -cne $expected -or $productVersion -cne $expected) {
+        throw "実行ファイルの版が一致しません。期待: $expected / FileVersion: $fileVersion / ProductVersion: $productVersion"
+    }
+}
+
 function Get-ConfiguredHistoryVersion {
     [CmdletBinding()]
     param([Parameter(Mandatory)][pscustomobject]$Configuration)
 
     $applicationVersion = Get-ConfiguredApplicationVersion -Configuration $Configuration
-    $baseVersion = ($applicationVersion -split '[+-]', 2)[0]
+    $baseVersion = ($applicationVersion -split '[+-]', 2)[0] -replace '^(\d+\.\d+\.\d+)\.\d+$', '$1'
     if ($baseVersion -notmatch '^\d+\.\d+\.\d+$') {
         throw "履歴版を決定できないApplication versionです: $applicationVersion"
     }
@@ -376,6 +409,39 @@ function Assert-MsixIdentityMatchesConfiguration {
     }
 }
 
+function Get-GitHubCorrectionPlan {
+    param(
+        [Parameter(Mandatory)][string]$PreviousTag,
+        [Parameter(Mandatory)][string]$Version,
+        [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$WithdrawnReleases,
+        [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$PublishedReleases
+    )
+    if ($PreviousTag -cnotmatch '^v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))(?:\.(0|[1-9]\d*))?$') {
+        throw '直前の公開タグを3成分または4成分で指定してください。'
+    }
+    $series = $Matches[1]
+    $previousVersion = [version](ConvertTo-MsixVersion $PreviousTag.Substring(1))
+    $next = "$series.$($previousVersion.Revision + 1)"
+    if ($previousVersion.Revision -eq 65535 -or $Version -cne $next) {
+        throw "同じ版系列で第4成分を1つ進めてください。期待: $next"
+    }
+    $repositoryEntries = @($WithdrawnReleases | Where-Object repository -CEQ 'MdVisualizer')
+    if (@($repositoryEntries | Where-Object tag -CEQ "v$Version").Count) {
+        throw '取り下げ済みの版番号は再利用できません。'
+    }
+    if (@($PublishedReleases | Where-Object { $_.tag_name -ceq $PreviousTag -or $_.tag_name -ceq "v$Version" }).Count) {
+        throw '旧Releaseの取り下げと、新しい番号が未公開であることを確認してください。'
+    }
+    $matched = @($repositoryEntries | Where-Object tag -CEQ $PreviousTag)
+    if ($matched.Count -ne 1 -or $matched[0].prerelease -isnot [bool]) {
+        throw '旧版の配布区分を取り下げ台帳の1件で確認できません。'
+    }
+    [pscustomobject]@{
+        Branch = "feature/v$series"
+        Prerelease = $matched[0].prerelease
+    }
+}
+
 Export-ModuleMember -Function @(
     "ConvertTo-MsixVersion",
     "Set-FileBytesIfChanged",
@@ -385,6 +451,9 @@ Export-ModuleMember -Function @(
     "Get-ConfiguredPublicVersion",
     "Get-ConfiguredMsixVersion",
     "Get-ConfiguredHistoryVersion",
+    "Get-ReleaseResourceVersion",
+    "Get-GitHubCorrectionPlan",
+    "Assert-ReleaseExecutableVersion",
     "Get-ReleaseArtifacts",
     "Get-MsixIdentity",
     "Assert-MsixIdentityMatchesConfiguration"

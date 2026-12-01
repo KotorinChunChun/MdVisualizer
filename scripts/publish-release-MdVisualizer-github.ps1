@@ -1,13 +1,24 @@
 #Requires -Version 7.4
 [CmdletBinding(SupportsShouldProcess)]
-param([switch]$ReleaseIntentConfirmed, [switch]$PublishConfirmed)
+param(
+    [switch]$ReleaseIntentConfirmed,
+    [switch]$PublishConfirmed,
+    [string]$PreviousTag,
+    [string]$CorrectionNotes,
+    [string]$WithdrawalLedgerPath
+)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if (!$ReleaseIntentConfirmed -or !$PublishConfirmed) { throw '公開にはリリースとGitHub公開の明示確認が必要です。' }
 $root = Split-Path -Parent $PSScriptRoot
 $repo = 'KotorinChunChun/MdVisualizer'
 $config = Get-Content (Join-Path $root 'packaging/release-config.json') -Raw | ConvertFrom-Json
+Import-Module (Join-Path $PSScriptRoot 'ReleaseTools.psm1') -Force
 $version = $config.application.msixVersion
+$isCorrection = [bool]($PreviousTag -or $CorrectionNotes -or $WithdrawalLedgerPath)
+if ($isCorrection -and (!$PreviousTag -or !$CorrectionNotes -or !$WithdrawalLedgerPath)) {
+    throw '訂正公開には旧タグ、訂正後の本文、取り下げ台帳が必要です。'
+}
 if ($version -cnotmatch '^\d+\.\d+\.\d+\.\d+$') { throw 'MSIX版が不正です。' }
 function GitChecked([string[]]$Arguments) {
     $result = & git -c "safe.directory=$root" -C $root @Arguments
@@ -21,13 +32,38 @@ function GhChecked([string[]]$Arguments) {
 }
 if (@(GitChecked @('status','--porcelain')).Count) { throw '公開元の未コミット差分を解決してください。' }
 $commit = GitChecked @('rev-parse','HEAD')
-$remote = GitChecked @('ls-remote','origin','refs/heads/main')
-if (($remote -split '\s+')[0] -cne $commit) { throw '公開mainと採用コミットが一致しません。' }
 $metadata = GhChecked @('api',"repos/$repo") | ConvertFrom-Json
 if ($metadata.private -or $metadata.full_name -cne $repo) { throw '指定した公開リポジトリが必要です。' }
-$existing = GhChecked @('api',"repos/$repo/releases?per_page=100") | ConvertFrom-Json
-if (@($existing | Where-Object tag_name -eq "v$version").Count) { throw '同版Releaseは既に存在します。' }
-if (GitChecked @('ls-remote','origin',"refs/tags/v$version")) { throw '同版タグは既に存在します。' }
+$existing = @(GhChecked @('api','--paginate','--slurp',"repos/$repo/releases?per_page=100") |
+    ConvertFrom-Json -NoEnumerate | ForEach-Object { foreach ($page in $_) { $page } })
+if (@($existing | Where-Object tag_name -CEQ "v$version").Count) { throw '同版Releaseは既に存在します。' }
+
+$remoteBranch = 'main'
+$prerelease = $true
+if ($isCorrection) {
+    $ledger = Get-Content -LiteralPath $WithdrawalLedgerPath -Raw | ConvertFrom-Json
+    if ($ledger.schemaVersion -ne 1) { throw '取り下げ台帳の形式に対応していません。' }
+    $plan = Get-GitHubCorrectionPlan -PreviousTag $PreviousTag -Version $version -WithdrawnReleases @($ledger.releases) -PublishedReleases $existing
+    $remoteBranch = $plan.Branch
+    $prerelease = $plan.Prerelease
+    if ($prerelease -ne ([string]$config.application.publicVersion -cmatch ' beta$')) {
+        throw '今回のビルド設定と台帳の配布区分が一致しません。'
+    }
+    if (!(GitChecked @('ls-remote','origin',"refs/tags/$PreviousTag"))) { throw '取り下げた版のGitタグがありません。' }
+    if ([string]::IsNullOrWhiteSpace((Get-Content -LiteralPath $CorrectionNotes -Raw))) { throw '訂正後のRelease本文を用意してください。' }
+}
+$remote = GitChecked @('ls-remote','origin',"refs/heads/$remoteBranch")
+if (($remote -split '\s+')[0] -cne $commit) { throw '公開ブランチと採用コミットが一致しません。' }
+
+$newTagRef = "refs/tags/v$version"
+$tagRows = @(GitChecked @('ls-remote','origin',$newTagRef,"$newTagRef^{}"))
+$reuseTag = $false
+if ($tagRows.Count) {
+    $peeled = @($tagRows | Where-Object { ($_ -split '\s+')[1] -ceq "$newTagRef^{}" })
+    $tagCommit = if ($peeled.Count) { ($peeled[0] -split '\s+')[0] } else { ($tagRows[0] -split '\s+')[0] }
+    if (!$isCorrection -or $tagCommit -cne $commit) { throw '同版タグは既に存在します。' }
+    $reuseTag = $true
+}
 $msix = Join-Path $root "release/msix/MdVisualizer_${version}_x64.msix"
 $zip = Join-Path $root "release/MdVisualizer_${version}_x64_portable.zip"
 $cer = Join-Path $root 'release/msix/MdVisualizer.cer'
@@ -53,17 +89,22 @@ try {
         $manifest.Package.Applications.Application.Executable -cne 'mdvisualizer.exe' -or
         $manifest.Package.Applications.Application.Id -cne 'MdVisualizer') { throw '実MSIXの固定Identityが一致しません。' }
 } finally { $archive.Dispose() }
+$executable = Get-Item -LiteralPath (Join-Path $root 'src-tauri/target/release/mdvisualizer.exe')
+Assert-ReleaseExecutableVersion -Info $executable.VersionInfo -ExpectedVersion $version
 $archive = [IO.Compression.ZipFile]::OpenRead($zip)
 try {
     if ($archive.Entries.Count -ne 1 -or $archive.Entries[0].FullName -cne 'mdvisualizer.exe') { throw 'ZIP内容が許可リストと一致しません。' }
     $stream = $archive.Entries[0].Open()
     try { $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)) } finally { $stream.Dispose() }
-    if ($hash -cne (Get-FileHash (Join-Path $root 'src-tauri/target/release/mdvisualizer.exe')).Hash) { throw 'ZIPと採用EXEが一致しません。' }
+    if ($hash -cne (Get-FileHash -LiteralPath $executable.FullName).Hash) { throw 'ZIPと採用EXEが一致しません。' }
 } finally { $archive.Dispose() }
+if (!$PSCmdlet.ShouldProcess("$repo v$version", '検証済みWindows成果物をGitHubで公開')) { return }
 $sums = Join-Path $root 'release/SHA256SUMS.txt'
 @($msix,$zip,$cer) | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLowerInvariant())  $(Split-Path $_ -Leaf)" } |
     Set-Content $sums -Encoding utf8NoBOM
-$notes = Join-Path $root 'release/github-notes.md'
+$notes = if ($isCorrection) { (Resolve-Path -LiteralPath $CorrectionNotes).Path }
+    else { Join-Path $root 'release/github-notes.md' }
+if (!$isCorrection) {
 @"
 Windows x64用の開発版です。KotorinToys 0.1.16以降のコレクションから署名済みMSIXを導入・起動・表示・終了できます。常駐・自動起動は行いません。
 
@@ -75,7 +116,10 @@ HTTPSからWikiライブラリ・フォルダー内のMarkdownを選んで開け
 
 管理契約2と未保存文書の終了保護に対応します。採用コミット: $commit
 "@ | Set-Content $notes -Encoding utf8NoBOM
-if ($PSCmdlet.ShouldProcess("$repo v$version", '検証済みWindows成果物を新規prereleaseとして公開')) {
-    GhChecked @('release','create',"v$version",$msix,$zip,$cer,$sums,'--repo',$repo,'--target',$commit,
-        '--title',"MdVisualizer $version 開発版",'--notes-file',$notes,'--prerelease')
 }
+$channelTitle = if ($prerelease) { ' 開発版' } else { '' }
+$releaseArgs = @('release','create',"v$version",$msix,$zip,$cer,$sums,'--repo',$repo,'--target',$commit,
+    '--title',"MdVisualizer $version$channelTitle",'--notes-file',$notes)
+if ($prerelease) { $releaseArgs += '--prerelease' }
+if ($reuseTag) { $releaseArgs += '--verify-tag' }
+GhChecked $releaseArgs

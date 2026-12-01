@@ -17,7 +17,7 @@ Import-Module (Join-Path $PSScriptRoot 'NodeRuntime.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot "ReleaseTools.psm1") -Force
 Import-Module (Join-Path $PSScriptRoot "MsixSigning.psm1") -Force
 $releaseConfiguration = Import-ReleaseConfiguration -Path $ConfigPath -ProjectRoot $projectRoot
-$tauriConfigPath = $releaseConfiguration.TauriConfigPath
+
 $manifestTemplatePath = Join-Path $projectRoot "packaging\msix\AppxManifest.xml.in"
 $architecture = $releaseConfiguration.Raw.application.architecture
 $identityName = $releaseConfiguration.Raw.application.identityName
@@ -72,42 +72,8 @@ function Resolve-WindowsSdkTool {
     return $tool
 }
 
-function Convert-ToMsixVersion {
-    param(
-        [Parameter(Mandatory)]
-        [string]$Version
-    )
-
-    $numericVersion = ($Version -split "-", 2)[0]
-    $parts = $numericVersion.Split(".")
-    if ($parts.Count -lt 1 -or $parts.Count -gt 4) {
-        throw "The application version must contain between one and four numeric parts: $Version"
-    }
-
-    $normalized = @()
-    foreach ($part in $parts) {
-        $number = 0
-        if (-not [int]::TryParse($part, [ref]$number) -or $number -lt 0 -or $number -gt 65535) {
-            throw "Each MSIX version part must be an integer from 0 through 65535: $Version"
-        }
-        $normalized += $number
-    }
-
-    while ($normalized.Count -lt 4) {
-        $normalized += 0
-    }
-
-    return $normalized -join "."
-}
-
-$tauriConfig = Get-Content -LiteralPath $tauriConfigPath -Raw | ConvertFrom-Json
-$configuredMsixVersion = [string]$releaseConfiguration.Raw.application.msixVersion
-if ([string]::IsNullOrWhiteSpace($configuredMsixVersion)) {
-    $packageVersion = Convert-ToMsixVersion -Version ([string]$tauriConfig.version)
-}
-else {
-    $packageVersion = Convert-ToMsixVersion -Version $configuredMsixVersion
-}
+$packageVersion = Get-ConfiguredMsixVersion -Configuration $releaseConfiguration
+$resourceVersion = Get-ReleaseResourceVersion -Configuration $releaseConfiguration
 $packageName = "${artifactBaseName}_${packageVersion}_${architecture}"
 $outputDirectoryFullPath = [System.IO.Path]::GetFullPath($OutputDirectory)
 $msixPath = Join-Path $outputDirectoryFullPath "${packageName}.msix"
@@ -129,24 +95,31 @@ try {
         Write-Host "Reusing unchanged public certificate file: $certificatePath"
     }
     if (-not $SkipTauriBuild) {
+        $buildConfig = Join-Path ([IO.Path]::GetTempPath()) "MdVisualizer-tauri-$([guid]::NewGuid()).json"
         Push-Location $projectRoot
         try {
+            @{ version = $resourceVersion } | ConvertTo-Json -Compress | Set-Content -LiteralPath $buildConfig -Encoding utf8NoBOM
             Invoke-MdVisualizerNpm -ProjectRoot $projectRoot -Arguments @(
                 "run",
                 "tauri",
                 "--",
                 "build",
-                "--no-bundle"
+                "--no-bundle",
+                "--config",
+                $buildConfig
             )
         }
         finally {
             Pop-Location
+            if (Test-Path -LiteralPath $buildConfig -PathType Leaf) { Remove-Item -LiteralPath $buildConfig }
         }
     }
 
     if (-not (Test-Path -LiteralPath $releaseExecutable)) {
         throw "Release executable was not found: $releaseExecutable"
     }
+
+    Assert-ReleaseExecutableVersion -Info (Get-Item -LiteralPath $releaseExecutable).VersionInfo -ExpectedVersion $packageVersion
 
     $safeStagingRoot = [System.IO.Path]::GetFullPath($stagingRoot)
     $safeMsixRoot = [System.IO.Path]::GetFullPath((Join-Path $tauriRoot "target\msix"))

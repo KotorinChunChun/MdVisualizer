@@ -7,12 +7,12 @@ if (!$ReleaseIntentConfirmed) { throw 'ポータブル版生成には-ReleaseInt
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Import-Module (Join-Path $PSScriptRoot 'ReleaseTools.psm1') -Force
 $configuration = Import-ReleaseConfiguration -ProjectRoot $projectRoot
-$version = Get-ConfiguredApplicationVersion -Configuration $configuration
+
 $artifactVersion = Get-ConfiguredMsixVersion -Configuration $configuration
 $executable = Join-Path $projectRoot 'src-tauri/target/release/mdvisualizer.exe'
 if (!(Test-Path -LiteralPath $executable -PathType Leaf)) { throw '先にproduction版をビルドしてください。' }
-$actualVersion = (Get-Item -LiteralPath $executable).VersionInfo.ProductVersion
-if (($actualVersion -split '-')[0] -ne $version) { throw "実行ファイルの版が一致しません: $actualVersion / $version" }
+Assert-ReleaseExecutableVersion -Info (Get-Item -LiteralPath $executable).VersionInfo -ExpectedVersion $artifactVersion
+
 $output = Join-Path $projectRoot "release/MdVisualizer_${artifactVersion}_x64_portable.zip"
 New-Item -ItemType Directory -Path (Split-Path -Parent $output) -Force | Out-Null
 # ファイル一覧を固定し、ユーザー設定、文書、秘密情報を収集しない。

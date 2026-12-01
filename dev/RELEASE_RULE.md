@@ -75,6 +75,14 @@ pwsh -NoProfile -File "C:\develop\MdVisualizer\scripts\Invoke-MdVisualizerReleas
 
 公開時は、Websiteリポジトリの既存差分を保護し、対象ファイルだけをコミットします。既定のFTP先は`/download/`と`/download/beta/`です。配布記事の表示版、MSIX版、公開日、App Installerリンク、版付きMSIX直接リンクをbeta版へ揃え、stable版の準備中表示を維持します。
 
+## GitHubの訂正公開
+
+- 軽微な訂正は元の `feature/vX.Y.Z` ブランチへ入れます。最初の訂正は `vX.Y.Z.1`、直前の公開版が4成分なら第4成分を1つ進めます。版別記録は `dev/history/vX.Y.Z/` に残します。修正を `main` にも反映するのは公開手順に含めます。
+- 取り下げ前に旧Release本文、タグ、通常版・開発版の区分を控えます。明示承認済みの公開作業で旧Releaseを先に取り下げ、Gitタグを残します。KotorinToysの `config/withdrawn-releases.json` と公開索引へ反映し、旧版が候補から消えたことを確認します。
+- 訂正後の仕様、利用者への影響、配布物、検証状況を記載した本文を作ります。GitHub公開の入口 `scripts/publish-release-MdVisualizer-github.ps1` に `-PreviousTag`、`-CorrectionNotes`、`-WithdrawalLedgerPath` と既存の公開確認引数を渡します。台帳から区分を引き継ぎます。公開済みまたは台帳にある番号は使えません。未公開でReleaseが存在しない段階のやり直しには同じ番号を使い、すでにリモートタグがある場合も採用コミットの一致を確認します。
+- MSIXの `com.mdvisualizer.viewer`、Publisherの `CN=KotorinChunChun`、ApplicationIdの `MdVisualizer`、共通証明書と既存の署名条件を引き継ぎます。リリースビルドはTauriの一時設定でWindowsのEXEに第4成分を書き込みます。MSIXとZIPの生成前に実EXEの版を照合し、App Installerは更新後の版付きMSIXを指します。
+- 公開前に隔離環境で初回導入と旧版からの上書きを試し、OSの登録版、管理IPCが返す版、設定・履歴の保持、署名とハッシュを確認します。公開後は公開索引を更新し、GitHubとKotorinToysで訂正版が選ばれることを確認します。
+
 ## 公開後検証
 
 - アプリ版、MSIX版、Identity、Publisher、署名、証明書拇印、SHA-256
