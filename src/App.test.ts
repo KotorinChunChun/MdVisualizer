@@ -35,7 +35,7 @@ describe("document workspace controls", () => {
     expect(source).toContain('hidden={editorMode === "preview"}');
     expect(source).toContain('editorRef.current?.undo(redo)');
     expect(source).toContain('editorRef.current?.scrollToLine(pending.line)');
-    expect(source).toContain('handleEditorScrollLine(pending.line)');
+    expect(source).toContain('scrollPreviewToLine(pending.line)');
     expect(source).not.toContain('canEditActive && editorMode !== "preview" && activeTab?.document && <Suspense');
   });
   it("opens every supported local document through the native file dialog", () => {
@@ -144,11 +144,11 @@ describe("Edit and View pane coordination", () => {
     const source = readFileSync(join(process.cwd(), "src", "App.tsx"), "utf8");
     expect(source).toContain("onClickCapture={handlePreviewClick}");
     expect(source).toContain("onContextMenu={handlePreviewContextMenu}");
-    expect(source).toContain("onScrollLine={editorMode === \"split\" ? handleEditorScrollLine : undefined}");
+    expect(source).not.toContain("onScrollLine=");
     expect(source).toContain("onActiveLineChange={editorMode === \"split\" ? setActiveEditorLine : undefined}");
     expect(source).toContain("onCursorPositionChange={editorMode === \"split\" ? handleEditorCursorPosition : undefined}");
-    expect(source).toContain("hasPreviewTextSelection(window.getSelection(), markdownRef.current)");
-    expect(source).toContain('if (editorMode === "preview") return;');
+    expect(source).toContain("hasPreviewTextSelection(window.getSelection(), root)");
+    expect(source).toContain('if (editorMode !== "split" || !canEditActive');
     expect(source).toContain("<PreviewContextMenu");
     expect(source).toContain('event.ctrlKey && event.shiftKey');
     expect(source).toContain('editorMode === "split"');

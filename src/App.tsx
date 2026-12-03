@@ -142,11 +142,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const [codexImageTarget, setCodexImageTarget] = useState<{ documentId: string; offset: number } | null>(null);
   const codexButtonRef = useRef<HTMLButtonElement>(null);
   const focusNewDocumentRef = useRef(false);
-  const paneSyncOrigin = useRef<"edit" | "view" | null>(null);
-  const paneSyncFrame = useRef(0);
-  // エディター追従のために設定したViewのscrollTopを、View→コード同期へ
-  // 反射させない。値を比較して消費するため、イベントの発火順に依存しない。
-  const pendingPreviewScrollTop = useRef<{ value: number; until: number } | null>(null);
+  const previewClickJump = useRef<{ editor: MarkdownEditorHandle; line: number } | null>(null);
   const pendingEditorLine = useRef<number | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const [replaceTabId, setReplaceTabId] = useState<string | null>(null);
@@ -1115,97 +1111,53 @@ export function App({ startup }: { startup: DesktopStartup }) {
     navigateToSourceLine(item.line, { closePanel: false });
   }, [activeTab?.document, navigateToSourceLine]);
 
-  const releasePaneSync = useCallback(() => {
-    if (paneSyncFrame.current) window.cancelAnimationFrame(paneSyncFrame.current);
-    paneSyncFrame.current = window.requestAnimationFrame(() => {
-      paneSyncFrame.current = 0;
-      paneSyncOrigin.current = null;
-    });
+  const scrollPreviewToLine = useCallback((line: number, cursor?: EditorCursorPosition) => {
+    const container = containerRef.current;
+    const blocks = previewSourceBlocks(markdownRef.current, true);
+    if (!container || blocks.length === 0) return;
+    const metrics = blocks.map((block) => ({
+      line: Number(block.dataset.sourceLine),
+      top: block.getBoundingClientRect().top,
+    }));
+    const targetTop = sourceTopForLine(metrics, line);
+    if (targetTop === null) return;
+    const endScrollTop = cursor ? synchronizedPaneEndScrollTop(
+      cursor, metrics.reduce((lastLine, block) => Math.max(lastLine, block.line), 1), container,
+    ) : null;
+    const bounds = container.getBoundingClientRect();
+    const scale = container.clientHeight > 0 ? bounds.height / container.clientHeight : 1;
+    container.scrollTop = endScrollTop
+      ?? container.scrollTop + scrollDeltaForViewportAnchor(targetTop, bounds.top, container.clientHeight / 2, scale);
   }, []);
 
-  const handleEditorScrollLine = useCallback((line: number) => {
-    if (paneSyncOrigin.current === "view") return;
-    const container = containerRef.current;
-    const blocks = [...(markdownRef.current?.querySelectorAll<HTMLElement>("[data-source-line]") ?? [])]
-      .filter((block) => block.getClientRects().length > 0);
-    if (!container || blocks.length === 0) return;
-    const containerBounds = container.getBoundingClientRect();
-    const targetTop = sourceTopForLine(blocks.map((block) => ({
-      line: Number(block.dataset.sourceLine) || 1,
-      top: block.getBoundingClientRect().top,
-    })), line);
-    if (targetTop === null) return;
-    const viewportScale = container.clientHeight > 0 ? containerBounds.height / container.clientHeight : 1;
-    paneSyncOrigin.current = "edit";
-    const previousScrollTop = container.scrollTop;
-    container.scrollTop += scrollDeltaForViewportAnchor(targetTop, containerBounds.top, container.clientHeight / 2, viewportScale);
-    if (Math.abs(container.scrollTop - previousScrollTop) > 0.5) pendingPreviewScrollTop.current = { value: container.scrollTop, until: performance.now() + 200 };
-    releasePaneSync();
-  }, [releasePaneSync]);
-
   const handleEditorCursorPosition = useCallback((position: EditorCursorPosition) => {
-    if (paneSyncOrigin.current === "view") return;
-    const container = containerRef.current;
-    const blocks = [...(markdownRef.current?.querySelectorAll<HTMLElement>("[data-source-line]") ?? [])]
-      .filter((block) => block.getClientRects().length > 0);
-    if (!container || blocks.length === 0) return;
-    const containerBounds = container.getBoundingClientRect();
-    const targetTop = sourceTopForLine(blocks.map((block) => ({
-      line: Number(block.dataset.sourceLine) || 1,
-      top: block.getBoundingClientRect().top,
-    })), position.line);
-    if (targetTop === null) return;
-    const viewportScale = container.clientHeight > 0 ? containerBounds.height / container.clientHeight : 1;
-    paneSyncOrigin.current = "edit";
-    const previousScrollTop = container.scrollTop;
-    const endScrollTop = synchronizedPaneEndScrollTop(
-      position,
-      blocks.reduce((lastLine, block) => Math.max(lastLine, Number(block.dataset.sourceLine) || 1), 1),
-      container,
-    );
-    if (endScrollTop === null) {
-      container.scrollTop += scrollDeltaForViewportAnchor(targetTop, containerBounds.top, container.clientHeight / 2, viewportScale);
-    } else {
-      container.scrollTop = endScrollTop;
-    }
-    if (Math.abs(container.scrollTop - previousScrollTop) > 0.5) pendingPreviewScrollTop.current = { value: container.scrollTop, until: performance.now() + 200 };
-    releasePaneSync();
-  }, [releasePaneSync]);
+    const jump = previewClickJump.current;
+    previewClickJump.current = null;
+    if (jump && jump.editor === editorRef.current && jump.line === position.line) return;
+    scrollPreviewToLine(position.line, position);
+  }, [scrollPreviewToLine]);
 
   const handlePreviewScroll = useCallback((element: HTMLElement) => {
     if (activeTab) dispatch({ type: "SCROLL", id: activeTab.id, scrollTop: element.scrollTop });
-    const pending = pendingPreviewScrollTop.current;
-    if (pending !== null) {
-      pendingPreviewScrollTop.current = null;
-      if (performance.now() <= pending.until && Math.abs(element.scrollTop - pending.value) <= 0.5) return;
-    }
-    if (viewModeRef.current === "presentation") return;
-    if (editorMode !== "split" || paneSyncOrigin.current === "edit") return;
-    const blocks = [...(markdownRef.current?.querySelectorAll<HTMLElement>("[data-source-line]") ?? [])]
-      .filter((block) => block.getClientRects().length > 0);
-    const line = sourceLineAtViewportTop(blocks.map((block) => ({
-      line: Number(block.dataset.sourceLine) || 1,
-      top: block.getBoundingClientRect().top,
-    })), element.getBoundingClientRect().top + element.clientHeight / 2);
-    paneSyncOrigin.current = "view";
-    editorRef.current?.scrollToLine(line);
-    releasePaneSync();
-  }, [activeTab?.id, editorMode, releasePaneSync]);
+  }, [activeTab?.id]);
 
   const handlePreviewClick = useCallback((event: React.MouseEvent<HTMLElement>) => {
-    if (!canEditActive || viewModeRef.current === "presentation") return;
-    if (hasPreviewTextSelection(window.getSelection(), markdownRef.current)) return;
+    const root = markdownRef.current;
+    if (editorMode !== "split" || !canEditActive || !root || viewModeRef.current === "presentation") return;
+    if (hasPreviewTextSelection(window.getSelection(), root)) return;
     const target = event.target instanceof Element ? event.target : null;
-    if (!target || target.closest("a, button, input, textarea, select")) return;
-    const block = target.closest<HTMLElement>("[data-source-line]");
-    const line = Number(block?.dataset.sourceLine);
-    if (!Number.isFinite(line) || line < 1) return;
-    if (editorMode === "preview") return;
-    paneSyncOrigin.current = "view";
-    if (visualEditing) editorRef.current?.scrollToLine(line);
-    else editorRef.current?.focusLine(line);
-    releasePaneSync();
-  }, [canEditActive, editorMode, releasePaneSync, visualEditing]);
+    if (!target || target.closest("a, button, input, textarea, select, [role='button'], [contenteditable='true']")) return;
+    const line = previewSourceLineAtNode(target, root);
+    const editor = editorRef.current;
+    if (line === null || !editor) return;
+    if (visualEditing) {
+      editor.scrollToLine(line);
+      return;
+    }
+    // 閲覧中のクリックが動かしたカーソルで、ビジュアル側をもう一度動かさない。
+    previewClickJump.current = { editor, line };
+    editor.focusLine(line);
+  }, [canEditActive, editorMode, visualEditing]);
 
   const handlePreviewContextMenu = useCallback((event: React.MouseEvent<HTMLElement>) => {
     const targetElement = event.target instanceof Element ? event.target : event.target instanceof Node ? event.target.parentElement : null;
@@ -1288,10 +1240,6 @@ export function App({ startup }: { startup: DesktopStartup }) {
     const frame = window.requestAnimationFrame(() => editorRef.current?.focusLine(line));
     return () => window.cancelAnimationFrame(frame);
   }, [editorMode]);
-
-  useEffect(() => () => {
-    if (paneSyncFrame.current) window.cancelAnimationFrame(paneSyncFrame.current);
-  }, []);
 
   const handlePreviewPointerMove = useCallback((event: React.PointerEvent<HTMLElement>) => {
     if (viewModeRef.current === "presentation") return;
@@ -1688,12 +1636,11 @@ export function App({ startup }: { startup: DesktopStartup }) {
     if (!pending || pending.mode !== editorMode) return;
     const frame = requestAnimationFrame(() => {
       pendingModeScroll.current = null;
-      paneSyncOrigin.current = null;
       if (editorMode !== "preview") editorRef.current?.scrollToLine(pending.line);
-      if (editorMode !== "edit") handleEditorScrollLine(pending.line);
+      if (editorMode !== "edit") scrollPreviewToLine(pending.line);
     });
     return () => cancelAnimationFrame(frame);
-  }, [editorMode, handleEditorScrollLine]);
+  }, [editorMode, scrollPreviewToLine]);
 
   const updateCodeFenceBody = useCallback((occurrence: CodeFenceOccurrence, body: string): boolean => {
     const tab = tabsStateRef.current.tabs.find((candidate) => candidate.id === tabsStateRef.current.activeId);
@@ -2429,7 +2376,6 @@ export function App({ startup }: { startup: DesktopStartup }) {
             message: `混在していた改行コードを${lineEnding === "\r\n" ? "CRLF" : lineEnding === "\r" ? "CR" : "LF"}へ統一しました。保存するとファイルへ反映されます。`,
             type: "success",
           })}
-          onScrollLine={editorMode === "split" ? handleEditorScrollLine : undefined}
           onActiveLineChange={editorMode === "split" ? setActiveEditorLine : undefined}
           onCursorPositionChange={editorMode === "split" ? handleEditorCursorPosition : undefined}
         />
