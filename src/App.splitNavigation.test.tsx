@@ -111,4 +111,22 @@ it("分割表示でスクロールは独立させ、本文クリックとコー�
   fireEvent.click(target);
   expect(editor.scrollToLine).toHaveBeenCalledExactlyOnceWith(8);
   expect(editor.focusLine).toHaveBeenCalledTimes(1);
+
+  // Ctrl+ホイールは操作したペインにかかわらず共通の倍率を更新する。
+  const zoom = screen.getByLabelText<HTMLSelectElement>("Zoom");
+  const codeWheel = new WheelEvent("wheel", { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -120 });
+  fireEvent(code, codeWheel);
+  expect(codeWheel.defaultPrevented).toBe(true);
+  expect(zoom.value).toBe("110");
+  expect(view.style.zoom).toBe("1.1");
+  expect(code.closest<HTMLElement>(".document-panes")?.style.getPropertyValue("--document-zoom")).toBe("1.1");
+
+  fireEvent.wheel(view, { ctrlKey: true, deltaX: 120, deltaY: 0 });
+  fireEvent.wheel(view, { deltaY: 120 });
+  expect(zoom.value).toBe("110");
+
+  const viewWheel = new WheelEvent("wheel", { bubbles: true, cancelable: true, ctrlKey: true, deltaY: 120 });
+  fireEvent(view, viewWheel);
+  expect(viewWheel.defaultPrevented).toBe(true);
+  expect(zoom.value).toBe("100");
 });

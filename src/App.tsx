@@ -9,7 +9,7 @@ import { useDocumentWatchTargets } from "./hooks/useDocumentWatchTargets";
 import { canStopFromHost, connectManagement } from "./lib/management";
 import { createFenceStorageConverter, type OccurrenceConversionCommit } from "./lib/fenceStorageConversion";
 import { previewOperationPolicy } from "./lib/previewOperationPolicy";
-import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { open as showOpenDialog, save as showSaveDialog } from "@tauri-apps/plugin-dialog";
 import { TabBar } from "./components/TabBar";
@@ -133,6 +133,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const firstDocument = useRef(startup.firstDocument);
   const LitePreview = startup.litePreview ?? LiteMarkdownPreview;
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const documentPanesRef = useRef<HTMLDivElement | null>(null);
   const markdownRef = useRef<HTMLDivElement | null>(null);
   const editorRef = useRef<MarkdownEditorHandle | null>(null);
   const editorHistoriesRef = useRef<MarkdownEditorHistoryStore>(new Map());
@@ -457,17 +458,18 @@ export function App({ startup }: { startup: DesktopStartup }) {
     setViewMode(next);
   }, [activeTab?.document?.path, documentViewModes, liteMode]);
 
+  const canZoomDocument = Boolean(activeTab?.document) && viewMode !== "presentation";
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    if (!canZoomDocument) return;
     const onWheel = (event: WheelEvent) => {
-      if (!event.ctrlKey || viewMode === "presentation" || !activeTab?.document) return;
+      if (!event.ctrlKey || event.deltaY === 0 || !(event.target instanceof Node)
+        || !documentPanesRef.current?.contains(event.target)) return;
       event.preventDefault();
-      updateZoom((current) => current + (event.deltaY < 0 ? 10 : -10));
+      updateZoom((current) => moveZoomLevel(current, event.deltaY < 0 ? 1 : -1));
     };
-    container.addEventListener("wheel", onWheel, { passive: false });
-    return () => container.removeEventListener("wheel", onWheel);
-  }, [activeTab?.document, updateZoom, viewMode]);
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => window.removeEventListener("wheel", onWheel);
+  }, [canZoomDocument, updateZoom]);
 
   const imageOccurrenceGroups = useMemo(() => {
     if (!activeTab?.document || !markdownDocument || liteMode || activeSharePoint || viewMode === "presentation") return [];
@@ -2330,7 +2332,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
           onOpenChange={() => undefined}
         />}
       />}
-      <div className={`document-panes editor-workspace-${editorMode}`} data-direction={splitDirection}>
+      <div className={`document-panes editor-workspace-${editorMode}`} data-direction={splitDirection} ref={documentPanesRef} style={{ "--document-zoom": canZoomDocument ? zoom / 100 : 1 } as CSSProperties}>
       {markdownDocument && liteMode && editorMode !== "preview" && activeTab && <PlainTextEditor label="Markdown本文" value={activeTab.draft} onChange={content => dispatch({ type: "DRAFT_CHANGED", id: activeTab.id, content })} />}
       {markdownDocument && !liteMode && canEditActive && activeTab?.document && <Suspense fallback={editorMode === "preview" ? null : <div className="markdown-editor-loading">エディターを読み込んでいます…</div>}>
         <MarkdownEditor
