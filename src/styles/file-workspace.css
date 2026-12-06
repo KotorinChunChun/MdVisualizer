@@ -2,6 +2,8 @@
 .new-document-menu [role="menu"] { position: absolute; top: 100%; left: 0; z-index: 80; display: grid; min-width: 130px; padding: 4px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 5px; box-shadow: 0 4px 14px #0003; }
 .new-document-menu [role="menuitem"] { text-align: left; border: 0; }
 .preview-container.view-file { padding: 0; display: flex; min-height: 0; }
+.preview-container.view-empty { display: grid; place-items: center; padding: 16px; }
+.view-empty > .empty-state { width: 100%; height: auto; }
 .view-file .standalone-document { width: 100%; max-width: none; min-width: 0; flex: 1; margin: 0; }
 .direct-table { display: flex; flex-direction: column; height: 100%; min-height: 0; color: var(--text-primary); background: var(--bg-color); }
 .direct-table-toolbar, .direct-table-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border-color); }

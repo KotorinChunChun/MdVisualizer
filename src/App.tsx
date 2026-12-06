@@ -2402,7 +2402,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
           </label>
         </div>}
       <main
-        className={`preview-container ${activeTab?.kind === "settings" ? "view-settings" : markdownDocument ? `view-${viewMode}` : "view-file"}`}
+        className={`preview-container ${activeTab?.kind === "settings" ? "view-settings" : !activeTab?.document ? "view-empty" : markdownDocument ? `view-${viewMode}` : "view-file"}`}
         ref={containerRef}
         tabIndex={-1}
         onScroll={(event) => handlePreviewScroll(event.currentTarget)}
