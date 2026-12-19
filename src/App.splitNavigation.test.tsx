@@ -4,6 +4,7 @@ import { forwardRef, useImperativeHandle, type Ref } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { App } from "./App";
 import "./components/MarkdownEditor";
+import "./components/DesktopMarkdownEditor";
 import "./components/MarkdownPreview";
 import "./components/DesktopHtmlExport";
 import "./components/DocumentSidePanel";
@@ -15,6 +16,7 @@ const editor = vi.hoisted(() => ({ scrollToLine: vi.fn(), focusLine: vi.fn() }))
 vi.mock("./components/MarkdownEditor", () => ({
   MarkdownEditor: forwardRef(function EditorStub(props: {
     onScrollLine?: (line: number) => void;
+    onActiveLineChange?: (line: number) => void;
     onCursorPositionChange?: (position: EditorCursorPosition) => void;
   }, ref) {
     useImperativeHandle(ref, () => ({
@@ -25,7 +27,10 @@ vi.mock("./components/MarkdownEditor", () => ({
       },
     }));
     return <div data-testid="code-pane" onScroll={() => props.onScrollLine?.(8)}>
-      <button onClick={() => props.onCursorPositionChange?.({ line: 8, screenY: 50, remainingScroll: 400, viewportHeight: 200 })}>
+      <button onClick={() => {
+        props.onActiveLineChange?.(8);
+        props.onCursorPositionChange?.({ line: 8, screenY: 50, remainingScroll: 400, viewportHeight: 200 });
+      }}>
         コードのカーソルを移動
       </button>
     </div>;
@@ -103,6 +108,11 @@ it("分割表示でスクロールは独立させ、本文クリックとコー�
 
   fireEvent.click(screen.getByRole("button", { name: "コードのカーソルを移動" }));
   expect(view.scrollTop).toBe(480);
+  expect(target.classList.contains("is-editor-current-line")).toBe(true);
+  view.scrollTop = 430;
+  fireEvent.click(screen.getByRole("button", { name: "コードのカーソルを移動" }));
+  expect(view.scrollTop).toBe(430);
+  await vi.waitFor(() => expect(target.classList.contains("is-editor-current-line")).toBe(false), { timeout: 2500 });
   fireEvent.scroll(view);
   expect(editor.focusLine).toHaveBeenCalledTimes(1);
   expect(editor.scrollToLine).not.toHaveBeenCalled();

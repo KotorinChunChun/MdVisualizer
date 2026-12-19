@@ -33,6 +33,7 @@ import { resolveOperationTarget, type CodexTarget } from "./features/codex/scope
 import type { DiagnosticItem } from "./components/DiagnosticsPanel";
 import type { DocumentDiffTarget, DiffSaveReview } from "./components/DocumentDiffWorkspace";
 import type { MarkdownEditorHandle, MarkdownEditorHistoryStore } from "./components/MarkdownEditor";
+import type { DesktopEditorHandle } from "./components/DesktopMarkdownEditor";
 import { useCropEditor, type ImageEditTarget } from "./hooks/useCropEditor";
 import type { ImageSize } from "./hooks/useInlineImageResize";
 import { useSearch } from "./hooks/useSearch";
@@ -100,7 +101,7 @@ import "./styles/syntax-highlight.css";
 
 const LiteMarkdownPreview = lazy(() => import("./components/LiteMarkdownPreview").then(module => ({ default: module.LiteMarkdownPreview })));
 const PlainTextEditor = lazy(() => import("./components/PlainTextEditor").then(module => ({ default: module.PlainTextEditor })));
-const MarkdownEditor = lazy(() => import("./components/MarkdownEditor").then((module) => ({ default: module.MarkdownEditor })));
+const MarkdownEditor = lazy(() => import("./components/DesktopMarkdownEditor"));
 const MarkdownPreview = lazy(() => import("./components/MarkdownPreview").then(module => ({ default: module.MarkdownPreview })));
 const StandaloneDocumentPreview = lazy(() => import("./components/StandaloneDocumentPreview").then(module => ({ default: module.StandaloneDocumentPreview })));
 const SettingsPanel = lazy(() => import("./components/SettingsPanel").then(module => ({ default: module.SettingsPanel })));
@@ -135,7 +136,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const documentPanesRef = useRef<HTMLDivElement | null>(null);
   const markdownRef = useRef<HTMLDivElement | null>(null);
-  const editorRef = useRef<MarkdownEditorHandle | null>(null);
+  const editorRef = useRef<DesktopEditorHandle | null>(null);
   const editorHistoriesRef = useRef<MarkdownEditorHistoryStore>(new Map());
   const [codexOpen, setCodexOpen] = useState(false);
   const [codexMaximized, setCodexMaximized] = useState(false);
@@ -500,8 +501,14 @@ export function App({ startup }: { startup: DesktopStartup }) {
     const blocks = previewSourceBlocks(root, true);
     const index = sourceBlockIndexForLine(blocks.map((block) => Number(block.dataset.sourceLine)), activeEditorLine);
     const target = blocks[index];
-    target?.classList.add("is-editor-current-line");
-    return () => target?.classList.remove("is-editor-current-line");
+    if (!target) return;
+    target.classList.add("is-editor-current-line");
+    const clear = () => target.classList.remove("is-editor-current-line");
+    const timer = window.setTimeout(clear, 1200);
+    return () => {
+      window.clearTimeout(timer);
+      clear();
+    };
   }, [activeEditorLine, activeTab?.generation, editorMode, previewContent]);
 
   useEffect(() => {
@@ -1117,6 +1124,12 @@ export function App({ startup }: { startup: DesktopStartup }) {
     const container = containerRef.current;
     const blocks = previewSourceBlocks(markdownRef.current, true);
     if (!container || blocks.length === 0) return;
+    const bounds = container.getBoundingClientRect();
+    if (cursor) {
+      const index = sourceBlockIndexForLine(blocks.map(block => Number(block.dataset.sourceLine)), line);
+      const target = blocks[index].getBoundingClientRect();
+      if (target.top >= bounds.top && target.bottom <= bounds.bottom) return;
+    }
     const metrics = blocks.map((block) => ({
       line: Number(block.dataset.sourceLine),
       top: block.getBoundingClientRect().top,
@@ -1126,7 +1139,6 @@ export function App({ startup }: { startup: DesktopStartup }) {
     const endScrollTop = cursor ? synchronizedPaneEndScrollTop(
       cursor, metrics.reduce((lastLine, block) => Math.max(lastLine, block.line), 1), container,
     ) : null;
-    const bounds = container.getBoundingClientRect();
     const scale = container.clientHeight > 0 ? bounds.height / container.clientHeight : 1;
     container.scrollTop = endScrollTop
       ?? container.scrollTop + scrollDeltaForViewportAnchor(targetTop, bounds.top, container.clientHeight / 2, scale);
@@ -1154,11 +1166,13 @@ export function App({ startup }: { startup: DesktopStartup }) {
     if (line === null || !editor) return;
     if (visualEditing) {
       editor.scrollToLine(line);
+      editor.highlightLine(line);
       return;
     }
     // 閲覧中のクリックが動かしたカーソルで、ビジュアル側をもう一度動かさない。
     previewClickJump.current = { editor, line };
     editor.focusLine(line);
+    editor.highlightLine(line);
   }, [canEditActive, editorMode, visualEditing]);
 
   const handlePreviewContextMenu = useCallback((event: React.MouseEvent<HTMLElement>) => {
