@@ -31,3 +31,23 @@ it("プレビューから指定したコード行だけを一時強調し、選�
   expect(view.state.selection.main.head).toBe(0);
   expect(view.state.sliceDoc()).toBe("最初の行\n二行目の本文");
 });
+
+it("移動元の逆方向の選択と縦横位置を戻し、入力とUndoを妨げない", () => {
+  const { editor, view } = mountEditor();
+  act(() => view.dispatch({ selection: { anchor: 4, head: 1 } }));
+  view.scrollDOM.scrollTop = 12;
+  view.scrollDOM.scrollLeft = 6;
+  const origin = editor.capturePosition()!;
+  act(() => editor.focusLine(2));
+  view.scrollDOM.scrollTop = 30;
+  view.scrollDOM.scrollLeft = 0;
+  act(() => { expect(editor.restorePosition(origin)).toBe(1); });
+  expect(view.state.selection.main).toMatchObject({ anchor: 4, head: 1 });
+  expect(view.scrollDOM.scrollTop).toBe(12);
+  expect(view.scrollDOM.scrollLeft).toBe(6);
+  act(() => view.dispatch(view.state.replaceSelection("新"), { userEvent: "input.type" }));
+  expect(view.state.sliceDoc()).toBe("最新\n二行目の本文");
+  expect(editor.restorePosition(origin)).toBeNull();
+  act(() => { expect(editor.undo()).toBe(true); });
+  expect(view.state.sliceDoc()).toBe("最初の行\n二行目の本文");
+});

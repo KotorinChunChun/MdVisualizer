@@ -1,9 +1,19 @@
 import { EditorView } from "@codemirror/view";
+import { Transaction, type EditorSelection, type Text } from "@codemirror/state";
 import { forwardRef, useImperativeHandle, useRef, type ComponentPropsWithoutRef } from "react";
 import { MarkdownEditor, type MarkdownEditorHandle } from "./MarkdownEditor";
 
+export interface EditorPosition {
+  document: WeakSet<Text>;
+  selection: EditorSelection;
+  scrollTop: number;
+  scrollLeft: number;
+}
+
 export interface DesktopEditorHandle extends MarkdownEditorHandle {
   highlightLine: (line: number) => void;
+  capturePosition: () => EditorPosition | null;
+  restorePosition: (position: EditorPosition) => number | null;
 }
 
 // CodeMirror はデスクトップのコード画面と一緒に遅延ロードする。
@@ -19,6 +29,27 @@ export default forwardRef<DesktopEditorHandle, ComponentPropsWithoutRef<typeof M
       };
       return {
         ...handle,
+        capturePosition() {
+          const view = getView();
+          if (!view) return null;
+          return {
+            // 本文の複製を履歴に残さず、編集や再読込で古くなった位置を判別する。
+            document: new WeakSet([view.state.doc]),
+            selection: view.state.selection,
+            scrollTop: view.scrollDOM.scrollTop,
+            scrollLeft: view.scrollDOM.scrollLeft,
+          };
+        },
+        restorePosition(position) {
+          const view = getView();
+          if (!view || !position.document.has(view.state.doc)) return null;
+          highlight.current?.cancel();
+          view.dispatch({ selection: position.selection, annotations: Transaction.addToHistory.of(false) });
+          view.focus();
+          view.scrollDOM.scrollTop = position.scrollTop;
+          view.scrollDOM.scrollLeft = position.scrollLeft;
+          return view.state.doc.lineAt(position.selection.main.head).number;
+        },
         highlightLine(line) {
           const view = getView();
           if (!view || line < 1 || line > view.state.doc.lines) return;

@@ -21,6 +21,7 @@ vi.mock("./components/MarkdownEditor", () => ({
   }, ref) {
     useImperativeHandle(ref, () => ({
       scrollToLine: editor.scrollToLine,
+      topLine: () => 3,
       focusLine: (line: number) => {
         editor.focusLine(line);
         props.onCursorPositionChange?.({ line, screenY: 50, remainingScroll: 400, viewportHeight: 200 });
@@ -121,6 +122,11 @@ it("分割表示でスクロールは独立させ、本文クリックとコー�
   fireEvent.click(target);
   expect(editor.scrollToLine).toHaveBeenCalledExactlyOnceWith(8);
   expect(editor.focusLine).toHaveBeenCalledTimes(1);
+  fireEvent.keyDown(window, { altKey: true, key: "ArrowLeft" });
+  await vi.waitFor(() => expect(editor.scrollToLine).toHaveBeenLastCalledWith(3), { timeout: 4000 });
+  editor.scrollToLine.mockClear();
+  fireEvent.keyDown(window, { altKey: true, key: "ArrowRight" });
+  await vi.waitFor(() => expect(editor.scrollToLine).toHaveBeenCalledWith(3), { timeout: 4000 });
 
   // Ctrl+ホイールは操作したペインにかかわらず共通の倍率を更新する。
   const zoom = screen.getByLabelText<HTMLSelectElement>("Zoom");

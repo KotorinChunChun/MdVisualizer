@@ -962,6 +962,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
       presentationHeadingId: activeId ? presentationPositionsRef.current[activeId] ?? null : null,
       editorMode: tab?.kind === "document" ? tab.editorMode : null,
       editorLine: editorRef.current?.topLine() ?? null,
+      editorPosition: tab?.editorMode === "split" ? editorRef.current?.capturePosition() : null,
       scrollAnchor: containerRef.current && markdownRef.current ? captureScrollAnchor(containerRef.current, markdownRef.current) : null,
       mediaPreview: mediaPreviewRef.current,
       mediaView: mediaPreviewViewRef.current,
@@ -1164,6 +1165,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     const line = previewSourceLineAtNode(target, root);
     const editor = editorRef.current;
     if (line === null || !editor) return;
+    recordNavigationPoint();
     if (visualEditing) {
       editor.scrollToLine(line);
       editor.highlightLine(line);
@@ -1173,7 +1175,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     previewClickJump.current = { editor, line };
     editor.focusLine(line);
     editor.highlightLine(line);
-  }, [canEditActive, editorMode, visualEditing]);
+  }, [canEditActive, editorMode, recordNavigationPoint, visualEditing]);
 
   const handlePreviewContextMenu = useCallback((event: React.MouseEvent<HTMLElement>) => {
     const targetElement = event.target instanceof Element ? event.target : event.target instanceof Node ? event.target.parentElement : null;
@@ -1322,7 +1324,11 @@ export function App({ startup }: { startup: DesktopStartup }) {
         } else if (containerRef.current) {
           containerRef.current.scrollTop = snapshot.scrollTop;
         }
-        if (snapshot.editorLine !== null) editorRef.current?.scrollToLine(snapshot.editorLine);
+        const editor = editorRef.current;
+        if (!editor) return;
+        const line = snapshot.editorPosition && editor.restorePosition(snapshot.editorPosition);
+        if (line) previewClickJump.current = { editor, line };
+        else if (snapshot.editorLine !== null) editor.scrollToLine(snapshot.editorLine);
       }));
     }
   }, []);

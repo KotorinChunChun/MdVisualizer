@@ -1,3 +1,4 @@
+import type { EditorPosition } from "../components/DesktopMarkdownEditor";
 import type { ViewMode } from "./viewMode";
 import type { SemanticScrollAnchor } from "./scrollAnchor";
 import type { EditorWorkspaceMode } from "../state/tabsReducer";
@@ -10,6 +11,7 @@ export interface NavigationSnapshot {
   presentationHeadingId: string | null;
   editorMode: EditorWorkspaceMode | null;
   editorLine: number | null;
+  editorPosition?: EditorPosition | null;
   scrollAnchor: SemanticScrollAnchor | null;
   mediaPreview: MediaPreviewTarget | null;
   mediaView: MediaPreviewViewState | null;
