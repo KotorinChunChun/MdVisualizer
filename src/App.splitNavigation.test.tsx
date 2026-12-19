@@ -54,10 +54,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("分割表示でスクロールは独立させ、本文クリックとコードのカーソル移動で対応箇所へ移動する", async () => {
+async function openSplitDocument(width = 1200) {
   const path = "C:/fixture/split.md";
   const document: MarkdownLoadResult = {
-    path, content: "# テスト\n", kind: "markdown", base_dir: "C:/fixture", image_paths: [],
+    path, content: "先頭の本文\n\n\n\n\n\n\n移動先の本文\n", kind: "markdown", base_dir: "C:/fixture", image_paths: [],
     encoding: "UTF-8", modified_at: "", size_bytes: 15, revision: "r1",
   };
   mockWindows("main");
@@ -67,7 +67,10 @@ it("分割表示でスクロールは独立させ、本文クリックとコー�
     if (command === "load_markdown_style") return { css: "", path: "", revision: "" };
     return undefined;
   }, { shouldMockEvents: true });
-  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query === "(max-width: 859px)" ? width <= 859 : query === "(min-width: 860px)" && width >= 860,
+    addEventListener() {}, removeEventListener() {},
+  }));
 
   render(<App startup={{
     launch: { paths: [path], liteMode: false },
@@ -85,6 +88,11 @@ it("分割表示でスクロールは独立させ、本文クリックとコー�
     block.getClientRects = () => [bounds()] as unknown as DOMRectList;
   }
 
+  return { view, code, target };
+}
+
+it("分割表示でスクロールは独立させ、本文クリックとコードのカーソル移動で対応箇所へ移動する", async () => {
+  const { view, code, target } = await openSplitDocument();
   view.scrollTop = 250;
   fireEvent.scroll(view);
   expect(editor.scrollToLine).not.toHaveBeenCalled();
@@ -145,4 +153,28 @@ it("分割表示でスクロールは独立させ、本文クリックとコー�
   fireEvent(view, viewWheel);
   expect(viewWheel.defaultPrevented).toBe(true);
   expect(zoom.value).toBe("100");
+});
+
+it.each([480, 728, 859, 860, 1200])("幅%dで検索を確定すると狭幅だけ本文に戻り、再検索で条件と選択を保つ", async width => {
+  const { view } = await openSplitDocument(width);
+  const open = () => fireEvent.keyDown(window, { ctrlKey: true, key: "f" });
+  open();
+  const query = await screen.findByRole("search");
+  const input = query.querySelector<HTMLInputElement>(".search-bar__query")!;
+  fireEvent.change(input, { target: { value: "本文" } });
+  fireEvent.click(screen.getByRole("checkbox", { name: "正規表現を使う" }));
+  const results = await screen.findAllByRole("option", { name: /行目/ }, { timeout: 5000 });
+  fireEvent.keyDown(results[0], { key: "ArrowDown" });
+  expect(screen.getByRole("search")).toBeTruthy();
+  if (width === 859 || width === 860) fireEvent.keyDown(results[1], { key: "Enter" });
+  else fireEvent.click(results[1]);
+  if (width < 860) {
+    expect(screen.queryByRole("search")).toBeNull();
+    await vi.waitFor(() => expect(document.activeElement).toBe(view));
+    open();
+  }
+  const search = screen.getByRole("search");
+  expect(search.querySelector<HTMLInputElement>(".search-bar__query")?.value).toBe("本文");
+  expect(screen.getByRole<HTMLInputElement>("checkbox", { name: "正規表現を使う" }).checked).toBe(true);
+  expect(screen.getByRole("option", { name: /8行目/ }).getAttribute("aria-selected")).toBe("true");
 });

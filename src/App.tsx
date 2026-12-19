@@ -1103,6 +1103,31 @@ export function App({ startup }: { startup: DesktopStartup }) {
     const result = search.results[index];
     if (!result || !activeTab?.document) return;
     search.setActiveIndex(index);
+    // 一覧の確定時だけ狭幅のパネルを畳む。検索条件と一致位置は次の Ctrl+F で再利用する。
+    if (window.matchMedia?.("(max-width: 859px)").matches) {
+      dispatch({ type: "SEARCH_VISIBILITY", id: activeTab.id, open: false });
+      setDocumentPanels(current => ({ ...current, [activeTab.id]: null }));
+      delete panelBeforeSearchRef.current[activeTab.id];
+      searchFocusOriginRef.current = null;
+      setReplaceTabId(null);
+      window.requestAnimationFrame(() => {
+        const current = tabsStateRef.current;
+        if (current.activeId !== activeTab.id || current.tabs.find(tab => tab.id === activeTab.id)?.searchOpen) return;
+        if (editorMode === "edit" && editorRef.current) {
+          editorRef.current.focusLine(result.line);
+          return;
+        }
+        const plain = documentPanesRef.current?.querySelector<HTMLTextAreaElement>(".plain-text-document");
+        if (editorMode === "edit" && plain) {
+          const lines = plain.value.split("\n", result.line);
+          const start = lines.slice(0, -1).join("\n").length + (result.line > 1 ? 1 : 0) + result.column - 1;
+          plain.focus();
+          plain.setSelectionRange(start, start + result.match.length);
+          return;
+        }
+        containerRef.current?.focus({ preventScroll: true });
+      });
+    }
     if (viewModeRef.current === "presentation") {
       recordNavigationPoint();
       if (result.headingId) {
@@ -1114,7 +1139,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     }
     if (navigateToSourceLine(result.line, { closePanel: false })) return;
     if (result.headingId) jumpToDocumentHeading(result.headingId);
-  }, [activeTab, jumpToDocumentHeading, navigateToSourceLine, recordNavigationPoint, search]);
+  }, [activeTab, editorMode, jumpToDocumentHeading, navigateToSourceLine, recordNavigationPoint, search]);
 
   const jumpToDiagnostic = useCallback((item: DiagnosticItem) => {
     if (!activeTab?.document) return;
