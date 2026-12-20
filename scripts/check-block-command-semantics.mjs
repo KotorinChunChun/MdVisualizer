@@ -111,7 +111,9 @@ function collectErrors(config, readFile) {
   expect(source.capabilities.includes('canUseCodexActions: true'), 'Desktop capabilityのAI許可がない');
 
   expect(source.table.includes('...(onSave ? [{ id: "edit"'), '表: 編集表示がwritable(onSave)に接続されていない');
-  expect(source.diagram.includes('...(onSave ? [{ id: "edit"'), 'draw.io: 編集表示がwritable(onSave)に接続されていない');
+  expect(source.diagram.includes('...(onSave || onEdit ? [{ id: "edit"'), 'draw.io: 編集表示に保存または外部編集の条件がない');
+  expect(source.diagram.includes('onClick={() => onEdit ? onEdit() : setEditing(true)}'), 'draw.io: 形式別編集と内蔵編集の切り替えがない');
+  expect(source.diagram.includes('<DrawioEditorModal source={source} onSave={onSave!}'), 'draw.io: 内蔵エディターに保存処理が渡されていない');
   expect(source.code.includes('...(onSourceChange ? [{ id: "edit"'), 'コード: 編集表示がwritable(onSourceChange)に接続されていない');
   expect(source.mermaid.includes('...(editable ? [{ id: "edit"'), 'Mermaid: 編集表示がeditableに接続されていない');
   expect(source.mermaid.includes('onSourceChange ?? onCodexSave'), 'Mermaid: GUI編集の保存経路がonSourceChange/onCodexSaveへ接続されていない');

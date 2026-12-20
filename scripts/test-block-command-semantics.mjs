@@ -16,6 +16,13 @@ const mutate = (relative, before, after) => {
 const toolbarFile = 'web-platform/packages/editor-ui/src/components/ResponsiveToolbar.tsx';
 const webHostFile = 'web-platform/apps/web/src/main.tsx';
 const tableFile = 'web-platform/packages/editor-ui/src/components/DelimitedTableBlock.tsx';
+const diagramFile = 'web-platform/packages/editor-ui/src/components/DrawioBlock.tsx';
+for (const [before,after,expected] of [
+  ['...(onSave || onEdit ?', '...(onSave ?', '編集表示'],
+  ['...(onSave || onEdit ?', '...(onEdit ?', '編集表示'],
+  ['onEdit ? onEdit() : setEditing(true)', 'setEditing(true)', '形式別編集'],
+  ['onSave={onSave!}', 'onSave={() => false}', '内蔵エディター'],
+]) assert(auditBlockCommandSemantics({ files: mutate(diagramFile, before, after) }).errors.some(error => error.includes('draw.io: '+expected)), 'draw.ioの編集経路の欠落を検知');
 const mermaidFile = 'web-platform/packages/editor-ui/src/components/MermaidBlock.tsx';
 const previewFile = 'web-platform/packages/editor-ui/src/components/MarkdownPreview.tsx';
 const desktopAppFile = 'src/App.tsx';
@@ -35,4 +42,4 @@ assert(auditBlockCommandSemantics({ files: mutate(webAppFile, 'allowBlockActions
 assert(auditBlockCommandSemantics({ files: mutate(desktopAppFile, '}).editBlocks}', '}).editBlocks && interactionMode === "edit"}') }).errors.some(error => error.includes('Desktop: 共通操作ポリシー')), '閲覧操作を消す条件の追加を検知');
 assert(auditBlockCommandSemantics({ files: mutate(webAppFile, '}).editBlocks}', '}).editBlocks && false}') }).errors.some(error => error.includes('Web: 共通操作ポリシー')), 'Webの余分な抑止条件を検知');
 assert(auditBlockCommandSemantics({ files: mutate(desktopAppFile, 'actionContractHost="desktop"', '') }).errors.some(error => error.includes('Desktop: 必須操作契約')), '契約そのものの無効化を検知');
-console.log(`ブロックコマンド意味契約: 実assert ${baseline.checks}件、意図的ミューテーション12件を検知（${baseline.elapsedMs}ms）`);
+console.log(`ブロックコマンド意味契約: 実assert ${baseline.checks}件、意図的ミューテーション16件を検知（${baseline.elapsedMs}ms）`);
