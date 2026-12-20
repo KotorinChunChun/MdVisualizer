@@ -164,7 +164,7 @@ describe("draw.io View editing flow", () => {
     }
 
     render(<StandaloneHarness />);
-    fireEvent.click(screen.getByRole("button", { name: "編集" }));
+    fireEvent.click(await screen.findByRole("button", { name: "編集" }, { timeout: 5000 }));
     const frame = editorFrame();
     sendEditorMessage(frame, { event: "init" });
     sendEditorMessage(frame, { event: "save", xml: `<mxfile><diagram>${editedXml}</diagram></mxfile>`, exit: true });

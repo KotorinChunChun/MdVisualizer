@@ -9,6 +9,8 @@ const rows = contract.controls.map(r=>({...r,place:locations.get(r.id)}));
 const desktop = rows.filter(r=>r.place.name==='Desktop／文書操作ツールバー').sort((a,b)=>a.place.order-b.place.order);
 assert.deepEqual(desktop.map(r=>r.displayName?.startsWith('診断')?'診断':r.displayName?.includes('保存中')?'保存':r.displayName),['新規▼','開く','印刷','HTML出力','診断','再読込','保存','差分']);
 assert(rows.some(r=>r.displayName==='*.png' && r.place.name.includes('新規ファイル')));
+const compact = rows.filter(r=>r.place.name==='Desktop／表示モード（狭い画面）');
+assert.deepEqual(compact.map(r=>r.displayName),['表示モード（狭い画面）','コード','コード｜ビジュアル','ビジュアル']);
 const format = rows.filter(r=>r.place.name==='共通／コード書式ツールバー');
 assert.equal(format.length,17);
 assert.deepEqual(format.map(r=>r.place.order),Array.from({length:17},(_,i)=>i+1));

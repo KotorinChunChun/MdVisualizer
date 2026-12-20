@@ -2299,6 +2299,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
           <button data-ui-command="document.save" type="button" title="保存（Ctrl+S）" aria-keyshortcuts="Control+S" disabled={!activeTab?.dirty || activeTab.saving} onClick={() => activeTab && void saveTab(activeTab.id)}>{activeTab?.saving ? "保存中…" : "保存"}</button>
         </div>
         {(markdownDocument || standaloneSource) && <div className="control-group editor-mode-controls" aria-label="編集画面">
+          <CompactDisplayMode mode={toolbarEditorMode} disabled={!canEditActive} onChange={changeEditorMode} />
           <WorkspaceViewControls
             interactionMode={markdownDocument ? interactionMode : undefined}
             onInteractionModeChange={markdownDocument ? setInteractionMode : undefined}
@@ -2848,6 +2849,24 @@ export function App({ startup }: { startup: DesktopStartup }) {
     </DocumentSaveContext.Provider>
     </BrowserCapabilitiesContext.Provider>
     </Suspense>
+  );
+}
+
+function CompactDisplayMode({ mode, disabled, onChange }: {
+  mode: EditorWorkspaceMode; disabled: boolean; onChange: (mode: EditorWorkspaceMode) => void;
+}) {
+  return (
+    <select
+      className="compact-display-mode"
+      aria-label="表示モード（狭い画面）"
+      disabled={disabled}
+      value={mode === "edit" ? "code" : mode === "split" ? "split" : "visual"}
+      onChange={({ currentTarget }) => onChange(currentTarget.value === "code" ? "edit" : currentTarget.value === "split" ? "split" : "preview")}
+    >
+      <option value="code">コード</option>
+      <option value="split">コード｜ビジュアル</option>
+      <option value="visual">ビジュアル</option>
+    </select>
   );
 }
 

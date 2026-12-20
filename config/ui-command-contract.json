@@ -247,14 +247,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2305,
+        "sourceLine": 2306,
         "sourceColumn": 74,
         "ordinal": 5
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2305,
+        "line": 2306,
         "column": 74
       },
       "interactions": [
@@ -299,14 +299,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2325,
+        "sourceLine": 2326,
         "sourceColumn": 67,
         "ordinal": 6
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2325,
+        "line": 2326,
         "column": 67
       },
       "interactions": [
@@ -351,14 +351,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2327,
+        "sourceLine": 2328,
         "sourceColumn": 11,
         "ordinal": 7
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2327,
+        "line": 2328,
         "column": 11
       },
       "interactions": [
@@ -403,14 +403,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2329,
+        "sourceLine": 2330,
         "sourceColumn": 23,
         "ordinal": 8
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2329,
+        "line": 2330,
         "column": 23
       },
       "interactions": [
@@ -455,14 +455,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2434,
+        "sourceLine": 2435,
         "sourceColumn": 13,
         "ordinal": 9
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2434,
+        "line": 2435,
         "column": 13
       },
       "interactions": [
@@ -507,14 +507,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2439,
+        "sourceLine": 2440,
         "sourceColumn": 15,
         "ordinal": 10
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2439,
+        "line": 2440,
         "column": 15
       },
       "interactions": [],
@@ -557,14 +557,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2439,
+        "sourceLine": 2440,
         "sourceColumn": 55,
         "ordinal": 11
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2439,
+        "line": 2440,
         "column": 55
       },
       "interactions": [],
@@ -607,14 +607,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2439,
+        "sourceLine": 2440,
         "sourceColumn": 92,
         "ordinal": 12
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2439,
+        "line": 2440,
         "column": 92
       },
       "interactions": [],
@@ -657,14 +657,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2439,
+        "sourceLine": 2440,
         "sourceColumn": 134,
         "ordinal": 13
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2439,
+        "line": 2440,
         "column": 134
       },
       "interactions": [],
@@ -707,14 +707,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2439,
+        "sourceLine": 2440,
         "sourceColumn": 168,
         "ordinal": 14
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2439,
+        "line": 2440,
         "column": 168
       },
       "interactions": [],
@@ -757,14 +757,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2439,
+        "sourceLine": 2440,
         "sourceColumn": 202,
         "ordinal": 15
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2439,
+        "line": 2440,
         "column": 202
       },
       "interactions": [],
@@ -807,14 +807,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2439,
+        "sourceLine": 2440,
         "sourceColumn": 236,
         "ordinal": 16
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2439,
+        "line": 2440,
         "column": 236
       },
       "interactions": [],
@@ -857,14 +857,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2439,
+        "sourceLine": 2440,
         "sourceColumn": 281,
         "ordinal": 17
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2439,
+        "line": 2440,
         "column": 281
       },
       "interactions": [],
@@ -907,14 +907,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2443,
+        "sourceLine": 2444,
         "sourceColumn": 13,
         "ordinal": 18
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2443,
+        "line": 2444,
         "column": 13
       },
       "interactions": [
@@ -959,14 +959,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2444,
+        "sourceLine": 2445,
         "sourceColumn": 41,
         "ordinal": 19
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2444,
+        "line": 2445,
         "column": 41
       },
       "interactions": [],
@@ -1009,14 +1009,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2444,
+        "sourceLine": 2445,
         "sourceColumn": 74,
         "ordinal": 20
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2444,
+        "line": 2445,
         "column": 74
       },
       "interactions": [],
@@ -1059,14 +1059,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2444,
+        "sourceLine": 2445,
         "sourceColumn": 114,
         "ordinal": 21
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2444,
+        "line": 2445,
         "column": 114
       },
       "interactions": [],
@@ -1109,14 +1109,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2445,
+        "sourceLine": 2446,
         "sourceColumn": 39,
         "ordinal": 22
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2445,
+        "line": 2446,
         "column": 39
       },
       "interactions": [],
@@ -1159,14 +1159,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2445,
+        "sourceLine": 2446,
         "sourceColumn": 81,
         "ordinal": 23
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2445,
+        "line": 2446,
         "column": 81
       },
       "interactions": [],
@@ -1195,6 +1195,208 @@
         "order": 5,
         "number": "UI007-05",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
+      }
+    },
+    {
+      "id": "ui-9ef3dbfa74b2",
+      "featureGroup": "src",
+      "controlKind": "select",
+      "tag": "select",
+      "role": null,
+      "displayName": "表示モード（狭い画面）",
+      "labelKind": "static",
+      "labelExpression": null,
+      "orderScope": {
+        "component": "CompactDisplayMode",
+        "sourceFile": "src/App.tsx",
+        "sourceLine": 2859,
+        "sourceColumn": 5,
+        "ordinal": 1
+      },
+      "source": {
+        "kind": "desktop",
+        "file": "src/App.tsx",
+        "line": 2859,
+        "column": 5
+      },
+      "interactions": [
+        "onChange"
+      ],
+      "signature": "sha256:e6397b152691cb4d4bba214fdc1eecf84c3e9f291b71707061cb3b634c4b300c",
+      "targetSourcePresence": {
+        "desktop": "present-in-host-source",
+        "html": "not-in-host-source",
+        "php": "not-in-host-source",
+        "spfx": "not-in-host-source"
+      },
+      "comparisonStatus": "unmapped",
+      "exclusionReason": null,
+      "hosts": {
+        "desktop": "実装: デスクトップ文書・タブ操作",
+        "html": "別実装: WebAppの単一文書・新規MD・表示操作。OS/AI連携と複数タブは未対応",
+        "php": "別実装: HTML版と同じ単一文書構成とhosted時の一時保管",
+        "spfx": "未対応: SharePoint WebPartは文書選択と保存を提供し、デスクトップのタブ・AI・折りたたみ操作は提供しない"
+      },
+      "nameCheck": "静的照合",
+      "orderCheck": "ホスト内ソース順序",
+      "designCheck": "ホストCSSを別検査",
+      "evidence": "src/App.tsx、web-platform/apps/web/src/WebApp.tsxのtab-bar/view-controls、MdVisualizerWebPart.tsを確認。",
+      "location": {
+        "groupId": "UI307",
+        "name": "Desktop／表示モード（狭い画面）",
+        "order": 1,
+        "number": "UI307-01",
+        "basis": "選択欄と選択肢の順"
+      }
+    },
+    {
+      "id": "ui-b333ce63fba2",
+      "featureGroup": "src",
+      "controlKind": "select",
+      "tag": "option",
+      "role": null,
+      "displayName": "コード",
+      "labelKind": "static",
+      "labelExpression": null,
+      "orderScope": {
+        "component": "CompactDisplayMode",
+        "sourceFile": "src/App.tsx",
+        "sourceLine": 2866,
+        "sourceColumn": 7,
+        "ordinal": 2
+      },
+      "source": {
+        "kind": "desktop",
+        "file": "src/App.tsx",
+        "line": 2866,
+        "column": 7
+      },
+      "interactions": [],
+      "signature": "sha256:e98380c5f3fc2a7d35ac1e9f324ffed27d5c6c0e01a1be998561b5bf51e7ff57",
+      "targetSourcePresence": {
+        "desktop": "present-in-host-source",
+        "html": "not-in-host-source",
+        "php": "not-in-host-source",
+        "spfx": "not-in-host-source"
+      },
+      "comparisonStatus": "unmapped",
+      "exclusionReason": null,
+      "hosts": {
+        "desktop": "実装: デスクトップ文書・タブ操作",
+        "html": "別実装: WebAppの単一文書・新規MD・表示操作。OS/AI連携と複数タブは未対応",
+        "php": "別実装: HTML版と同じ単一文書構成とhosted時の一時保管",
+        "spfx": "未対応: SharePoint WebPartは文書選択と保存を提供し、デスクトップのタブ・AI・折りたたみ操作は提供しない"
+      },
+      "nameCheck": "静的照合",
+      "orderCheck": "ホスト内ソース順序",
+      "designCheck": "ホストCSSを別検査",
+      "evidence": "src/App.tsx、web-platform/apps/web/src/WebApp.tsxのtab-bar/view-controls、MdVisualizerWebPart.tsを確認。",
+      "location": {
+        "groupId": "UI307",
+        "name": "Desktop／表示モード（狭い画面）",
+        "order": 2,
+        "number": "UI307-02",
+        "basis": "選択欄と選択肢の順"
+      }
+    },
+    {
+      "id": "ui-9798a59e176c",
+      "featureGroup": "src",
+      "controlKind": "select",
+      "tag": "option",
+      "role": null,
+      "displayName": "コード｜ビジュアル",
+      "labelKind": "static",
+      "labelExpression": null,
+      "orderScope": {
+        "component": "CompactDisplayMode",
+        "sourceFile": "src/App.tsx",
+        "sourceLine": 2867,
+        "sourceColumn": 7,
+        "ordinal": 3
+      },
+      "source": {
+        "kind": "desktop",
+        "file": "src/App.tsx",
+        "line": 2867,
+        "column": 7
+      },
+      "interactions": [],
+      "signature": "sha256:a255e25f8bf06920daaf8db9532162fc2c1b65d1b09a44146b4451a04ae93e60",
+      "targetSourcePresence": {
+        "desktop": "present-in-host-source",
+        "html": "not-in-host-source",
+        "php": "not-in-host-source",
+        "spfx": "not-in-host-source"
+      },
+      "comparisonStatus": "unmapped",
+      "exclusionReason": null,
+      "hosts": {
+        "desktop": "実装: デスクトップ文書・タブ操作",
+        "html": "別実装: WebAppの単一文書・新規MD・表示操作。OS/AI連携と複数タブは未対応",
+        "php": "別実装: HTML版と同じ単一文書構成とhosted時の一時保管",
+        "spfx": "未対応: SharePoint WebPartは文書選択と保存を提供し、デスクトップのタブ・AI・折りたたみ操作は提供しない"
+      },
+      "nameCheck": "静的照合",
+      "orderCheck": "ホスト内ソース順序",
+      "designCheck": "ホストCSSを別検査",
+      "evidence": "src/App.tsx、web-platform/apps/web/src/WebApp.tsxのtab-bar/view-controls、MdVisualizerWebPart.tsを確認。",
+      "location": {
+        "groupId": "UI307",
+        "name": "Desktop／表示モード（狭い画面）",
+        "order": 3,
+        "number": "UI307-03",
+        "basis": "選択欄と選択肢の順"
+      }
+    },
+    {
+      "id": "ui-d555e893f5ab",
+      "featureGroup": "src",
+      "controlKind": "select",
+      "tag": "option",
+      "role": null,
+      "displayName": "ビジュアル",
+      "labelKind": "static",
+      "labelExpression": null,
+      "orderScope": {
+        "component": "CompactDisplayMode",
+        "sourceFile": "src/App.tsx",
+        "sourceLine": 2868,
+        "sourceColumn": 7,
+        "ordinal": 4
+      },
+      "source": {
+        "kind": "desktop",
+        "file": "src/App.tsx",
+        "line": 2868,
+        "column": 7
+      },
+      "interactions": [],
+      "signature": "sha256:148fb8119535c1efd1b187ff8359db79f0b546d3c26dc51ec1a3d610b7f98890",
+      "targetSourcePresence": {
+        "desktop": "present-in-host-source",
+        "html": "not-in-host-source",
+        "php": "not-in-host-source",
+        "spfx": "not-in-host-source"
+      },
+      "comparisonStatus": "unmapped",
+      "exclusionReason": null,
+      "hosts": {
+        "desktop": "実装: デスクトップ文書・タブ操作",
+        "html": "別実装: WebAppの単一文書・新規MD・表示操作。OS/AI連携と複数タブは未対応",
+        "php": "別実装: HTML版と同じ単一文書構成とhosted時の一時保管",
+        "spfx": "未対応: SharePoint WebPartは文書選択と保存を提供し、デスクトップのタブ・AI・折りたたみ操作は提供しない"
+      },
+      "nameCheck": "静的照合",
+      "orderCheck": "ホスト内ソース順序",
+      "designCheck": "ホストCSSを別検査",
+      "evidence": "src/App.tsx、web-platform/apps/web/src/WebApp.tsxのtab-bar/view-controls、MdVisualizerWebPart.tsを確認。",
+      "location": {
+        "groupId": "UI307",
+        "name": "Desktop／表示モード（狭い画面）",
+        "order": 4,
+        "number": "UI307-04",
+        "basis": "選択欄と選択肢の順"
       }
     },
     {
@@ -61407,6 +61609,20 @@
         "border-radius:5px"
       ],
       "signature": "7cc4d5420be5ea91353e1dca420bbcee31f1484cdade508f938751917993e3fa"
+    },
+    {
+      "id": "4a76bcad0dabfd19",
+      "key": "src/styles/file-workspace.css|@media (max-width: 720px)|.editor-mode-controls > .compact-display-mode",
+      "file": "src/styles/file-workspace.css",
+      "line": 56,
+      "values": [
+        "padding:4px 8px",
+        "color:var(--text-primary)",
+        "background:var(--btn-bg)",
+        "border:1px solid var(--border-color)",
+        "border-radius:4px"
+      ],
+      "signature": "d3501c42f29094d5af3ba922a8d1230c9fc44ad39fe31ccedbd54ceba54469b8"
     },
     {
       "id": "0332c1a51fbdada5",

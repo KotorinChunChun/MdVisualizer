@@ -65,4 +65,15 @@ it("既定のコード表示でMarkdownを開き、タブごとの本文と表�
   expect(code().value).toBe("# 次の文書\n");
   expect(displayButton("コード").getAttribute("aria-pressed")).toBe("true");
   expect(screen.queryByRole("heading", { name: "次の文書" })).toBeNull();
+
+  const compact = screen.getByRole<HTMLSelectElement>("combobox", { name: "表示モード（狭い画面）" });
+  expect(compact.value).toBe("code");
+  fireEvent.change(compact, { target: { value: "split" } });
+  expect(await screen.findByRole("heading", { name: "次の文書" })).toBeTruthy();
+  expect(code().value).toBe("# 次の文書\n");
+  expect(displayButton("コード｜ビジュアル").getAttribute("aria-pressed")).toBe("true");
+  fireEvent.change(compact, { target: { value: "visual" } });
+  expect(screen.queryByRole("textbox", { name: "Markdown本文" })).toBeNull();
+  fireEvent.change(compact, { target: { value: "code" } });
+  expect(code().value).toBe("# 次の文書\n");
 });

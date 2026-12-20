@@ -49,3 +49,17 @@
   .standalone-file-panes--split[data-direction="auto"] { flex-direction: column; }
   .standalone-file-panes--split[data-direction="auto"] > .standalone-file-source { border-right: 0; border-bottom: 1px solid var(--border-color); }
 }
+
+.editor-mode-controls > .compact-display-mode { display: none; }
+@media (max-width: 720px) {
+  .editor-mode-controls .workspace-view-controls__display { display: none; }
+  .editor-mode-controls > .compact-display-mode {
+    display: block;
+    max-width: 100%;
+    padding: 4px 8px;
+    color: var(--text-primary);
+    background: var(--btn-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+  }
+}

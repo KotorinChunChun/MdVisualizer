@@ -66,6 +66,9 @@ function location(row) {
       return {key:`${file}|html:${[...doc.querySelectorAll('*')].indexOf(parent)}`,name:`Mermaid／${title}`,basis:'HTML内の配置順',rank:row.orderScope.ordinal};
     }
   }
+  if (file === 'src/App.tsx' && row.orderScope.component === 'CompactDisplayMode') {
+    return {key:'desktop|compact-display',name:'Desktop／表示モード（狭い画面）',basis:'選択欄と選択肢の順',rank:row.orderScope.ordinal};
+  }
   const { nodes, ast, text } = sourceNodes(file);
   const node = nodes.get(`${row.source.line}:${row.source.column}`);
   if (node && (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node))) {
@@ -101,6 +104,12 @@ export function locateControls(controls) {
     const place = location(row);
     if (!groups.has(place.key)) groups.set(place.key, { name: place.name, rows: [] });
     groups.get(place.key).rows.push({ row, place });
+  }
+  // 狭幅の表示切替を末尾に採番し、他の表示領域の既存番号を保つ。
+  const compact = groups.get('desktop|compact-display');
+  if (compact) {
+    groups.delete('desktop|compact-display');
+    groups.set('desktop|compact-display', compact);
   }
   let index = 0;
   for (const group of groups.values()) {

@@ -67,7 +67,7 @@ describe("ExternalDelimitedTableBlock", () => {
     render(<ExternalDelimitedTableBlock source="table.csv" baseDir="C:\\docs" documentPath="C:\\docs\\note.md" language="csv" version={0} onSave={onSave} />);
     await waitFor(() => expect(screen.getByRole("button", { name: "表を編集" })).not.toBeNull());
     fireEvent.click(screen.getByRole("button", { name: "表を編集" }));
-    fireEvent.click(within(screen.getByRole("dialog", { name: "表を編集" })).getByRole("button", { name: "反映" }));
+    fireEvent.click(within(await screen.findByRole("dialog", { name: "表を編集" })).getByRole("button", { name: "反映" }));
     await waitFor(() => expect(onSave).toHaveBeenCalled());
     await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("保存できません"));
     expect(screen.getByRole("dialog", { name: "表を編集" })).not.toBeNull();

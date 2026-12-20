@@ -1,10 +1,10 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MarkdownPreview } from "./MarkdownPreview";
 vi.mock("../features/codex/DiagramCodexAction", () => ({ DiagramCodexAction: ({ source, onSave }: { source: string; onSave: (text: string) => void }) => <button data-source={source} onClick={() => onSave('<svg xmlns="http://www.w3.org/2000/svg"><circle r="5"/></svg>')}>Codex図テスト</button> }));
 afterEach(cleanup);
 describe("SVGのCodexメニュー", () => {
-  it("プレビュー限定でもホストが明示許可したブロック編集と表AIを表示する", () => {
+  it("プレビュー限定でもホストが明示許可したブロック編集と表AIを表示する", async () => {
     const onSave = vi.fn();
     render(<MarkdownPreview
       content={'```mermaid\nflowchart LR\nA --> B\n```\n\n```tsv\nname\tvalue\nA\t1\n```'}
@@ -18,7 +18,9 @@ describe("SVGのCodexメニュー", () => {
     />);
     expect(screen.getByRole("button", { name: "Mermaid GUI編集" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "表を編集" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "AI表操作" })).toBeTruthy();
+    // 表のAI操作は遅延読込のため、モジュールとReactの反映完了を待つ。
+    await act(async () => { await import("../features/codex/TableCodexAction"); });
+    expect(await screen.findByRole("button", { name: "AI表操作" })).toBeTruthy();
   });
 
   it("明示許可なしのreadOnlyではブロック編集を表示しない", () => {
