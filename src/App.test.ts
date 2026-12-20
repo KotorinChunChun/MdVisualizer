@@ -8,10 +8,11 @@ import { handleWindowCloseRequest } from "./lib/documentActions";
 import { moveZoomLevel, normalizeZoom, ZOOM_LEVELS } from "./lib/zoom";
 
 describe("application window title", () => {
+  const version = JSON.parse(readFileSync(join(process.cwd(), "packaging", "release-config.json"), "utf8")).application.msixVersion;
   it("uses the active tab filename followed by the application name", () => {
-    expect(applicationWindowTitle({ path: "C:\\docs\\sample.md" })).toBe("sample.md - MdVisualizer - ver 0.0.19.3");
-    expect(applicationWindowTitle({ kind: "settings", path: "__settings__" })).toBe("設定 - MdVisualizer - ver 0.0.19.3");
-    expect(applicationWindowTitle(null)).toBe("MdVisualizer - ver 0.0.19.3");
+    expect(applicationWindowTitle({ path: "C:\\docs\\sample.md" })).toBe(`sample.md - MdVisualizer - ver ${version}`);
+    expect(applicationWindowTitle({ kind: "settings", path: "__settings__" })).toBe(`設定 - MdVisualizer - ver ${version}`);
+    expect(applicationWindowTitle(null)).toBe(`MdVisualizer - ver ${version}`);
   });
 });
 
@@ -61,7 +62,7 @@ describe("document workspace controls", () => {
 
   it("keeps the side rail when code is visible and keeps preview actions outside the scrolled body", () => {
     const source = readFileSync(join(process.cwd(), "src", "App.tsx"), "utf8");
-    const sidePanel = source.indexOf("{activeTab?.document && <DocumentSidePanel");
+    const sidePanel = source.indexOf("{markdownDocument && (!liteMode || activeTab?.searchOpen) && activeTab?.document && <DocumentSidePanel");
     const panes = source.indexOf('<div className={`document-panes editor-workspace-${editorMode}`}');
     const previewPane = source.indexOf('<section className="preview-pane">');
     const previewToolbar = source.indexOf('<div className="preview-panel-toolbar"', previewPane);
@@ -216,7 +217,8 @@ describe("extended navigation history wiring", () => {
 describe("Markdown editing availability", () => {
   it("enables editing for both local and SharePoint Markdown documents", () => {
     expect(canEditMarkdownDocument({ kind: "markdown" })).toBe(true);
-    expect(canEditMarkdownDocument({ kind: "svg" })).toBe(false);
+    for (const kind of ["text", "csv", "tsv", "svg", "mermaid", "drawio"]) expect(canEditMarkdownDocument({ kind })).toBe(true);
+    expect(canEditMarkdownDocument({ kind: "unsupported" })).toBe(false);
     expect(canEditMarkdownDocument(null)).toBe(false);
   });
 });
