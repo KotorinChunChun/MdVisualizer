@@ -103,23 +103,20 @@ $sums = Join-Path $root 'release/SHA256SUMS.txt'
 @($msix,$zip,$cer) | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLowerInvariant())  $(Split-Path $_ -Leaf)" } |
     Set-Content $sums -Encoding utf8NoBOM
 $notes = if ($isCorrection) { (Resolve-Path -LiteralPath $CorrectionNotes).Path }
-    else { Join-Path $root 'release/github-notes.md' }
-if (!$isCorrection) {
-@"
-Windows x64用の開発版です。KotorinToys 0.1.16以降のコレクションから署名済みMSIXを導入・起動・表示・終了できます。常駐・自動起動は行いません。
-
-MSIXの固定Identityはcom.mdvisualizer.viewer、PublisherはCN=KotorinChunChunです。初回の証明書の信頼登録は利用者が配布元・拇印を確認して行います。証明書を自動登録しません。ZIPは単独EXEのポータブル版です。SHA256SUMS.txtで取得物を確認できます。
-
-HTTPSからWikiライブラリ・フォルダー内のMarkdownを選んで開けるようにしました。直前の受信URLの原文・日時・経路・エラーの確認と明示コピー、ボタンのショートカットツールチップ、Ctrl+O、設定Ctrl+S、赤背景エラーの白文字表示に対応します。受信URLはメモリー内だけに保持します。
-
-実SharePointテナントでの認証・権限・文書取得、実MSIXの導入・更新は今回の受入では未確認です。実画面確認と自動テストの範囲は版別報告を参照してください。
-
-管理契約2と未保存文書の終了保護に対応します。採用コミット: $commit
-"@ | Set-Content $notes -Encoding utf8NoBOM
+else {
+    $series = $version.Substring(0, $version.LastIndexOf('.'))
+    $source = Join-Path $root "dev/history/v$series/github-release-$version.md"
+    $body = Get-Content -LiteralPath $source -Raw
+    foreach ($asset in @($msix,$zip,$cer,$sums)) {
+        if (!$body.Contains((Split-Path $asset -Leaf))) { throw '公開本文に今回の配布ファイル名がありません。' }
+    }
+    $output = Join-Path $root 'release/github-notes.md'
+    ($body.TrimEnd() + "`n`n採用コミット $commit") | Set-Content -LiteralPath $output -Encoding utf8NoBOM
+    $output
 }
-$channelTitle = if ($prerelease) { ' 開発版' } else { '' }
+$channelTitle = if ($prerelease) { ' (beta)' } else { '' }
 $releaseArgs = @('release','create',"v$version",$msix,$zip,$cer,$sums,'--repo',$repo,'--target',$commit,
-    '--title',"MdVisualizer $version$channelTitle",'--notes-file',$notes)
+    '--title',"MdVisualizer v$version$channelTitle",'--notes-file',$notes)
 if ($prerelease) { $releaseArgs += '--prerelease' }
 if ($reuseTag) { $releaseArgs += '--verify-tag' }
 GhChecked $releaseArgs
