@@ -122,9 +122,14 @@ function renderMatrix(contract, inventory) {
   return lines.join('\n');
 }
 
+// Git の改行変換と、複数行の表示名に含まれる改行の両方を揃える。
+export function matrixText(text) {
+  return text.replaceAll('\r\n', '\n');
+}
+
 export function renderMatrixTsv(contract) {
   const cell = value => {
-    const text = String(value ?? '動的/未抽出');
+    const text = matrixText(String(value ?? '動的/未抽出'));
     return /[\t\r\n"]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
   };
   const rows = [['UI番号','ツールバー／メニュー名','順序の根拠','ID','機能/表示名','Desktop','HTML','PHP','SPFx','名前・順序・デザインの判定方法','定義位置']];
@@ -153,8 +158,8 @@ export function auditContract({ update = false } = {}) {
   for (const row of contract.controls) if (JSON.stringify(row.hosts) !== JSON.stringify(mappedAssessment(row, overrides).hosts)) errors.push(`${row.id}: 対応分類と正本の更新が一致しない`);
   for (const row of contract.controls) if (JSON.stringify(row.location) !== JSON.stringify(locations.get(row.id))) errors.push(`${row.id}: 所属領域または項目順が対応表と一致しない`);
   for (const row of contract.controls) if (!row.hosts || Object.values(row.hosts).some(v => !v)) errors.push(`${row.id}: ホスト対応/理由がない`);
-  if (fs.readFileSync(documentPath, 'utf8') !== renderMatrix(contract, inventory)) errors.push('対応表の生成内容が古い');
-  if (!fs.existsSync(tablePath) || fs.readFileSync(tablePath, 'utf8') !== renderMatrixTsv(contract)) errors.push('TSV登録表の生成内容が古い');
+  if (matrixText(fs.readFileSync(documentPath, 'utf8')) !== renderMatrix(contract, inventory)) errors.push('対応表の生成内容が古い');
+  if (!fs.existsSync(tablePath) || matrixText(fs.readFileSync(tablePath, 'utf8')) !== renderMatrixTsv(contract)) errors.push('TSV登録表の生成内容が古い');
   const result = { status: errors.length ? 'failed' : 'passed', controls: inventory.controls.length, cssRules: css.length, runtimeNameChecks: inventory.controls.filter(c => c.labelKind !== 'static').length, crossHostReview: contract.controls.filter(c => Object.values(c.hosts).some(v => v.startsWith('別実装/未対応'))).length, errors };
   console.log(JSON.stringify(result, null, 2));
   return result;

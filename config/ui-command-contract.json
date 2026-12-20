@@ -39,14 +39,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2298,
+        "sourceLine": 2293,
         "sourceColumn": 11,
         "ordinal": 1
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2298,
+        "line": 2293,
         "column": 11
       },
       "interactions": [
@@ -74,8 +74,8 @@
       "location": {
         "groupId": "UI001",
         "name": "Desktop／文書操作ツールバー",
-        "order": 1,
-        "number": "UI001-01",
+        "order": 2,
+        "number": "UI001-02",
         "basis": "親画面の配置順（別部品を合流）"
       }
     },
@@ -91,14 +91,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2299,
+        "sourceLine": 2294,
         "sourceColumn": 47,
         "ordinal": 2
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2299,
+        "line": 2294,
         "column": 47
       },
       "interactions": [
@@ -126,8 +126,8 @@
       "location": {
         "groupId": "UI001",
         "name": "Desktop／文書操作ツールバー",
-        "order": 2,
-        "number": "UI001-02",
+        "order": 3,
+        "number": "UI001-03",
         "basis": "親画面の配置順（別部品を合流）"
       }
     },
@@ -143,14 +143,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2303,
+        "sourceLine": 2298,
         "sourceColumn": 11,
         "ordinal": 3
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2303,
+        "line": 2298,
         "column": 11
       },
       "interactions": [
@@ -178,8 +178,8 @@
       "location": {
         "groupId": "UI001",
         "name": "Desktop／文書操作ツールバー",
-        "order": 5,
-        "number": "UI001-05",
+        "order": 6,
+        "number": "UI001-06",
         "basis": "親画面の配置順（別部品を合流）"
       }
     },
@@ -195,14 +195,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2304,
+        "sourceLine": 2299,
         "sourceColumn": 11,
         "ordinal": 4
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2304,
+        "line": 2299,
         "column": 11
       },
       "interactions": [
@@ -230,8 +230,8 @@
       "location": {
         "groupId": "UI001",
         "name": "Desktop／文書操作ツールバー",
-        "order": 6,
-        "number": "UI001-06",
+        "order": 7,
+        "number": "UI001-07",
         "basis": "親画面の配置順（別部品を合流）"
       }
     },
@@ -247,14 +247,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2310,
+        "sourceLine": 2305,
         "sourceColumn": 74,
         "ordinal": 5
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2310,
+        "line": 2305,
         "column": 74
       },
       "interactions": [
@@ -282,8 +282,8 @@
       "location": {
         "groupId": "UI001",
         "name": "Desktop／文書操作ツールバー",
-        "order": 7,
-        "number": "UI001-07",
+        "order": 8,
+        "number": "UI001-08",
         "basis": "親画面の配置順（別部品を合流）"
       }
     },
@@ -299,14 +299,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2331,
+        "sourceLine": 2325,
         "sourceColumn": 67,
         "ordinal": 6
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2331,
+        "line": 2325,
         "column": 67
       },
       "interactions": [
@@ -351,14 +351,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2333,
+        "sourceLine": 2327,
         "sourceColumn": 11,
         "ordinal": 7
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2333,
+        "line": 2327,
         "column": 11
       },
       "interactions": [
@@ -403,14 +403,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2335,
+        "sourceLine": 2329,
         "sourceColumn": 23,
         "ordinal": 8
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2335,
+        "line": 2329,
         "column": 23
       },
       "interactions": [
@@ -455,14 +455,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2441,
+        "sourceLine": 2434,
         "sourceColumn": 13,
         "ordinal": 9
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2441,
+        "line": 2434,
         "column": 13
       },
       "interactions": [
@@ -507,14 +507,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2446,
+        "sourceLine": 2439,
         "sourceColumn": 15,
         "ordinal": 10
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2446,
+        "line": 2439,
         "column": 15
       },
       "interactions": [],
@@ -557,14 +557,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2446,
+        "sourceLine": 2439,
         "sourceColumn": 55,
         "ordinal": 11
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2446,
+        "line": 2439,
         "column": 55
       },
       "interactions": [],
@@ -607,14 +607,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2446,
+        "sourceLine": 2439,
         "sourceColumn": 92,
         "ordinal": 12
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2446,
+        "line": 2439,
         "column": 92
       },
       "interactions": [],
@@ -657,14 +657,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2446,
+        "sourceLine": 2439,
         "sourceColumn": 134,
         "ordinal": 13
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2446,
+        "line": 2439,
         "column": 134
       },
       "interactions": [],
@@ -707,14 +707,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2446,
+        "sourceLine": 2439,
         "sourceColumn": 168,
         "ordinal": 14
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2446,
+        "line": 2439,
         "column": 168
       },
       "interactions": [],
@@ -757,14 +757,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2446,
+        "sourceLine": 2439,
         "sourceColumn": 202,
         "ordinal": 15
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2446,
+        "line": 2439,
         "column": 202
       },
       "interactions": [],
@@ -807,14 +807,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2446,
+        "sourceLine": 2439,
         "sourceColumn": 236,
         "ordinal": 16
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2446,
+        "line": 2439,
         "column": 236
       },
       "interactions": [],
@@ -857,14 +857,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2446,
+        "sourceLine": 2439,
         "sourceColumn": 281,
         "ordinal": 17
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2446,
+        "line": 2439,
         "column": 281
       },
       "interactions": [],
@@ -907,14 +907,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2450,
+        "sourceLine": 2443,
         "sourceColumn": 13,
         "ordinal": 18
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2450,
+        "line": 2443,
         "column": 13
       },
       "interactions": [
@@ -959,14 +959,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2451,
+        "sourceLine": 2444,
         "sourceColumn": 41,
         "ordinal": 19
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2451,
+        "line": 2444,
         "column": 41
       },
       "interactions": [],
@@ -1009,14 +1009,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2451,
+        "sourceLine": 2444,
         "sourceColumn": 74,
         "ordinal": 20
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2451,
+        "line": 2444,
         "column": 74
       },
       "interactions": [],
@@ -1059,14 +1059,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2451,
+        "sourceLine": 2444,
         "sourceColumn": 114,
         "ordinal": 21
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2451,
+        "line": 2444,
         "column": 114
       },
       "interactions": [],
@@ -1109,14 +1109,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2452,
+        "sourceLine": 2445,
         "sourceColumn": 39,
         "ordinal": 22
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2452,
+        "line": 2445,
         "column": 39
       },
       "interactions": [],
@@ -1159,14 +1159,14 @@
       "orderScope": {
         "component": "App",
         "sourceFile": "src/App.tsx",
-        "sourceLine": 2452,
+        "sourceLine": 2445,
         "sourceColumn": 81,
         "ordinal": 23
       },
       "source": {
         "kind": "desktop",
         "file": "src/App.tsx",
-        "line": 2452,
+        "line": 2445,
         "column": 81
       },
       "interactions": [],
@@ -2846,8 +2846,8 @@
       "location": {
         "groupId": "UI001",
         "name": "Desktop／文書操作ツールバー",
-        "order": 3,
-        "number": "UI001-03",
+        "order": 4,
+        "number": "UI001-04",
         "basis": "親画面の配置順（別部品を合流）"
       }
     },
@@ -4762,9 +4762,9 @@
       "controlKind": "button",
       "tag": "div",
       "role": null,
-      "displayName": "{{open && <div role=\"menu\" aria-label=\"新規ファイル\">\n      {NEW_DOCUMENT_FORMATS.map(format => <button key={format.extension} role=\"menuitem\" type=\"button\" onClick={() => { setOpen(false); onNew(format.extension); }}>{`*.${format.extension}`}</button>)}\n      <button role=\"menuitem\" type=\"button\" onClick={() => { setOpen(false); button.current?.focus(); onNewPng(); }}>*.png</button>\n    </div>}}",
+      "displayName": "{{open && <div role=\"menu\" aria-label=\"新規ファイル\">\r\n      {NEW_DOCUMENT_FORMATS.map(format => <button key={format.extension} role=\"menuitem\" type=\"button\" onClick={() => { setOpen(false); onNew(format.extension); }}>{`*.${format.extension}`}</button>)}\r\n      <button role=\"menuitem\" type=\"button\" onClick={() => { setOpen(false); button.current?.focus(); onNewPng(); }}>*.png</button>\r\n    </div>}}",
       "labelKind": "dynamic",
-      "labelExpression": "{{open && <div role=\"menu\" aria-label=\"新規ファイル\">\n      {NEW_DOCUMENT_FORMATS.map(format => <button key={format.extension} role=\"menuitem\" type=\"button\" onClick={() => { setOpen(false); onNew(format.extension); }}>{`*.${format.extension}`}</button>)}\n      <button role=\"menuitem\" type=\"button\" onClick={() => { setOpen(false); button.current?.focus(); onNewPng(); }}>*.png</button>\n    </div>}}",
+      "labelExpression": "{{open && <div role=\"menu\" aria-label=\"新規ファイル\">\r\n      {NEW_DOCUMENT_FORMATS.map(format => <button key={format.extension} role=\"menuitem\" type=\"button\" onClick={() => { setOpen(false); onNew(format.extension); }}>{`*.${format.extension}`}</button>)}\r\n      <button role=\"menuitem\" type=\"button\" onClick={() => { setOpen(false); button.current?.focus(); onNewPng(); }}>*.png</button>\r\n    </div>}}",
       "orderScope": {
         "component": "NewDocumentMenu",
         "sourceFile": "src/components/NewDocumentMenu.tsx",
@@ -4851,11 +4851,11 @@
       "orderCheck": "ホスト内ソース順序",
       "designCheck": "ホストCSSを別検査",
       "location": {
-        "groupId": "UI034",
-        "name": "Desktop／NewDocumentMenu／new-document-menu",
+        "groupId": "UI001",
+        "name": "Desktop／文書操作ツールバー",
         "order": 1,
-        "number": "UI034-01",
-        "basis": "コンテナー内のソース順（条件付き項目も含む）"
+        "number": "UI001-01",
+        "basis": "親画面の配置順（別部品を合流）"
       }
     },
     {
@@ -4902,8 +4902,8 @@
       "location": {
         "groupId": "UI034",
         "name": "Desktop／NewDocumentMenu／new-document-menu",
-        "order": 2,
-        "number": "UI034-02",
+        "order": 1,
+        "number": "UI034-01",
         "basis": "コンテナー内のソース順（条件付き項目も含む）"
       }
     },
@@ -30004,9 +30004,9 @@
       "controlKind": "menu",
       "tag": "div",
       "role": "menu",
-      "displayName": "{{contextMenu.kind === \"column\" ? <>\n        <button type=\"button\" role=\"menuitem\" disabled={visibleIndexes.length <= 1} onClick={() => {\n          setVisibleColumns((current) => headers.map((_, index) => index === contextMenu.column ? false : current[index] !== false));\n          setContextMenu(null);\n        }}>列の非表示</button>\n        <button type=\"button\" role=\"menuitem\" onClick={() => { setSelectedColumn(contextMenu.column); setSelectedRow(null); setContextMenu(null); }}>列全体の選択</button>\n        <button type=\"button\" role=\"menuitem\" onClick={() => {\n          setSelectedColumn(contextMenu.column);\n          setSelectedRow(null);\n          void copyText(serializeDelimitedTable({\n            delimiter: \"\\t\",\n            headers: [headers[contextMenu.column]],\n            rows: filteredRows.map((row) => [row[contextMenu.column] ?? \"\"]),\n          }), \"列をコピーしました\");\n          setContextMenu(null);\n        }}>選択した列のコピー</button>\n      </> : <>\n        <button type=\"button\" role=\"menuitem\" onClick={() => { setSelectedRow(contextMenu.row); setSelectedColumn(null); setContextMenu(null); }}>行選択</button>\n        <button type=\"button\" role=\"menuitem\" onClick={() => {\n          setSelectedRow(contextMenu.row);\n          setSelectedColumn(null);\n          void copyText(serializeDelimitedTable({\n            delimiter: \"\\t\",\n            headers: visibleIndexes.map((column) => headers[column]),\n            rows: [visibleIndexes.map((column) => contextMenu.row[column] ?? \"\")],\n          }), \"ヘッダ付きTSVで行をコピーしました\");\n          setContextMenu(null);\n        }}>選択した行をTSVでコピー</button>\n        <button type=\"button\" role=\"menuitem\" onClick={() => { selectBlock(); setContextMenu(null); }}>ブロック全体を選択</button>\n      </>}}",
+      "displayName": "{{contextMenu.kind === \"column\" ? <>\r\n        <button type=\"button\" role=\"menuitem\" disabled={visibleIndexes.length <= 1} onClick={() => {\r\n          setVisibleColumns((current) => headers.map((_, index) => index === contextMenu.column ? false : current[index] !== false));\r\n          setContextMenu(null);\r\n        }}>列の非表示</button>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => { setSelectedColumn(contextMenu.column); setSelectedRow(null); setContextMenu(null); }}>列全体の選択</button>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => {\r\n          setSelectedColumn(contextMenu.column);\r\n          setSelectedRow(null);\r\n          void copyText(serializeDelimitedTable({\r\n            delimiter: \"\\t\",\r\n            headers: [headers[contextMenu.column]],\r\n            rows: filteredRows.map((row) => [row[contextMenu.column] ?? \"\"]),\r\n          }), \"列をコピーしました\");\r\n          setContextMenu(null);\r\n        }}>選択した列のコピー</button>\r\n      </> : <>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => { setSelectedRow(contextMenu.row); setSelectedColumn(null); setContextMenu(null); }}>行選択</button>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => {\r\n          setSelectedRow(contextMenu.row);\r\n          setSelectedColumn(null);\r\n          void copyText(serializeDelimitedTable({\r\n            delimiter: \"\\t\",\r\n            headers: visibleIndexes.map((column) => headers[column]),\r\n            rows: [visibleIndexes.map((column) => contextMenu.row[column] ?? \"\")],\r\n          }), \"ヘッダ付きTSVで行をコピーしました\");\r\n          setContextMenu(null);\r\n        }}>選択した行をTSVでコピー</button>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => { selectBlock(); setContextMenu(null); }}>ブロック全体を選択</button>\r\n      </>}}",
       "labelKind": "dynamic",
-      "labelExpression": "{{contextMenu.kind === \"column\" ? <>\n        <button type=\"button\" role=\"menuitem\" disabled={visibleIndexes.length <= 1} onClick={() => {\n          setVisibleColumns((current) => headers.map((_, index) => index === contextMenu.column ? false : current[index] !== false));\n          setContextMenu(null);\n        }}>列の非表示</button>\n        <button type=\"button\" role=\"menuitem\" onClick={() => { setSelectedColumn(contextMenu.column); setSelectedRow(null); setContextMenu(null); }}>列全体の選択</button>\n        <button type=\"button\" role=\"menuitem\" onClick={() => {\n          setSelectedColumn(contextMenu.column);\n          setSelectedRow(null);\n          void copyText(serializeDelimitedTable({\n            delimiter: \"\\t\",\n            headers: [headers[contextMenu.column]],\n            rows: filteredRows.map((row) => [row[contextMenu.column] ?? \"\"]),\n          }), \"列をコピーしました\");\n          setContextMenu(null);\n        }}>選択した列のコピー</button>\n      </> : <>\n        <button type=\"button\" role=\"menuitem\" onClick={() => { setSelectedRow(contextMenu.row); setSelectedColumn(null); setContextMenu(null); }}>行選択</button>\n        <button type=\"button\" role=\"menuitem\" onClick={() => {\n          setSelectedRow(contextMenu.row);\n          setSelectedColumn(null);\n          void copyText(serializeDelimitedTable({\n            delimiter: \"\\t\",\n            headers: visibleIndexes.map((column) => headers[column]),\n            rows: [visibleIndexes.map((column) => contextMenu.row[column] ?? \"\")],\n          }), \"ヘッダ付きTSVで行をコピーしました\");\n          setContextMenu(null);\n        }}>選択した行をTSVでコピー</button>\n        <button type=\"button\" role=\"menuitem\" onClick={() => { selectBlock(); setContextMenu(null); }}>ブロック全体を選択</button>\n      </>}}",
+      "labelExpression": "{{contextMenu.kind === \"column\" ? <>\r\n        <button type=\"button\" role=\"menuitem\" disabled={visibleIndexes.length <= 1} onClick={() => {\r\n          setVisibleColumns((current) => headers.map((_, index) => index === contextMenu.column ? false : current[index] !== false));\r\n          setContextMenu(null);\r\n        }}>列の非表示</button>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => { setSelectedColumn(contextMenu.column); setSelectedRow(null); setContextMenu(null); }}>列全体の選択</button>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => {\r\n          setSelectedColumn(contextMenu.column);\r\n          setSelectedRow(null);\r\n          void copyText(serializeDelimitedTable({\r\n            delimiter: \"\\t\",\r\n            headers: [headers[contextMenu.column]],\r\n            rows: filteredRows.map((row) => [row[contextMenu.column] ?? \"\"]),\r\n          }), \"列をコピーしました\");\r\n          setContextMenu(null);\r\n        }}>選択した列のコピー</button>\r\n      </> : <>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => { setSelectedRow(contextMenu.row); setSelectedColumn(null); setContextMenu(null); }}>行選択</button>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => {\r\n          setSelectedRow(contextMenu.row);\r\n          setSelectedColumn(null);\r\n          void copyText(serializeDelimitedTable({\r\n            delimiter: \"\\t\",\r\n            headers: visibleIndexes.map((column) => headers[column]),\r\n            rows: [visibleIndexes.map((column) => contextMenu.row[column] ?? \"\")],\r\n          }), \"ヘッダ付きTSVで行をコピーしました\");\r\n          setContextMenu(null);\r\n        }}>選択した行をTSVでコピー</button>\r\n        <button type=\"button\" role=\"menuitem\" onClick={() => { selectBlock(); setContextMenu(null); }}>ブロック全体を選択</button>\r\n      </>}}",
       "orderScope": {
         "component": "DelimitedTableBlock",
         "sourceFile": "web-platform/packages/editor-ui/src/components/DelimitedTableBlock.tsx",
@@ -30401,8 +30401,8 @@
       "location": {
         "groupId": "UI001",
         "name": "Desktop／文書操作ツールバー",
-        "order": 4,
-        "number": "UI001-04",
+        "order": 5,
+        "number": "UI001-05",
         "basis": "親画面の配置順（別部品を合流）"
       }
     },
@@ -61357,7 +61357,7 @@
       "id": "92511fc3f2faf212",
       "key": "src/styles/file-workspace.css||.direct-table-toolbar, .direct-table-footer",
       "file": "src/styles/file-workspace.css",
-      "line": 7,
+      "line": 9,
       "values": [
         "gap:8px",
         "padding:6px 10px"
@@ -61368,7 +61368,7 @@
       "id": "f4e7a23a1eabec57",
       "key": "src/styles/file-workspace.css||.direct-table td input",
       "file": "src/styles/file-workspace.css",
-      "line": 13,
+      "line": 15,
       "values": [
         "padding:7px",
         "border:0",
@@ -61382,7 +61382,7 @@
       "id": "a44f470dbecf0905",
       "key": "src/styles/file-workspace.css||.direct-table-toolbar button, .direct-table-footer button, .plain-text-workspace button",
       "file": "src/styles/file-workspace.css",
-      "line": 27,
+      "line": 32,
       "values": [
         "min-height:30px",
         "padding:4px 9px",
@@ -61397,7 +61397,7 @@
       "id": "a1e97023eeae2254",
       "key": "src/styles/file-workspace.css||.direct-table-toolbar > input",
       "file": "src/styles/file-workspace.css",
-      "line": 28,
+      "line": 33,
       "values": [
         "min-height:30px",
         "padding:4px 8px",

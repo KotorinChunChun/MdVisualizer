@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { matrixText, renderMatrixTsv as renderLineEndingFixture } from './ui-command-contract.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -28,3 +29,9 @@ try {
   assert(scriptRows.some(row => row.displayName === '固定候補'), 'HTMLテンプレートの静的選択肢を検知');
   console.log('UI対応表検査: 10境界成功（追加・削除・名称・デザイン・行移動・動的定義・静的HTML・テンプレート）');
 } finally { fs.rmSync(directory, { recursive: true }); }
+
+const fixtureRow = { location: { number: 'UI001-01' }, hosts: {}, source: { file: 'sample.tsx', line: 1 } };
+const fixtureTable = displayName => renderLineEndingFixture({ controls: [{ ...fixtureRow, displayName }] });
+assert.equal(fixtureTable('操作\r\n名称'), fixtureTable('操作\n名称'), '複数行の表示名をLFで出力する');
+assert.equal(matrixText('行1\r\n行2\n'), '行1\n行2\n', 'チェックアウト時の改行変換を吸収する');
+assert.notEqual(matrixText('行1 \r\n'), '行1\n', '改行以外の差分を見逃さない');

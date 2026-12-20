@@ -39,11 +39,12 @@ function desktopRank(key) {
     if (!ts.isJsxOpeningElement(node) && !ts.isJsxSelfClosingElement(node)) return false;
     const a = attributes(node), tag = node.tagName.getText();
     if (a['data-ui-command'] === key) return true;
+    if (key === 'new') return tag === 'NewDocumentMenu';
     if (key === 'document.export-html') return tag === 'DesktopHtmlExport';
     if (key === 'diagnostics') return tag === 'DiagnosticsPanel';
     if (tag !== 'button') return false;
     const body = node.parent.getText();
-    return key === 'new' ? body.includes('新規MD') : key === 'open' ? body.includes('>開く<') : key === 'reload' && body.includes('再読込');
+    return key === 'open' ? body.includes('>開く<') : key === 'reload' && body.includes('再読込');
   });
   if (!entry) throw new Error(`文書ツールバーの配置が見つかりません: ${key}`);
   return entry.getStart();
@@ -69,10 +70,11 @@ function location(row) {
   const node = nodes.get(`${row.source.line}:${row.source.column}`);
   if (node && (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node))) {
     const a = attributes(node);
-    // 別コンポーネントで描画されるHTML出力を、実際の呼出し位置へ統合する。
-    if ((file === 'src/App.tsx' || file.endsWith('/DesktopHtmlExport.tsx')) && (a['data-ui-command']?.startsWith('document.') || row.displayName === '新規MD' || row.displayName === '開く' || row.displayName === '再読込')) {
+    // メニューを開くボタンだけを文書操作に数え、拡張子は子メニューへ残す。
+    const newMenu = file === 'src/components/NewDocumentMenu.tsx' && a['aria-haspopup'] === 'menu';
+    if (newMenu || ((file === 'src/App.tsx' || file.endsWith('/DesktopHtmlExport.tsx')) && (a['data-ui-command']?.startsWith('document.') || row.displayName === '開く' || row.displayName === '再読込'))) {
       const command = a['data-ui-command'];
-      const rank = desktopRank(command || (row.displayName === '新規MD' ? 'new' : row.displayName === '開く' ? 'open' : 'reload'));
+      const rank = desktopRank(command || (newMenu ? 'new' : row.displayName === '開く' ? 'open' : 'reload'));
       return {key:'desktop|document',name:'Desktop／文書操作ツールバー',basis:'親画面の配置順（別部品を合流）',rank};
     }
     for (let parent = node.parent; parent; parent = parent.parent) {
