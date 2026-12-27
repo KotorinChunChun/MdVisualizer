@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ClipboardImagePngLocation, ClipboardImageSettings, EmbeddedPathStyle, ExternalAppConfig, ExternalAppTarget } from "../types/settings";
 import { DEFAULT_CLIPBOARD_IMAGE_SETTINGS, DEFAULT_EMBEDDED_PATH_STYLE, DEFAULT_IMAGE_A4_TARGET_WIDTH, DEFAULT_IMAGE_EQUAL_PADDING, isAbsoluteDirectory, normalizeClipboardImageSettings, normalizeEmbeddedPathStyle, validateExternalApp } from "../types/settings";
 import { DEFAULT_SYNTAX_HIGHLIGHT_SETTINGS, SYNTAX_HIGHLIGHT_THEMES, type SyntaxHighlightSettings, type SyntaxHighlightTheme } from "../lib/syntaxHighlight";
@@ -72,12 +72,16 @@ export function SettingsPanel({
   onOpenSharePoint,
   onSharePointSettled,
   sharePointAuthenticationReady = true,
+  active = true,
+  onDirtyChange,
 }: {
   apps: ExternalAppConfig[];
   startupPreferences?: StartupPreferences;
   onOpenSharePoint?: (path: string) => void;
   onSharePointSettled?: () => void;
   sharePointAuthenticationReady?: boolean;
+  active?: boolean;
+  onDirtyChange?: (dirty: boolean) => void;
   presentationLineThreshold: number;
   codeBlockFoldMinLines?: number;
   imageA4TargetWidth?: number;
@@ -167,15 +171,44 @@ export function SettingsPanel({
     }
   };
 
+  const isDirty = useMemo(() => {
+    const normalizedApps = draft.map((app, order) => ({ ...app, order }));
+    const savedApps = apps.map((app, order) => ({ ...app, args: [...app.args], order }));
+    return markdownStyleDirty
+      || JSON.stringify(normalizedApps) !== JSON.stringify(savedApps)
+      || JSON.stringify(startupDraft) !== JSON.stringify(startupPreferences)
+      || lineThreshold !== presentationLineThreshold
+      || normalizeCodeBlockFoldMinLines(foldMinLines) !== normalizeCodeBlockFoldMinLines(codeBlockFoldMinLines)
+      || a4TargetWidth !== imageA4TargetWidth
+      || equalPadding !== imageEqualPadding
+      || JSON.stringify(normalizeClipboardImageSettings(clipboardImageDraft)) !== JSON.stringify(normalizeClipboardImageSettings(clipboardImage))
+      || normalizeEmbeddedPathStyle(embeddedPathStyleDraft) !== normalizeEmbeddedPathStyle(embeddedPathStyle)
+      || JSON.stringify(syntaxDraft) !== JSON.stringify(syntaxHighlight)
+      || JSON.stringify(normalizePrintStyleSettings(printDraft)) !== JSON.stringify(normalizePrintStyleSettings(printStyle))
+      || JSON.stringify(normalizeMarkdownStyleSettings(markdownStyleDraft)) !== JSON.stringify(normalizeMarkdownStyleSettings(markdownStyle));
+  }, [
+    a4TargetWidth, apps, clipboardImage, clipboardImageDraft, codeBlockFoldMinLines, draft,
+    embeddedPathStyle, embeddedPathStyleDraft, equalPadding, foldMinLines, imageA4TargetWidth,
+    imageEqualPadding, lineThreshold, markdownStyle, markdownStyleDirty, markdownStyleDraft,
+    presentationLineThreshold, printDraft, printStyle, startupDraft, startupPreferences,
+    syntaxDraft, syntaxHighlight,
+  ]);
   useEffect(() => {
+    onDirtyChange?.(isDirty);
+  }, [isDirty, onDirtyChange]);
+
+  const saveRef = useRef(save);
+  saveRef.current = save;
+  useEffect(() => {
+    if (!active) return;
     const handler = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== "s") return;
       event.preventDefault(); event.stopImmediatePropagation();
-      if (!saving && !event.repeat) void save();
+      if (!saving && !event.repeat) void saveRef.current();
     };
     window.addEventListener("keydown", handler, true);
     return () => window.removeEventListener("keydown", handler, true);
-  });
+  }, [active, saving]);
 
   return <section className="settings-panel" aria-labelledby="settings-title">
     <header>

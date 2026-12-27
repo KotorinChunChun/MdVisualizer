@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
@@ -16,7 +16,7 @@ export function LiteMarkdownPreview({ document, content, theme, windowId, tabId,
   document: MarkdownLoadResult; content: string; theme: string; windowId: string; tabId: string;
   onOpenDocument?: (path: string) => void; onError?: (error: string) => void;
 }) {
-  return <div className="markdown-body lite-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, [rehypeSanitize, markdownSanitizeSchema]]} urlTransform={url => /^(?:asset:|https?:|data:image\/|blob:)/i.test(url) ? url : defaultUrlTransform(url)} components={{
+  return useMemo(() => <div className="markdown-body lite-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, [rehypeSanitize, markdownSanitizeSchema]]} urlTransform={url => /^(?:asset:|https?:|data:image\/|blob:)/i.test(url) ? url : defaultUrlTransform(url)} components={{
     img: ({ src, alt }) => <img src={resolveImageSrc(src ?? "", document.base_dir)} alt={alt ?? ""} loading="lazy" />,
     a: ({ href, children }) => <a href={href} onClick={event => {
       if (!href || href.startsWith("#")) return;
@@ -34,5 +34,5 @@ export function LiteMarkdownPreview({ document, content, theme, windowId, tabId,
       return <code className={className}>{children}</code>;
     },
     pre: ({ children }) => <div className="lite-code-block">{children}</div>,
-  }}>{content}</ReactMarkdown></div>;
+  }}>{content}</ReactMarkdown></div>, [document, content, theme, windowId, tabId, onOpenDocument, onError]);
 }

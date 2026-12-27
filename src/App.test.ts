@@ -104,7 +104,10 @@ describe("F5 reload protection", () => {
   it("handles F5 before modal early returns and warns instead of confirming discard", () => {
     const source = readFileSync(join(process.cwd(), "src", "App.tsx"), "utf8");
     const f5 = source.indexOf('if (event.key === "F5")');
-    const modalReturn = source.indexOf("if (annotationTarget) return", f5);
+    const modalGuard = source.indexOf("if (blockingModal) return", f5);
+    const modalReturn = source.indexOf("if (blockingModal) return", modalGuard + 1);
+    expect(modalGuard).toBeGreaterThan(f5);
+    expect(source.slice(f5, modalGuard)).toContain("event.preventDefault()");
     expect(f5).toBeGreaterThan(-1);
     expect(modalReturn).toBeGreaterThan(f5);
     expect(source).toContain("未保存の編集内容があるため再読み込みを中止しました");

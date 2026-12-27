@@ -417,9 +417,60 @@ pub struct SharePointClient {
     auth_gate: AsyncMutex<()>,
 }
 
+fn is_disallowed_redirect_ip(ip: std::net::IpAddr) -> bool {
+    match ip {
+        std::net::IpAddr::V4(v4) => {
+            v4.is_loopback()
+                || v4.is_private()
+                || v4.is_link_local()
+                || v4.is_unspecified()
+                || v4.is_multicast()
+                || v4.is_broadcast()
+        }
+        std::net::IpAddr::V6(v6) => {
+            v6.is_loopback()
+                || v6.is_unspecified()
+                || v6.is_multicast()
+                || (v6.segments()[0] & 0xfe00) == 0xfc00
+                || (v6.segments()[0] & 0xffc0) == 0xfe80
+        }
+    }
+}
+
 impl SharePointClient {
     pub fn new() -> Result<Self, SharePointError> {
+        let redirect_policy = reqwest::redirect::Policy::custom(|attempt| {
+            if attempt.previous().len() >= 10 {
+                return attempt.error("リダイレクト回数が上限を超えました。");
+            }
+            let url = attempt.url();
+            if url.scheme() != "https" {
+                return attempt.error("HTTPS以外へのリダイレクトは許可されません。");
+            }
+            if let Some(host) = url.host() {
+                match host {
+                    url::Host::Ipv4(ip) if is_disallowed_redirect_ip(std::net::IpAddr::V4(ip)) => {
+                        return attempt.error("ローカル・プライベートIPへのリダイレクトは許可されません。");
+                    }
+                    url::Host::Ipv6(ip) if is_disallowed_redirect_ip(std::net::IpAddr::V6(ip)) => {
+                        return attempt.error("ローカル・プライベートIPへのリダイレクトは許可されません。");
+                    }
+                    url::Host::Domain(domain)
+                        if domain.eq_ignore_ascii_case("localhost")
+                            || domain.to_ascii_lowercase().ends_with(".localhost") =>
+                    {
+                        return attempt.error("ローカルホストへのリダイレクトは許可されません。");
+                    }
+                    _ => {}
+                }
+            } else {
+                return attempt.error("リダイレクト先ホストが不正です。");
+            }
+            attempt.follow()
+        });
         let http = Client::builder()
+            .https_only(true)
+            .redirect(redirect_policy)
             .user_agent(concat!("MdVisualizer/", env!("CARGO_PKG_VERSION")))
             .connect_timeout(Duration::from_secs(15))
             .timeout(Duration::from_secs(60))
@@ -1332,7 +1383,11 @@ fn validate_svg_safety(text: &str) -> Result<(), SharePointError> {
         "<style",
         "<audio",
         "<video",
+        "<animate",
+        "<set",
         "javascript:",
+        "vbscript:",
+        "data:",
     ] {
         if lower.contains(blocked) {
             return Err(SharePointError::InvalidAsset(
@@ -1340,12 +1395,14 @@ fn validate_svg_safety(text: &str) -> Result<(), SharePointError> {
             ));
         }
     }
+    let anchor_tag = regex::Regex::new(r"(?i)<a[\s/>]").unwrap();
     let event_attribute = regex::Regex::new(r#"(?i)\son[a-z0-9_-]*\s*="#).unwrap();
     let style_attribute = regex::Regex::new(r#"(?i)\sstyle\s*="#).unwrap();
     let external_href =
-        regex::Regex::new(r#"(?i)\s(?:href|xlink:href)\s*=\s*[\"']\s*[^#\"']"#).unwrap();
-    let external_url = regex::Regex::new(r#"(?i)url\(\s*[^#\s)]"#).unwrap();
-    if event_attribute.is_match(text)
+        regex::Regex::new(r#"(?i)\s(?:href|src|[a-z0-9_-]+:href)\s*=\s*[\"']\s*[^#\"']"#).unwrap();
+    let external_url = regex::Regex::new(r#"(?i)url\(\s*[^#'\"\s)]"#).unwrap();
+    if anchor_tag.is_match(text)
+        || event_attribute.is_match(text)
         || style_attribute.is_match(text)
         || external_href.is_match(text)
         || external_url.is_match(text)

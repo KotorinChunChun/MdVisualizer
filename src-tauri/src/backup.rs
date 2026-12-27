@@ -1,9 +1,13 @@
 use crate::errors::{AppError, AppResult};
+use crate::file_lock::{atomic_write, with_lock};
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
+
+static BACKUP_SESSION_SEQ: AtomicU64 = AtomicU64::new(1);
 
 pub struct BackupManager {
     session_dir: PathBuf,
@@ -12,7 +16,12 @@ pub struct BackupManager {
 
 impl BackupManager {
     pub fn new() -> AppResult<Self> {
-        let session_id = format!("{:x}", rand_simple_hash());
+        let session_id = format!(
+            "{}-{}-{:x}",
+            std::process::id(),
+            BACKUP_SESSION_SEQ.fetch_add(1, Ordering::Relaxed),
+            rand_simple_hash()
+        );
         let temp_base = std::env::temp_dir().join("mdvisualizer").join(session_id);
         fs::create_dir_all(&temp_base).map_err(|e| AppError::BackupError(e.to_string()))?;
 
@@ -66,11 +75,16 @@ impl BackupManager {
             .canonicalize()
             .unwrap_or_else(|_| original_path.to_path_buf());
 
-        if let Some(backup_path) = map.get(&canonical_original) {
+        if let Some(backup_path) = map.get(&canonical_original).cloned() {
+            drop(map);
             if backup_path.exists() {
-                fs::copy(backup_path, &canonical_original).map_err(|e| {
-                    AppError::BackupError(format!("Failed to restore from backup: {}", e))
+                let bytes = fs::read(&backup_path).map_err(|e| {
+                    AppError::BackupError(format!("Failed to read backup: {}", e))
                 })?;
+                with_lock(&canonical_original, || atomic_write(&canonical_original, &bytes))
+                    .map_err(|e| {
+                        AppError::BackupError(format!("Failed to restore from backup: {}", e))
+                    })?;
                 return Ok(true);
             }
         }

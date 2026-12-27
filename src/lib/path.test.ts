@@ -4,7 +4,7 @@ vi.mock("@tauri-apps/api/core", () => ({
   convertFileSrc: (path: string) => `asset://${path}`,
 }));
 
-import { isAbsoluteLocalPath, isWindowsAbsolutePath, resolveImageSrc, resolveLocalDocumentPath, resolveLocalImagePath, resolveLocalMarkdownPath, resolveSharePointDocumentPath, stripWindowsExtendedPathPrefix } from "./path";
+import { getFileName, isAbsoluteLocalPath, isWindowsAbsolutePath, resolveImageSrc, resolveLocalDocumentPath, resolveLocalImagePath, resolveLocalMarkdownPath, resolveSharePointDocumentPath, stripWindowsExtendedPathPrefix } from "./path";
 
 describe("Windows image paths", () => {
   it("converts extended-length paths to regular local and UNC paths", () => {
@@ -75,5 +75,19 @@ describe("Windows image paths", () => {
     expect(resolveSharePointDocumentPath("a.md?token=secret", source)).toBeNull();
     expect(resolveLocalDocumentPath("spmd://evil.example/sites/manual/docs/a.md", "C:\\docs")).toBeNull();
     expect(resolveSharePointDocumentPath("diagram.svg", source)).toBeNull();
+    expect(resolveSharePointDocumentPath("../other.md", "spmd://contoso.sharepoint.com/Wiki/sub/page.md"))
+      .toBe("spmd://contoso.sharepoint.com/Wiki/other.md");
+    expect(getFileName("spmd://contoso.sharepoint.com/sites/manual/Shared%20Documents/%E8%A8%AD%E8%A8%88%E6%9B%B8.md"))
+      .toBe("設計書.md");
+  });
+
+  it("blocks cross-host UNC and remote file URLs from local documents while preserving same-share UNC paths", () => {
+    expect(resolveImageSrc("\\\\attacker.example.com\\share\\a.png", "C:\\docs")).toBe("");
+    expect(resolveImageSrc("//attacker.example.com/share/a.png", "C:\\docs")).toBe("");
+    expect(resolveImageSrc("file://attacker.example.com/share/a.png", "C:\\docs")).toBe("");
+    expect(resolveLocalImagePath("\\\\attacker.example.com\\share\\a.png", "C:\\docs")).toBeNull();
+    expect(resolveLocalDocumentPath("\\\\attacker.example.com\\share\\doc.md", "C:\\docs")).toBeNull();
+    expect(resolveImageSrc("images/a.png", "\\\\corp\\team\\docs")).toBe("asset:////corp/team/docs/images/a.png");
+    expect(resolveImageSrc("\\\\evil.example.com\\share\\a.png", "\\\\corp\\team\\docs")).toBe("");
   });
 });

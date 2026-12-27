@@ -81,20 +81,43 @@ pub fn rename_image_and_references_with_options(
     validate_filename(new_filename)?;
     let markdown_path = canonical_existing_path(markdown_path, "Markdown file")?;
     let old_image_path = canonical_existing_path(image_path, "Image file")?;
+    if !is_allowed_rename_asset_extension(&old_image_path)
+        || !is_allowed_rename_asset_extension(Path::new(new_filename))
+    {
+        return Err(AppError::PermissionDenied(
+            "画像・図表ファイル以外の名前変更はできません。".into(),
+        ));
+    }
     let image_parent = old_image_path
         .parent()
         .ok_or_else(|| AppError::IoError("Image file has no parent directory.".into()))?;
     let new_image_path = image_parent.join(new_filename);
-    if new_image_path.exists() && !overwrite {
-        return Err(AppError::IoError(format!(
-            "Cannot rename image: target already exists: {}",
-            new_image_path.display()
-        )));
+    if new_image_path.exists() {
+        if new_image_path.is_dir()
+            || fs::symlink_metadata(&new_image_path)
+                .map(|m| m.file_type().is_symlink())
+                .unwrap_or(true)
+        {
+            return Err(AppError::PermissionDenied(
+                "変更先が通常のファイルではありません。".into(),
+            ));
+        }
+        if !overwrite {
+            return Err(AppError::IoError(format!(
+                "Cannot rename image: target already exists: {}",
+                new_image_path.display()
+            )));
+        }
     }
 
     let root = markdown_path
         .parent()
         .ok_or_else(|| AppError::IoError("Markdown file has no parent directory.".into()))?;
+    if !old_image_path.starts_with(root) {
+        return Err(AppError::PermissionDenied(
+            "Markdown文書のフォルダー外にある画像は改名できません。".into(),
+        ));
+    }
     let markdown_files = collect_markdown_files(root)?;
     let mut changes = Vec::new();
     for path in markdown_files {
@@ -150,15 +173,7 @@ pub fn rename_image_and_references_with_options(
     } else {
         None
     };
-    if overwrite && new_image_path.exists() {
-        if let Err(error) = fs::remove_file(&new_image_path)
-            .map_err(|error| AppError::IoError(format!("remove existing image: {error}")))
-        {
-            let rollback_error = rollback_documents(&written);
-            return Err(with_rollback_context(error, rollback_error));
-        }
-    }
-    if let Err(error) = fs::rename(&old_image_path, &new_image_path)
+    if let Err(error) = crate::file_lock::atomic_move_existing(&old_image_path, &new_image_path)
         .map_err(|error| AppError::IoError(format!("rename image: {error}")))
     {
         if let Some(bytes) = target_backup.as_ref() {
@@ -320,15 +335,39 @@ fn validate_filename(value: &str) -> AppResult<()> {
     Ok(())
 }
 
+const MAX_MARKDOWN_SCAN_DEPTH: usize = 8;
+const MAX_MARKDOWN_SCAN_FILES: usize = 2_000;
+
+fn is_allowed_rename_asset_extension(path: &Path) -> bool {
+    path.extension()
+        .and_then(|ext| ext.to_str())
+        .map(|ext| ext.to_ascii_lowercase())
+        .is_some_and(|ext| {
+            matches!(
+                ext.as_str(),
+                "png" | "jpg" | "jpeg" | "gif" | "webp" | "bmp" | "avif" | "ico" | "tif" | "tiff"
+                    | "svg" | "drawio" | "mmd" | "mermaid" | "csv" | "tsv"
+            )
+        })
+}
+
 fn collect_markdown_files(root: &Path) -> AppResult<Vec<PathBuf>> {
     let mut files = Vec::new();
-    for entry in WalkDir::new(root).follow_links(false) {
+    for entry in WalkDir::new(root)
+        .max_depth(MAX_MARKDOWN_SCAN_DEPTH)
+        .follow_links(false)
+    {
         let entry =
             entry.map_err(|error| AppError::IoError(format!("walk Markdown files: {error}")))?;
         if !entry.file_type().is_file() || !is_markdown_file(entry.path()) {
             continue;
         }
         files.push(entry.into_path());
+        if files.len() > MAX_MARKDOWN_SCAN_FILES {
+            return Err(AppError::IoError(format!(
+                "参照更新対象のMarkdownファイルが上限（{MAX_MARKDOWN_SCAN_FILES}件）を超えています。"
+            )));
+        }
     }
     files.sort();
     Ok(files)

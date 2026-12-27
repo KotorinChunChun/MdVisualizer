@@ -106,6 +106,25 @@ describe("copyMermaid", () => {
     expect(result).toContain(".node { fill: red }");
   });
 
+  it("strips uppercase dangerous elements, SMIL, SVG data URLs, and fixed-position UI redressing styles", () => {
+    const result = normalizeSvgForClipboard(`
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://www.w3.org/1999/xlink" viewBox="0 0 100 50">
+        <style>.overlay { position: fixed; fill: blue } @font-face { src: url(https://evil.test/f.woff2); }</style>
+        <SCRIPT>alert(1)</SCRIPT>
+        <FOREIGNOBJECT x="0" y="0" width="80" height="30">
+          <div xmlns="http://www.w3.org/1999/xhtml">Safe Label<IFRAME srcdoc="bad"/></div>
+        </FOREIGNOBJECT>
+        <ANIMATE attributeName="href" values="#;javascript:alert(1)" />
+        <a href="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9YWxlcnQoMSkvPg=="><rect width="10" height="10"/></a>
+        <image x:href="data:image/svg+xml;base64,PHN2Zy8+" width="10" height="10"/>
+      </svg>
+    `);
+
+    expect(result).not.toMatch(/script|foreignobject|iframe|animate|<a\b|javascript:|data:image\/svg|@font-face|position:\s*fixed/i);
+    expect(result).toContain("Safe Label");
+    expect(result).toContain("<text");
+  });
+
   it("rasterizes the normalized SVG through a data URL", async () => {
     const drawImage = vi.fn();
     const fillRect = vi.fn();

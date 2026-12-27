@@ -81,6 +81,54 @@ fn normalize_webview_path(path: &str) -> &str {
         .unwrap_or(path)
 }
 
+pub const MAX_LOCAL_DOCUMENT_BYTES: u64 = 50 * 1024 * 1024;
+
+fn unc_share_root(path: &Path) -> Option<(String, String)> {
+    use std::path::{Component, Prefix};
+    for component in path.components() {
+        if let Component::Prefix(prefix) = component {
+            return match prefix.kind() {
+                Prefix::UNC(server, share) | Prefix::VerbatimUNC(server, share) => Some((
+                    server.to_string_lossy().to_ascii_lowercase(),
+                    share.to_string_lossy().to_ascii_lowercase(),
+                )),
+                _ => None,
+            };
+        }
+    }
+    let normalized = path.to_string_lossy().replace('/', "\\");
+    if let Some(rest) = normalized.strip_prefix(r"\\") {
+        if !rest.starts_with('?') && !rest.starts_with('.') {
+            let mut parts = rest.split('\\').filter(|part| !part.is_empty());
+            if let (Some(server), Some(share)) = (parts.next(), parts.next()) {
+                return Some((server.to_ascii_lowercase(), share.to_ascii_lowercase()));
+            }
+        }
+    }
+    None
+}
+
+fn looks_like_unc_path(path: &Path) -> bool {
+    let raw = path.to_string_lossy();
+    raw.starts_with(r"\\")
+        && !raw.starts_with(r"\\?\")
+        && !raw.starts_with(r"\\.\")
+        || raw.starts_with("//") && !raw.starts_with("//?/")
+        || raw.to_ascii_lowercase().starts_with(r"\\?\unc\")
+        || raw.to_ascii_lowercase().starts_with("//?/unc/")
+}
+
+pub fn is_cross_host_unc_path(candidate: &Path, base_dir: &Path) -> bool {
+    let target_unc = unc_share_root(candidate);
+    if target_unc.is_none() && !looks_like_unc_path(candidate) {
+        return false;
+    }
+    match target_unc {
+        Some(target) => Some(target) != unc_share_root(base_dir),
+        None => true,
+    }
+}
+
 pub fn load_markdown(path_str: &str) -> AppResult<MarkdownLoadResult> {
     let normalized_path = normalize_webview_path(path_str);
     let path = PathBuf::from(normalized_path);
@@ -89,12 +137,21 @@ pub fn load_markdown(path_str: &str) -> AppResult<MarkdownLoadResult> {
     if !path.exists() {
         return Err(AppError::FileNotFound(normalized_path.to_string()));
     }
+    let metadata = fs::metadata(&path)
+        .map_err(|e| AppError::IoError(format!("Failed to read markdown metadata: {}", e)))?;
+    if !metadata.is_file() {
+        return Err(AppError::IoError(format!("Document path is not a regular file: {}", normalized_path)));
+    }
+    if metadata.len() > MAX_LOCAL_DOCUMENT_BYTES {
+        return Err(AppError::IoError(format!(
+            "ファイルサイズが上限（{} MiB）を超えています。",
+            MAX_LOCAL_DOCUMENT_BYTES / (1024 * 1024)
+        )));
+    }
 
     let bytes = fs::read(&path)
         .map_err(|e| AppError::IoError(format!("Failed to read markdown file: {}", e)))?;
     let (content, encoding) = decode_markdown(&bytes);
-    let metadata = fs::metadata(&path)
-        .map_err(|e| AppError::IoError(format!("Failed to read markdown metadata: {}", e)))?;
     let modified_at = metadata
         .modified()
         .ok()
@@ -235,11 +292,17 @@ fn is_local_image_path(src: &str) -> bool {
 
 fn resolve_image_path(src: &str, base_dir: &Path) -> Option<String> {
     let p = Path::new(src);
+    if is_cross_host_unc_path(p, base_dir) {
+        return None;
+    }
     let full_path = if p.is_absolute() {
         p.to_path_buf()
     } else {
         base_dir.join(p)
     };
+    if is_cross_host_unc_path(&full_path, base_dir) {
+        return None;
+    }
 
     if full_path.exists() {
         let canonical = full_path.canonicalize().unwrap_or(full_path);
@@ -258,6 +321,22 @@ mod tests {
         assert!(is_local_image_path("images/sample.png"));
         assert!(is_local_image_path("C:\\images\\sample.jpg"));
         assert!(!is_local_image_path("http://example.com/img.png"));
+        assert!(is_cross_host_unc_path(
+            Path::new(r"\\attacker.example.com\share\a.png"),
+            Path::new(r"C:\docs")
+        ));
+        assert!(is_cross_host_unc_path(
+            Path::new("//attacker.example.com/share/a.png"),
+            Path::new(r"C:\docs")
+        ));
+        assert!(!is_cross_host_unc_path(
+            Path::new(r"\\corp\team\docs\images\a.png"),
+            Path::new(r"\\corp\team\docs")
+        ));
+        assert!(is_cross_host_unc_path(
+            Path::new(r"\\evil.example.com\share\a.png"),
+            Path::new(r"\\corp\team\docs")
+        ));
         assert!(!is_local_image_path("https://example.com/img.png"));
         assert!(!is_local_image_path("data:image/png;base64,12345"));
     }

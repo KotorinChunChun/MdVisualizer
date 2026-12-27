@@ -130,6 +130,29 @@ interface PreviewContextState {
   rowTsv: string;
 }
 
+function normalizePromptChoice(choice: string | null): string | null {
+  if (choice === null) return null;
+  return choice.replace(/[０-９]/g, (digit) => String.fromCharCode(digit.charCodeAt(0) - 0xfee0)).trim();
+}
+
+function formatDocumentLoadError(rawError: string): string {
+  const message = rawError.trim();
+  const notFound = message.match(/^File not found:\s*(.+)$/i);
+  if (notFound) return `指定されたファイルが見つかりません（移動または削除された可能性があります）: ${notFound[1]}`;
+  const unsupported = message.match(/^Unsupported document type:\s*(.+)$/i);
+  if (unsupported) return `対応していないファイル形式です（対応: .md, .txt, .csv, .tsv, .svg, .mmd, .drawio）: ${unsupported[1]}`;
+  const denied = message.match(/^(?:Permission denied|Access is denied)[:\s]*(.*)$/i);
+  if (denied) return `ファイルへのアクセス権がありません${denied[1] ? `: ${denied[1]}` : ""}`;
+  const ioError = message.match(/^IO error:\s*(.+)$/i);
+  if (ioError) return `ファイルの読み込み中にエラーが発生しました: ${ioError[1]}`;
+  return message;
+}
+
+function hasBlockingModalOpen(): boolean {
+  return typeof document !== "undefined"
+    && document.querySelector('[role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"], dialog[open]') !== null;
+}
+
 export function App({ startup }: { startup: DesktopStartup }) {
   const firstDocument = useRef(startup.firstDocument);
   const LitePreview = startup.litePreview ?? LiteMarkdownPreview;
@@ -244,10 +267,10 @@ export function App({ startup }: { startup: DesktopStartup }) {
       ? existing.text === request.text
       : Boolean(request.base64) && existing.base64 === request.base64;
     if (same) return stageStorageAsset(request);
-    const choice = window.prompt(
+    const choice = normalizePromptChoice(window.prompt(
       `ファイルがすでに存在します: ${request.preferredSource}\n\n1: 上書きする\n2: 中止する\n3: 別の名前で作成する`,
       "1",
-    );
+    ));
     if (choice === "2" || choice === null) return null;
     if (choice === "3") return stageStorageAsset({ ...request, preferredSource: undefined });
     if (choice !== "1") return null;
@@ -850,7 +873,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
             storageRevision: result.latest.revision,
             conflict: true,
           });
-          setToast({ id: String(Date.now()), message: "保存先が更新されています。DIFFで確認してから上書きしてください。", type: "error" });
+          setToast({ id: String(Date.now()), message: "保存先が更新されています。差分で確認してから上書きしてください。", type: "error" });
           return;
         }
         document = result.document;
@@ -1143,7 +1166,11 @@ export function App({ startup }: { startup: DesktopStartup }) {
 
   const jumpToDiagnostic = useCallback((item: DiagnosticItem) => {
     if (!activeTab?.document) return;
-    navigateToSourceLine(item.line, { closePanel: false });
+    setDiagnosticsOpen(false);
+    if (!navigateToSourceLine(item.line, { closePanel: false })) {
+      editorRef.current?.focusLine(item.line);
+      editorRef.current?.highlightLine(item.line);
+    }
   }, [activeTab?.document, navigateToSourceLine]);
 
   const scrollPreviewToLine = useCallback((line: number, cursor?: EditorCursorPosition) => {
@@ -1380,7 +1407,17 @@ export function App({ startup }: { startup: DesktopStartup }) {
   const handleOpenDocumentWindow = useCallback((path: string) => {
     void openInNewWindow(path).catch((error) => setToast({ id: String(Date.now()), message: String(error), type: "error" }));
   }, []);
-  useFileDrop((paths) => paths.forEach(handleOpenDocument));
+  const notifyUnsupportedDrop = useCallback((paths: string[]) => {
+    if (!paths.length) return;
+    const label = getFileName(paths[0]);
+    const extra = paths.length > 1 ? ` ほか${paths.length - 1}件` : "";
+    setToast({
+      id: crypto.randomUUID(),
+      message: `対応していないファイル形式です: ${label}${extra}（対応: .md, .txt, .csv, .tsv, .svg, .mmd, .drawio）`,
+      type: "error",
+    });
+  }, []);
+  useFileDrop((paths) => paths.forEach(handleOpenDocument), notifyUnsupportedDrop);
 
   const openMediaPreview = useCallback((target: MediaPreviewTarget) => {
     if (target.editTarget?.createNew) {
@@ -1432,7 +1469,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
         overwrite = true;
         setToast({ id: crypto.randomUUID(), message: "内容が同一のため、既存ファイルへ統合します。", type: "info" });
       } else {
-        const choice = window.prompt(`ファイルがすでに存在します: ${targetSource}\n\n1: 上書きする\n2: 中止する\n3: 別の名前で作成する`, "1");
+        const choice = normalizePromptChoice(window.prompt(`ファイルがすでに存在します: ${targetSource}\n\n1: 上書きする\n2: 中止する\n3: 別の名前で作成する`, "1"));
         if (choice === "2" || choice === null) return false;
         if (choice === "3") {
           const alternative = window.prompt("別のファイル名を入力してください", filename);
@@ -1610,7 +1647,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     try {
       if (tab.dirty && !await confirmUnchangedTabAction(tab,
         () => tabsStateRef.current.tabs.find(candidate => candidate.id === id),
-        `${tab.path}\n\n未保存の編集内容を破棄してタブを閉じますか？`, message => window.confirm(message))) return false;
+        `${tab.kind === "settings" ? "設定" : tab.path}\n\n未保存の編集内容を破棄してタブを閉じますか？`, message => window.confirm(message))) return false;
       if (!unchangedTabForAction(tab, tabsStateRef.current.tabs.find(candidate => candidate.id === id))) return false;
       if (tab.pendingAssets?.length) void discardStagedAssets(tab.pendingAssets.map((asset) => asset.id));
       if (tab.kind !== "settings" && !tab.untitled) setClosedTabs((previous) => [{ path: tab.path, scrollTop: tab.scrollTop, searchOpen: tab.searchOpen, imageDisplaySizes: tab.imageDisplaySizes, search: tab.search }, ...previous].slice(0, 50));
@@ -1916,7 +1953,10 @@ export function App({ startup }: { startup: DesktopStartup }) {
     onError: (message) => setToast({ id: String(Date.now()), message, type: "error" }),
   });
 
-  useDocumentOpenShortcut(openDocument, !printing && !shortcutHelpOpen && !annotationTarget && !cropTarget);
+  useDocumentOpenShortcut(async () => {
+    if (hasBlockingModalOpen()) return;
+    await openDocument();
+  }, !printing && !shortcutHelpOpen && !annotationTarget && !cropTarget && !mediaPreview && !svgEditorTarget && !editingTestReportOpen && !sharePointAuthPrompt);
 
   const replaceAvailable = markdownDocument && canEditActive && viewMode !== "presentation" && !printing && !documentDiff;
   const openReplace = useCallback(() => {
@@ -1945,10 +1985,21 @@ export function App({ startup }: { startup: DesktopStartup }) {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      const blockingModal = Boolean(
+        shortcutHelpOpen
+        || annotationTarget
+        || cropTarget
+        || mediaPreview
+        || svgEditorTarget
+        || editingTestReportOpen
+        || sharePointAuthPrompt
+        || hasBlockingModalOpen(),
+      );
       // Handle F5 before modal-specific early returns. Otherwise the browser's
       // default reload can bypass the document-level discard protection.
       if (event.key === "F5") {
         event.preventDefault();
+        if (blockingModal) return;
         if (shouldBlockF5Reload(activeTab)) {
           setToast({
             id: String(Date.now()),
@@ -1960,13 +2011,12 @@ export function App({ startup }: { startup: DesktopStartup }) {
         }
         return;
       }
+      if (blockingModal) return;
       if (isShortcutHelpShortcut(event)) {
         event.preventDefault();
         setShortcutHelpOpen(true);
         return;
       }
-      if (shortcutHelpOpen) return;
-      if (annotationTarget) return;
       if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "n") {
         event.preventDefault();
         focusNewDocumentRef.current = true;
@@ -2071,6 +2121,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     const onMouseUp = (event: MouseEvent) => {
       if (event.button !== 3 && event.button !== 4) return;
       event.preventDefault();
+      if (shortcutHelpOpen || annotationTarget || cropTarget || mediaPreview || svgEditorTarget || editingTestReportOpen || sharePointAuthPrompt || hasBlockingModalOpen()) return;
       const result = acceptAuxiliaryNavigation(auxiliaryNavigationRef.current, event.button, Date.now());
       auxiliaryNavigationRef.current = result.next;
       if (!result.accepted) return;
@@ -2079,7 +2130,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
     };
     window.addEventListener("mouseup", onMouseUp);
     return () => window.removeEventListener("mouseup", onMouseUp);
-  }, [goBack, goForward]);
+  }, [annotationTarget, cropTarget, editingTestReportOpen, goBack, goForward, mediaPreview, sharePointAuthPrompt, shortcutHelpOpen, svgEditorTarget]);
 
   const updateImageVersion = useCallback((imgPath: string) => {
     const normalizedPath = resolveLocalImagePath(imgPath, "") ?? imgPath;
@@ -2267,6 +2318,11 @@ export function App({ startup }: { startup: DesktopStartup }) {
     });
   };
 
+  const hasSettingsTab = tabsState.tabs.some((tab) => tab.kind === "settings");
+  const isSettingsActive = activeTab?.kind === "settings";
+  const handleSettingsDirtyChange = useCallback((dirty: boolean) => {
+    dispatch({ type: "SETTINGS_DIRTY", dirty });
+  }, [dispatch]);
   const requestedDocumentPanel = activeTab ? documentPanels[activeTab.id] ?? null : null;
   const requestedPanelForView = resolveDocumentPanelForView(viewMode, requestedDocumentPanel);
   const documentSidePanel = activeTab?.document
@@ -2287,13 +2343,13 @@ export function App({ startup }: { startup: DesktopStartup }) {
       <style data-markdown-custom-style>{scopedMarkdownStyle}</style>
       {printing && activeTab?.document && <PrintMetadata path={activeTab.document.path} startedAt={printStartedAt} settings={printStyle} />}
       <TabBar tabs={tabsState.tabs} activeId={tabsState.activeId} onActivate={activateTab} onClose={closeTab} onMove={(id, toIndex) => dispatch({ type: "MOVE", id, toIndex })} onContext={(id, x, y) => setContextTab({ id, x, y })} />
-      {activeTab?.kind !== "settings" && <div className="view-controls" aria-label="表示と文書の操作" onDragOver={event => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.dataTransfer.dropEffect = "copy"; } }} onDrop={event => { if (!event.dataTransfer.files.length) return; event.preventDefault(); event.stopPropagation(); for (const file of event.dataTransfer.files) { const path = droppedFilePath(file); if (path && isSupportedDocumentPath(path)) handleOpenDocument(path); } }}>
+      {activeTab?.kind !== "settings" && <div className="view-controls" aria-label="表示と文書の操作" onDragOver={event => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.dataTransfer.dropEffect = "copy"; } }} onDrop={event => { if (!event.dataTransfer.files.length) return; event.preventDefault(); event.stopPropagation(); const unsupported: string[] = []; for (const file of event.dataTransfer.files) { const path = droppedFilePath(file); if (path && isSupportedDocumentPath(path)) handleOpenDocument(path); else unsupported.push(path || file.name); } notifyUnsupportedDrop(unsupported); }}>
         <div className="control-group document-actions">
           <NewDocumentMenu disabled={printing} onNewPng={() => void newPng()} onNew={extension => { focusNewDocumentRef.current = true; dispatch({ type: "NEW_DOCUMENT", extension, markdownDisplay: startupPreferences.defaultMarkdownDisplay }); }} />
           <button type="button" title="開く（Ctrl+O）" aria-keyshortcuts="Control+O" disabled={printing} onClick={() => void openDocument()}>開く</button>
           {markdownDocument && !liteMode && <><button data-ui-command="document.print" type="button" title="印刷／PDF（Ctrl+P）" aria-keyshortcuts="Control+P" disabled={!activeTab?.document || printing || editorMode === "edit"} onClick={() => void printDocument()}>印刷</button>
           <DesktopHtmlExport disabled={!activeTab?.document || printing} getSnapshot={() => activeTab?.document ? { document: activeTab.document, content: activeMarkdownContent, theme: theme === "system" ? document.documentElement.dataset.theme ?? "light" : theme, css: markdownStyleCss, assets: activeTab.pendingAssets ?? [] } : null} />
-          <DiagnosticsPanel items={diagnostics} isOpen={diagnosticsOpen} onOpenChange={setDiagnosticsOpen} onSelect={jumpToDiagnostic} />
+          <DiagnosticsPanel items={diagnostics} isOpen={diagnosticsOpen} onOpenChange={setDiagnosticsOpen} onSelect={jumpToDiagnostic} disabled={!activeTab?.document || Boolean(activeTab.untitled) || activeSharePoint} disabledReason="保存済みのローカルMarkdown文書で診断できます" />
           </>}
           <button type="button" title="再読込（F5）。未保存の編集は保護します" aria-keyshortcuts="F5" disabled={!activeTab?.document || activeTab.untitled} onClick={reload}>再読込</button>
           <button data-ui-command="document.save" type="button" title="保存（Ctrl+S）" aria-keyshortcuts="Control+S" disabled={!activeTab?.dirty || activeTab.saving} onClick={() => activeTab && void saveTab(activeTab.id)}>{activeTab?.saving ? "保存中…" : "保存"}</button>
@@ -2334,7 +2390,32 @@ export function App({ startup }: { startup: DesktopStartup }) {
 
       <div className={`ai-document-layout${codexOpen && codexMaximized ? " ai-document-layout--maximized" : ""}`}>
       <div className={`document-workspace editor-workspace-${editorMode}`} data-direction={splitDirection}>
-      {!liteMode && documentDiff && activeTab?.document?.kind === "markdown" && documentSourceIdentity(documentDiff.path) === documentSourceIdentity(activeTab.path) ? <DocumentDiffWorkspace
+      {hasSettingsTab && <div className="settings-workspace" hidden={!isSettingsActive} style={{ zoom: zoom / 100 }}>
+        <SettingsPanel
+          active={isSettingsActive}
+          onDirtyChange={handleSettingsDirtyChange}
+          onOpenSharePoint={(path) => dispatch({ type: "OPEN", path })}
+          onSharePointSettled={dismissAuthentication}
+          sharePointAuthenticationReady={authenticationReady}
+          apps={externalApps}
+          startupPreferences={startupPreferences}
+          presentationLineThreshold={presentationLineThreshold}
+          codeBlockFoldMinLines={codeBlockFoldMinLines}
+          imageA4TargetWidth={imageA4TargetWidth}
+          imageEqualPadding={imageEqualPadding}
+          clipboardImage={clipboardImage}
+          embeddedPathStyle={embeddedPathStyle}
+          syntaxHighlight={syntaxHighlight}
+          printStyle={printStyle}
+          markdownStyle={markdownStyle}
+          markdownStyleCss={markdownStyleCss}
+          markdownStylePath={markdownStylePath}
+          onOpenMarkdownStyle={openMarkdownStyleFile}
+          onReloadMarkdownStyle={reloadMarkdownStyle}
+          onSave={saveExternalAppSettings}
+        />
+      </div>}
+      {!isSettingsActive && (!liteMode && documentDiff && activeTab?.document?.kind === "markdown" && documentSourceIdentity(documentDiff.path) === documentSourceIdentity(activeTab.path) ? <DocumentDiffWorkspace
         key={activeTab.id}
         target={documentDiffTarget(activeTab, documentDiff.conflict)}
         history={{ store: editorHistoriesRef.current, key: `${activeTab.id}:${activeTab.editorResetSequence ?? 0}` }}
@@ -2460,29 +2541,7 @@ export function App({ startup }: { startup: DesktopStartup }) {
         onBlurCapture={(event) => setFocusedLinkTarget(documentLinkTarget(event.relatedTarget))}
         style={{ zoom: viewMode === "presentation" && activeTab?.document?.kind === "markdown" ? 1 : zoom / 100 }}
       >
-        {activeTab?.kind === "settings" ? (
-          <SettingsPanel
-            onOpenSharePoint={(path) => dispatch({ type: "OPEN", path })}
-            onSharePointSettled={dismissAuthentication}
-            sharePointAuthenticationReady={authenticationReady}
-            apps={externalApps}
-            startupPreferences={startupPreferences}
-            presentationLineThreshold={presentationLineThreshold}
-            codeBlockFoldMinLines={codeBlockFoldMinLines}
-            imageA4TargetWidth={imageA4TargetWidth}
-            imageEqualPadding={imageEqualPadding}
-            clipboardImage={clipboardImage}
-            embeddedPathStyle={embeddedPathStyle}
-            syntaxHighlight={syntaxHighlight}
-            printStyle={printStyle}
-            markdownStyle={markdownStyle}
-            markdownStyleCss={markdownStyleCss}
-            markdownStylePath={markdownStylePath}
-            onOpenMarkdownStyle={openMarkdownStyleFile}
-            onReloadMarkdownStyle={reloadMarkdownStyle}
-            onSave={saveExternalAppSettings}
-          />
-        ) : activeTab?.loading ? (
+        {activeTab?.loading ? (
           <div className="empty-state">
             <div className="empty-icon">⏳</div>
             <div className="empty-title">読み込み中...</div>
@@ -2491,7 +2550,11 @@ export function App({ startup }: { startup: DesktopStartup }) {
           <div className="empty-state">
             <div className="empty-icon">⚠️</div>
             <div className="empty-title">ファイルを読み込めません</div>
-            <div className="empty-desc">{activeTab.error}</div>
+            <div className="empty-desc">{formatDocumentLoadError(activeTab.error)}</div>
+            <div className="empty-state-actions" aria-label="読み込みエラー時の操作">
+              {!activeTab.untitled && <button type="button" className="document-action-button" onClick={() => void reloadTab(activeTab.id, false)}>再読込</button>}
+              <button type="button" className="document-action-button" onClick={() => void closeTab(activeTab.id)}>タブを閉じる</button>
+            </div>
           </div>
         ) : activeTab?.document && activeTab.document.kind !== "markdown" ? (
           <StandaloneDocumentPreview
@@ -2617,13 +2680,17 @@ export function App({ startup }: { startup: DesktopStartup }) {
             <div className="empty-icon">📑</div>
             <div className="empty-title">表示するファイルが指定されていません</div>
             <div className="empty-desc">
-              <code>.md</code>、<code>.svg</code>、<code>.mmd</code>、<code>.drawio</code> ファイルをダブルクリックして開くか、ドロップしてください。
+              <code>.md</code>、<code>.txt</code>、<code>.csv</code>、<code>.tsv</code>、<code>.svg</code>、<code>.mmd</code>、<code>.drawio</code> ファイルをダブルクリックして開くか、ドロップしてください。
+            </div>
+            <div className="empty-state-actions" aria-label="初期画面の操作">
+              <button type="button" className="document-action-button" onClick={() => void openDocument()}>ファイルを開く</button>
+              <button type="button" className="document-action-button" onClick={() => { focusNewDocumentRef.current = true; dispatch({ type: "NEW_MARKDOWN", markdownDisplay: startupPreferences.defaultMarkdownDisplay }); }}>新規Markdown</button>
             </div>
           </div>
         )}
       </main></section>}
       </div>
-      </>}
+      </>)}
       </div>
       {!liteMode && codexOpen && <CodexPanel
         key={activeTab?.id ?? "none"}

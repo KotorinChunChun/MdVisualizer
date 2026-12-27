@@ -4,11 +4,38 @@ use serde::Deserialize;
 use std::path::{Path, PathBuf};
 use tauri::AppHandle;
 use tauri_plugin_opener::OpenerExt;
+fn is_allowed_external_open_target(path: &Path) -> bool {
+    if !path.is_file() {
+        return false;
+    }
+    if crate::markdown::is_supported_document(path) {
+        return true;
+    }
+    path.extension()
+        .and_then(|ext| ext.to_str())
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("html") || ext.eq_ignore_ascii_case("htm"))
+}
+
+#[cfg(target_os = "windows")]
+fn strip_verbatim_prefix_for_shell(path: &Path) -> PathBuf {
+    let value = path.to_string_lossy();
+    if let Some(unc) = value.strip_prefix(r"\\?\UNC\") {
+        return PathBuf::from(format!(r"\\{unc}"));
+    }
+    if let Some(local) = value.strip_prefix(r"\\?\") {
+        return PathBuf::from(local);
+    }
+    path.to_path_buf()
+}
+
 #[tauri::command]
 pub fn open_external_editor(app_handle: AppHandle, path: String) -> Result<(), String> {
     let p = Path::new(&path);
     if !p.exists() {
         return Err(AppError::FileNotFound(path).to_string());
+    }
+    if !is_allowed_external_open_target(p) {
+        return Err(AppError::UnsupportedDocument(path).to_string());
     }
 
     // デフォルトのOS関連付けエディタで開く (tauri-plugin-opener)
@@ -20,14 +47,19 @@ pub fn open_external_editor(app_handle: AppHandle, path: String) -> Result<(), S
 
 #[tauri::command]
 pub fn open_containing_folder(path: String) -> Result<(), String> {
-    if !Path::new(&path).exists() {
+    let p = Path::new(&path);
+    if !p.exists() {
         return Err(AppError::FileNotFound(path).to_string());
     }
     #[cfg(target_os = "windows")]
-    std::process::Command::new("explorer")
-        .arg(format!("/select,{}", path))
-        .spawn()
-        .map_err(|error| error.to_string())?;
+    {
+        let canonical = std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
+        let display_path = strip_verbatim_prefix_for_shell(&canonical);
+        std::process::Command::new("explorer")
+            .arg(format!("/select,{}", display_path.display()))
+            .spawn()
+            .map_err(|error| error.to_string())?;
+    }
     #[cfg(not(target_os = "windows"))]
     return Err("Opening a containing folder is only implemented for Windows.".into());
     Ok(())
@@ -503,11 +535,21 @@ fn resolve_vscode_executable() -> Result<PathBuf, String> {
 fn vscode_path_candidates(directory: &Path) -> Vec<PathBuf> {
     #[cfg(target_os = "windows")]
     {
-        vec![
-            directory.join("Code.exe"),
-            directory.join("code.exe"),
-            directory.join("code.cmd"),
-        ]
+        let mut candidates = Vec::new();
+        if directory
+            .file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| name.eq_ignore_ascii_case("bin"))
+        {
+            if let Some(parent) = directory.parent() {
+                candidates.push(parent.join("Code.exe"));
+                candidates.push(parent.join("code.exe"));
+            }
+        }
+        candidates.push(directory.join("Code.exe"));
+        candidates.push(directory.join("code.exe"));
+        candidates.push(directory.join("code.cmd"));
+        candidates
     }
     #[cfg(not(target_os = "windows"))]
     {
@@ -733,6 +775,24 @@ mod tests {
         std::fs::write(project.join("package.json"), "{}").unwrap();
 
         assert_eq!(infer_vscode_workspace(&file).unwrap(), project);
+    }
+
+    #[test]
+    fn external_editor_open_allows_only_regular_document_and_html_files() {
+        let root = tempfile::tempdir().unwrap();
+        for allowed in ["note.md", "table.tsv", "data.csv", "diagram.svg", "flow.mmd", "arch.drawio", "memo.txt", "export.html", "export.htm"] {
+            let file = root.path().join(allowed);
+            std::fs::write(&file, "ok").unwrap();
+            assert!(is_allowed_external_open_target(&file), "should allow {allowed}");
+        }
+        for blocked in ["payload.exe", "run.cmd", "run.bat", "script.ps1", "installer.msi", "shortcut.lnk", "library.dll"] {
+            let file = root.path().join(blocked);
+            std::fs::write(&file, "blocked").unwrap();
+            assert!(!is_allowed_external_open_target(&file), "should block {blocked}");
+        }
+        let dir_named_md = root.path().join("folder.md");
+        std::fs::create_dir_all(&dir_named_md).unwrap();
+        assert!(!is_allowed_external_open_target(&dir_named_md));
     }
 
 }

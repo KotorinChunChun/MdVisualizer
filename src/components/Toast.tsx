@@ -9,25 +9,44 @@ interface ToastProps {
 
 export const Toast: React.FC<ToastProps> = ({ toast, onRestore, onClose }) => {
   const [fading, setFading] = useState(false);
+  const [paused, setPaused] = useState(false);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (!toast) return;
+    setFading(false);
+    setPaused(false);
+  }, [toast?.id]);
+
+  useEffect(() => {
+    if (!toast || paused) return;
     setFading(false);
     const actionable = Boolean(toast.actionLabel || toast.actions?.length || toast.restorePath || toast.onMessageClick);
-    const fadeTimer = window.setTimeout(() => setFading(true), actionable ? 7000 : 3000);
-    const closeTimer = window.setTimeout(() => onCloseRef.current?.(), actionable ? 8000 : 4000);
+    const isError = toast.type === "error";
+    const fadeDelay = actionable || isError ? 7000 : 3000;
+    const closeDelay = actionable || isError ? 8000 : 4000;
+    const fadeTimer = window.setTimeout(() => setFading(true), fadeDelay);
+    const closeTimer = window.setTimeout(() => onCloseRef.current?.(), closeDelay);
     return () => {
       window.clearTimeout(fadeTimer);
       window.clearTimeout(closeTimer);
     };
-  }, [toast?.id]);
+  }, [toast?.id, toast?.type, paused]);
 
   if (!toast) return null;
 
   return (
-    <div className={`toast toast-${toast.type}${fading ? " is-fading" : ""}`}>
+    <div
+      className={`toast toast-${toast.type}${fading ? " is-fading" : ""}`}
+      role={toast.type === "error" ? "alert" : "status"}
+      aria-live={toast.type === "error" ? "assertive" : "polite"}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+      }}
+    >
       <span
         className="toast-message"
         role={toast.onMessageClick ? "button" : undefined}
@@ -60,7 +79,7 @@ export const Toast: React.FC<ToastProps> = ({ toast, onRestore, onClose }) => {
         onClick={() => void action.onAction()}
       >{action.label}</button>)}
       {onClose && (
-        <button className="btn-close" onClick={onClose}>
+        <button type="button" className="btn-close" aria-label="通知を閉じる" onClick={onClose}>
           ✕
         </button>
       )}

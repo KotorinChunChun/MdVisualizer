@@ -19,6 +19,14 @@ pub struct Management {
     pending: Mutex<Option<Pending>>,
 }
 
+impl Management {
+    pub fn remove_window(&self, label: &str) {
+        if let Ok(mut ready) = self.ready.lock() {
+            ready.remove(label);
+        }
+    }
+}
+
 #[tauri::command]
 pub fn management_ready(window: tauri::WebviewWindow, management: tauri::State<'_, Management>) {
     management.ready.lock().unwrap().insert(window.label().into());

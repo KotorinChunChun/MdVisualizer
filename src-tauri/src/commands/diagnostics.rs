@@ -235,11 +235,6 @@ fn html_image_references(line: &str) -> Vec<(String, bool)> {
         .collect()
 }
 
-fn reference_target_path(reference: &str, base: &Path, document_path: &Path) -> PathBuf {
-    let (target, _) = diagnostic_reference_target(reference, base, document_path);
-    target.canonicalize().unwrap_or(target)
-}
-
 fn collect_document_watch_targets(loaded: &MarkdownLoadResult) -> Vec<String> {
     if loaded.kind != DocumentKind::Markdown {
         return vec![loaded.path.clone()];
@@ -276,7 +271,12 @@ fn collect_document_watch_targets(loaded: &MarkdownLoadResult) -> Vec<String> {
             if is_external_reference(&reference) {
                 continue;
             }
-            let target = reference_target_path(&reference, &base, Path::new(&loaded.path));
+            let (raw_target, _) =
+                diagnostic_reference_target(&reference, &base, Path::new(&loaded.path));
+            if crate::markdown::is_cross_host_unc_path(&raw_target, &base) {
+                continue;
+            }
+            let target = raw_target.canonicalize().unwrap_or(raw_target);
             if target != Path::new(&loaded.path) {
                 result.push(target);
             }
@@ -356,6 +356,20 @@ pub fn diagnose_document(path: String) -> Result<Vec<DiagnosticItem>, String> {
             }
             let (target, anchor) =
                 diagnostic_reference_target(&reference, &base, Path::new(&loaded.path));
+            if crate::markdown::is_cross_host_unc_path(&target, &base) {
+                diagnostics.push(DiagnosticItem {
+                    severity: "warning".into(),
+                    kind: if is_image {
+                        "画像".into()
+                    } else {
+                        "Markdownリンク".into()
+                    },
+                    line: index + 1,
+                    reference: reference.clone(),
+                    message: "外部ネットワーク共有（UNC）への参照は自動確認しません。".into(),
+                });
+                continue;
+            }
             if !target.exists() {
                 diagnostics.push(DiagnosticItem {
                     severity: "error".into(),
@@ -550,6 +564,26 @@ mod tests {
         expected.sort();
         assert_eq!(targets, expected);
         assert!(!targets.iter().any(|target| target.contains("ignored")));
+    }
+
+    #[test]
+    fn skips_external_unc_probing_in_watch_targets_and_reports_warning_in_diagnostics() {
+        let directory = tempfile::tempdir().unwrap();
+        let source = directory.path().join("unc.md");
+        std::fs::write(
+            &source,
+            r"![unc]( \\attacker.example.com\share\a.png )
+[unc-doc](\\attacker.example.com\share\b.md)
+",
+        )
+        .unwrap();
+        let targets = document_watch_targets(source.to_string_lossy().into_owned()).unwrap();
+        assert_eq!(targets.len(), 1);
+        assert!(!targets[0].contains("attacker.example.com"));
+
+        let items = diagnose_document(source.to_string_lossy().into_owned()).unwrap();
+        assert_eq!(items.len(), 2);
+        assert!(items.iter().all(|item| item.severity == "warning" && item.message.contains("UNC")));
     }
 
 }

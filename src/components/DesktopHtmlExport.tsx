@@ -34,12 +34,13 @@ export function DesktopHtmlExport({ disabled, getSnapshot }: { disabled: boolean
   const [snapshot, setSnapshot] = useState<DesktopExportSnapshot | null>(null);
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState('');
+  const [exportError, setExportError] = useState('');
   const controller = useRef<AbortController | null>(null);
   const busy = useRef(false);
   const notify = (type: string, message: string, actions?: Array<{ label: string; onAction: () => void | Promise<void> }>) => window.dispatchEvent(new CustomEvent('markdown-toast', { detail: { type, message, actions } }));
   const execute = async ({ mode, filename }: HtmlExportDialogSubmit) => {
     if (!snapshot || busy.current) return;
-    busy.current = true; setRunning(true);
+    busy.current = true; setRunning(true); setExportError('');
     const abort = new AbortController(); controller.current = abort;
     try {
       const target = await save({ defaultPath: filename.toLowerCase().endsWith('.html') ? filename : `${filename}.html`, filters: [{ name: 'HTML', extensions: ['html', 'htm'] }] });
@@ -79,11 +80,13 @@ export function DesktopHtmlExport({ disabled, getSnapshot }: { disabled: boolean
         { label: 'ファイルを開く', onAction: async () => { try { await openExternalEditor(target); } catch (error) { notify('error', `HTMLファイルを開けませんでした: ${error instanceof Error ? error.message : String(error)}`); } } },
       ]); setSnapshot(null);
     } catch (error) {
-      notify(abort.signal.aborted ? 'info' : 'error', abort.signal.aborted ? 'HTML出力を中止しました。' : error instanceof Error ? error.message : String(error));
+      const message = abort.signal.aborted ? 'HTML出力を中止しました。' : error instanceof Error ? error.message : String(error);
+      if (!abort.signal.aborted) setExportError(message);
+      notify(abort.signal.aborted ? 'info' : 'error', message);
     } finally { busy.current = false; setRunning(false); controller.current = null; setProgress(''); }
   };
   return <>
-    <button data-ui-command="document.export-html" type="button" disabled={disabled || running} onClick={() => { const next = getSnapshot(); if (next) setSnapshot({ ...next, document: { ...next.document }, assets: next.assets.map(asset => ({ ...asset })) }); }}>HTML出力</button>
-    {snapshot && <HtmlExportDialog running={running} progress={progress} defaultFilename={(snapshot.document.path.split(/[\\/]/).pop() || 'document').replace(/\.[^.]+$/, '') + '.html'} onExport={execute} onCancel={() => { controller.current?.abort(); if (!running) setSnapshot(null); }} />}
+    <button data-ui-command="document.export-html" type="button" disabled={disabled || running} onClick={() => { const next = getSnapshot(); if (next) { setExportError(''); setSnapshot({ ...next, document: { ...next.document }, assets: next.assets.map(asset => ({ ...asset })) }); } }}>HTML出力</button>
+    {snapshot && <HtmlExportDialog running={running} progress={progress} error={exportError || undefined} defaultFilename={(snapshot.document.path.split(/[\\/]/).pop() || 'document').replace(/\.[^.]+$/, '') + '.html'} onExport={execute} onCancel={() => { controller.current?.abort(); if (!running) { setExportError(''); setSnapshot(null); } }} />}
   </>;
 }

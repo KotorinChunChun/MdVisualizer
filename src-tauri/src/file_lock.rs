@@ -142,6 +142,35 @@ pub fn atomic_replace(temp: &Path, path: &Path) -> AppResult<()> {
     Ok(())
 }
 
+/// Atomically moves an existing user file to `destination` without deleting
+/// `source` if the move fails.
+pub fn atomic_move_existing(source: &Path, destination: &Path) -> AppResult<()> {
+    ensure_parent_directory(destination)?;
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::ffi::OsStrExt;
+        use windows_sys::Win32::Storage::FileSystem::{
+            MoveFileExW, MOVEFILE_COPY_ALLOWED, MOVEFILE_REPLACE_EXISTING, MOVEFILE_WRITE_THROUGH,
+        };
+        let src: Vec<u16> = source.as_os_str().encode_wide().chain(Some(0)).collect();
+        let dst: Vec<u16> = destination.as_os_str().encode_wide().chain(Some(0)).collect();
+        if unsafe {
+            MoveFileExW(
+                src.as_ptr(),
+                dst.as_ptr(),
+                MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED | MOVEFILE_WRITE_THROUGH,
+            )
+        } == 0
+        {
+            let error = std::io::Error::last_os_error();
+            return Err(AppError::IoError(format!("move target: {error}")));
+        }
+    }
+    #[cfg(not(target_os = "windows"))]
+    fs::rename(source, destination).map_err(|e| AppError::IoError(format!("move target: {e}")))?;
+    Ok(())
+}
+
 fn ensure_parent_directory(path: &Path) -> AppResult<()> {
     match path
         .parent()

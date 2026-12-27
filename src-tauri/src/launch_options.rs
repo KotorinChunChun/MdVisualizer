@@ -77,8 +77,12 @@ pub fn data_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
 }
 
 pub struct WindowTitle;
+pub fn format_product_version(cargo_version: &str) -> String {
+    cargo_version.trim().replace("+beta.", ".").replace('+', ".")
+}
+
 pub fn product_version() -> String {
-    env!("CARGO_PKG_VERSION").replace("+beta.", ".")
+    format_product_version(env!("CARGO_PKG_VERSION"))
 }
 
 #[cfg(windows)]

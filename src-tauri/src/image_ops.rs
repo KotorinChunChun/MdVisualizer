@@ -1,11 +1,51 @@
 use crate::backup::BackupManager;
 use crate::errors::{AppError, AppResult};
 use crate::file_lock::{atomic_replace, with_lock_timeout};
-use image::{imageops, GenericImageView, ImageFormat, Rgba, RgbaImage};
+use image::{imageops, GenericImageView, ImageFormat, ImageReader, Rgba, RgbaImage};
 use serde::{Deserialize, Serialize};
 use std::fs::{self, OpenOptions};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
+
+pub const MAX_IMAGE_SIDE: u32 = 16_384;
+pub const MAX_IMAGE_PIXELS: u64 = 100_000_000;
+
+pub fn validate_image_dimensions(width: u32, height: u32) -> AppResult<()> {
+    if width == 0
+        || height == 0
+        || width > MAX_IMAGE_SIDE
+        || height > MAX_IMAGE_SIDE
+        || u64::from(width) * u64::from(height) > MAX_IMAGE_PIXELS
+    {
+        return Err(AppError::ImageError(format!(
+            "画像の寸法が上限（長辺 {MAX_IMAGE_SIDE}px・総画素数 {MAX_IMAGE_PIXELS}）を超えているか不正です。"
+        )));
+    }
+    Ok(())
+}
+
+pub fn check_file_image_dimensions(path: &Path) -> AppResult<(u32, u32)> {
+    let reader = ImageReader::open(path)
+        .map_err(|e| AppError::ImageError(format!("Failed to open image: {e}")))?
+        .with_guessed_format()
+        .map_err(|e| AppError::ImageError(format!("Failed to inspect image format: {e}")))?;
+    let (width, height) = reader
+        .into_dimensions()
+        .map_err(|e| AppError::ImageError(format!("Failed to read image dimensions: {e}")))?;
+    validate_image_dimensions(width, height)?;
+    Ok((width, height))
+}
+
+pub fn check_memory_image_dimensions(bytes: &[u8]) -> AppResult<(u32, u32)> {
+    let reader = ImageReader::new(std::io::Cursor::new(bytes))
+        .with_guessed_format()
+        .map_err(|e| AppError::ImageError(format!("Failed to inspect image bytes: {e}")))?;
+    let (width, height) = reader
+        .into_dimensions()
+        .map_err(|e| AppError::ImageError(format!("Failed to read image dimensions: {e}")))?;
+    validate_image_dimensions(width, height)?;
+    Ok((width, height))
+}
 
 /// 表示用asset URLをCanvasへ渡さず、画像として検証した内容を同一生成元のData URIで返す。
 pub fn read_image_for_edit(path: &str) -> AppResult<Option<String>> {
@@ -19,6 +59,7 @@ pub fn read_image_for_edit(path: &str) -> AppResult<Option<String>> {
     if !metadata.is_file() || metadata.len() > 50 * 1024 * 1024 {
         return Err(AppError::ImageError("編集画像は50 MiB以下のファイルを指定してください。".into()));
     }
+    check_file_image_dimensions(path)?;
     let image = image::open(path).map_err(|e| AppError::ImageError(e.to_string()))?;
     let mut png = std::io::Cursor::new(Vec::new());
     image.write_to(&mut png, ImageFormat::Png).map_err(|e| AppError::ImageError(e.to_string()))?;
@@ -32,6 +73,10 @@ pub fn create_rendered_image(path: &str, png_bytes: &[u8]) -> AppResult<CropImag
     if !matches!(format, ImageFormat::Png | ImageFormat::Jpeg) {
         return Err(AppError::ImageError("新規作成はPNG/JPEGに対応しています。".into()));
     }
+    if png_bytes.len() > 50 * 1024 * 1024 {
+        return Err(AppError::ImageError("画像データが50 MiBを超えています。".into()));
+    }
+    check_memory_image_dimensions(png_bytes)?;
     let decoded = image::load_from_memory_with_format(png_bytes, ImageFormat::Png)
         .map_err(|e| AppError::ImageError(e.to_string()))?;
     let (width, height) = decoded.dimensions();
@@ -111,6 +156,8 @@ pub fn save_rendered_image(
         return Err(AppError::FileNotFound(req.path.clone()));
     }
     with_lock_timeout(&original_path, Duration::from_secs(10), || {
+        check_memory_image_dimensions(&req.png_bytes)?;
+        check_file_image_dimensions(&original_path)?;
         let original = image::open(&original_path)
             .map_err(|error| AppError::ImageError(format!("Failed to open image: {error}")))?;
         let (original_width, original_height) = original.dimensions();
@@ -174,6 +221,7 @@ pub fn crop_image(req: CropImageRequest, backup_mgr: &BackupManager) -> AppResul
     // This is an OS-level per-image lock, so it serializes independent app
     // processes without holding any application Mutex while image I/O runs.
     with_lock_timeout(&original_path, Duration::from_secs(10), || {
+        check_file_image_dimensions(&original_path)?;
         let img = image::open(&original_path)
             .map_err(|e| AppError::ImageError(format!("Failed to open image: {e}")))?;
         let (orig_w, orig_h) = img.dimensions();
@@ -192,6 +240,7 @@ pub fn crop_image(req: CropImageRequest, backup_mgr: &BackupManager) -> AppResul
 
         let output_w = req.width.max(1);
         let output_h = req.height.max(1);
+        validate_image_dimensions(output_w, output_h)?;
         let request_right = i64::from(req.x) + i64::from(output_w);
         let request_bottom = i64::from(req.y) + i64::from(output_h);
         let source_x = req.x.max(0) as u32;
@@ -648,5 +697,9 @@ mod tests {
             .file_name()
             .to_string_lossy()
             .contains(".crop-")));
+        assert!(validate_image_dimensions(0, 100).is_err());
+        assert!(validate_image_dimensions(16_385, 100).is_err());
+        assert!(validate_image_dimensions(12_000, 12_000).is_err());
+        assert!(validate_image_dimensions(4096, 4096).is_ok());
     }
 }

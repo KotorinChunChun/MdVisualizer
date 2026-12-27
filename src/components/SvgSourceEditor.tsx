@@ -24,7 +24,9 @@ export function SvgSourceEditor({
   const [source, setSource] = useState(target.svg);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const modalRef = useFocusTrap<HTMLDivElement>(true, onCancel);
+  const modalRef = useFocusTrap<HTMLDivElement>(true, () => {
+    if (!saving) onCancel();
+  });
   const parsed = useMemo(() => {
     try {
       return { svg: sanitizeSvgXml(source), error: null };

@@ -281,6 +281,9 @@ pub fn run() {
                 }
                 tauri::WindowEvent::Destroyed => {
                     window
+                        .state::<management::Management>()
+                        .remove_window(window.label());
+                    window
                         .state::<codex::CodexRuns>()
                         .close_window(window.label());
                     window.state::<codex_image_edit::CodexImageRuns>().close_window(window.label());

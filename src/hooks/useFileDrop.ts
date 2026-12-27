@@ -2,9 +2,14 @@ import { useEffect, useRef } from "react";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { isSupportedDocumentPath } from "../lib/pathIdentity";
 
-export function useFileDrop(onDrop: (paths: string[]) => void): void {
+export function useFileDrop(
+  onDrop: (paths: string[]) => void,
+  onUnsupportedDrop?: (paths: string[]) => void,
+): void {
   const callbackRef = useRef(onDrop);
   callbackRef.current = onDrop;
+  const unsupportedRef = useRef(onUnsupportedDrop);
+  unsupportedRef.current = onUnsupportedDrop;
 
   useEffect(() => {
     let disposed = false;
@@ -17,7 +22,9 @@ export function useFileDrop(onDrop: (paths: string[]) => void): void {
         if (target?.closest(".markdown-editor, .cm-editor, textarea")) return;
       }
       const documentPaths = event.payload.paths.filter(isSupportedDocumentPath);
+      const unsupportedPaths = event.payload.paths.filter((path) => !isSupportedDocumentPath(path));
       if (documentPaths.length > 0) callbackRef.current(documentPaths);
+      else if (unsupportedPaths.length > 0) unsupportedRef.current?.(unsupportedPaths);
     }).then((remove) => {
       if (disposed) remove();
       else unlisten = remove;

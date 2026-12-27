@@ -1,5 +1,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => { vi.spyOn(window, "confirm").mockResolvedValue(true); });
+afterEach(() => { vi.mocked(window.confirm).mockRestore?.(); });
 import { CodexConversationHistory } from "./CodexConversationHistory";
 import type { CodexConversation } from "./sessions";
 
@@ -48,7 +51,8 @@ describe("CodexConversationHistory", () => {
     const button = screen.getByRole("button", { name: "この会話を削除" });
     fireEvent.click(button);
     fireEvent.click(button);
-    expect(onDelete).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() => expect(onDelete).toHaveBeenCalledTimes(1));
+    expect(window.confirm).toHaveBeenCalledTimes(1);
     expect((button as HTMLButtonElement).disabled).toBe(true);
     complete();
     await vi.waitFor(() => expect(screen.getByText("会話を選択してください。")).not.toBeNull());

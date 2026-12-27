@@ -278,6 +278,10 @@ fn image_cli_command(exe: &Path, model: &str, workspace: &Path, input: Option<&P
         "code_mode_host",
         "-m",
         model,
+        "-c",
+        "web_search=\"disabled\"",
+        "-c",
+        "project_doc_max_bytes=0",
         "--json",
     ]);
     if let Some(input) = input {
@@ -289,7 +293,12 @@ fn image_cli_command(exe: &Path, model: &str, workspace: &Path, input: Option<&P
         "apps",
         "plugins",
         "hooks",
+        "browser_use",
+        "browser_use_external",
+        "in_app_browser",
         "multi_agent",
+        "skill_search",
+        "skill_mcp_dependency_install",
     ] {
         command.args(["--disable", feature]);
     }

@@ -28,3 +28,15 @@ it("文書リンクはタブへ、外部リンクは既定ブラウザーへ渡�
   fireEvent.click(screen.getByRole("link", { name: "外部" }));
   expect(calls.external).toHaveBeenCalledWith("https://example.test/");
 });
+
+it("親の再描画で表示中の図を作り直さず本文変更を反映する", async () => {
+  const props = { document, content: "~~~mermaid\nflowchart LR\nA --> B\n~~~", theme: "light", windowId: "test", tabId: "1" };
+  const { rerender } = render(<LiteMarkdownPreview {...props} />);
+  const first = await screen.findByText("必要な図だけ表示");
+  rerender(<LiteMarkdownPreview {...props} />);
+  expect(screen.getByText("必要な図だけ表示")).toBe(first);
+  rerender(<LiteMarkdownPreview {...props} content={"# 更新後\n\n<p>本文</p>\n\n|項目|値|\n|---|---|\n|月|12|"} />);
+  expect(screen.queryByText("必要な図だけ表示")).toBeNull();
+  expect(screen.getByText("本文")).toBeTruthy();
+  expect(screen.getByRole("cell", { name: "12" })).toBeTruthy();
+});

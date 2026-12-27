@@ -3,9 +3,9 @@
   "entryScript": "scripts\\publish-release-MdVisualizer-all.ps1",
   "application": {
     "displayName": "MdVisualizer",
-    "publicVersion": "0.0.19.7 beta",
-    "packageVersion": "0.0.19+beta.7",
-    "msixVersion": "0.0.19.7",
+    "publicVersion": "0.0.19.8 beta",
+    "packageVersion": "0.0.19+beta.8",
+    "msixVersion": "0.0.19.8",
     "artifactBaseName": "MdVisualizer",
     "identityName": "com.mdvisualizer.viewer",
     "publisher": "CN=KotorinChunChun",

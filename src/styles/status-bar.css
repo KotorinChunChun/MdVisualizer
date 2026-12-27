@@ -37,7 +37,8 @@
 }
 
 .status-bar__changed {
-  color: #fbbf24;
+  color: var(--warning-text-color, #fbbf24);
+  font-weight: 600;
 }
 
 .status-bar__link-target {

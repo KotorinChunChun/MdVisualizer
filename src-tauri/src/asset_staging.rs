@@ -294,6 +294,19 @@ impl AssetStagingManager {
                 })?;
                 fs::create_dir_all(parent)
                     .map_err(|error| AppError::IoError(format!("create image folder: {error}")))?;
+                if !Path::new(&entry.markdown_source).is_absolute() {
+                    let document_parent = document.parent().ok_or_else(|| {
+                        AppError::IoError("Markdown parent folder is unavailable.".into())
+                    })?;
+                    let resolved_parent = parent.canonicalize().map_err(|error| {
+                        AppError::IoError(format!("canonicalize asset folder: {error}"))
+                    })?;
+                    if !resolved_parent.starts_with(document_parent) {
+                        return Err(AppError::PermissionDenied(
+                            "Asset path escaped the Markdown folder.".into(),
+                        ));
+                    }
+                }
                 if entry.overwrite {
                     let document_parent = document.parent().ok_or_else(|| {
                         AppError::IoError("Markdown parent folder is unavailable.".into())

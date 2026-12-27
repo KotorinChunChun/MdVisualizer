@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 
 interface PreviewContextMenuProps {
@@ -20,6 +20,20 @@ interface PreviewContextMenuProps {
 
 export function PreviewContextMenu({ x, y, plainText, markdownText, rowTsv, canEdit, onEdit, onAddBlockAfter, onSelectLine, onSelectRow, onSelectAll, onResult, onError, onDismiss }: PreviewContextMenuProps) {
   const menuRef = useFocusTrap<HTMLDivElement>(true, onDismiss);
+  const [coords, setCoords] = useState(() => ({
+    left: typeof window === "undefined" ? x : Math.max(8, Math.min(x, window.innerWidth - 216)),
+    top: typeof window === "undefined" ? y : Math.max(8, Math.min(y, window.innerHeight - 260)),
+  }));
+
+  useLayoutEffect(() => {
+    const element = menuRef.current;
+    if (!element || typeof window === "undefined") return;
+    const width = element.offsetWidth || 216;
+    const height = element.offsetHeight || 260;
+    const left = Math.max(8, Math.min(x, window.innerWidth - width - 8));
+    const top = Math.max(8, Math.min(y, window.innerHeight - height - 8));
+    setCoords((current) => current.left === left && current.top === top ? current : { left, top });
+  }, [menuRef, x, y]);
 
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
@@ -49,7 +63,7 @@ export function PreviewContextMenu({ x, y, plainText, markdownText, rowTsv, canE
     className="context-menu preview-context-menu"
     role="menu"
     aria-label="View操作"
-    style={{ left: x, top: y }}
+    style={coords}
     tabIndex={-1}
   >
     <button type="button" role="menuitem" disabled={!markdownText} onClick={() => copy(markdownText, "Markdown")}>コードをMarkdownでコピー</button>

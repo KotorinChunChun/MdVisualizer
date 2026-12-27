@@ -148,6 +148,8 @@ mod transport_tests {
                     if let Ok((socket,_))=listener.accept(){break socket}
                     assert!(Instant::now()<deadline,"fixture request timed out");std::thread::sleep(Duration::from_millis(5));
                 };
+                // Windowsでは受理した接続も待ち受け用の非ブロッキング設定を引き継ぐ。
+                socket.set_nonblocking(false).unwrap();
                 socket.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
                 let mut request=Vec::new();let mut part=[0;1024];
                 while !request.windows(4).any(|value|value==b"\r\n\r\n") {let count=socket.read(&mut part).unwrap();assert!(count>0);request.extend_from_slice(&part[..count]);assert!(request.len()<8192);}

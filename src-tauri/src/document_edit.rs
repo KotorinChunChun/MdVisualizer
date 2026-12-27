@@ -38,7 +38,7 @@ mod direct_format_tests {
 }
 
 use crate::errors::{AppError, AppResult};
-use crate::file_lock::{atomic_write, with_lock};
+use crate::file_lock::{atomic_move_existing, atomic_write, with_lock};
 use crate::markdown::{
     content_revision, document_kind, load_markdown, DocumentKind, MarkdownLoadResult,
 };
@@ -93,17 +93,26 @@ pub fn rename_document(request: RenameDocumentRequest) -> AppResult<MarkdownLoad
         return load_markdown(&source.to_string_lossy());
     }
     if target.exists() {
+        if target.is_dir()
+            || fs::symlink_metadata(&target)
+                .map(|m| m.file_type().is_symlink())
+                .unwrap_or(true)
+        {
+            return Err(AppError::PermissionDenied(
+                "変更先が通常のファイルではありません。".into(),
+            ));
+        }
         if !request.overwrite {
             return Err(AppError::Conflict(format!(
                 "ファイルがすでに存在します: {}",
                 target.display()
             )));
         }
-        fs::remove_file(&target)
-            .map_err(|error| AppError::IoError(format!("既存ファイルを削除できません: {error}")))?;
     }
-    fs::rename(&source, &target)
-        .map_err(|error| AppError::IoError(format!("ファイル名を変更できません: {error}")))?;
+    with_lock(&target, || {
+        atomic_move_existing(&source, &target)
+            .map_err(|error| AppError::IoError(format!("ファイル名を変更できません: {error}")))
+    })?;
     load_markdown(&target.to_string_lossy())
 }
 
@@ -150,6 +159,16 @@ pub fn create_markdown(request: CreateMarkdownRequest) -> AppResult<MarkdownLoad
         ));
     }
     with_lock(&requested, || {
+        if requested.exists()
+            && (requested.is_dir()
+                || fs::symlink_metadata(&requested)
+                    .map(|m| m.file_type().is_symlink())
+                    .unwrap_or(true))
+        {
+            return Err(AppError::PermissionDenied(
+                "保存先が通常のファイルではありません。".into(),
+            ));
+        }
         atomic_write(&requested, request.content.as_bytes())?;
         load_markdown(&requested.to_string_lossy())
     })

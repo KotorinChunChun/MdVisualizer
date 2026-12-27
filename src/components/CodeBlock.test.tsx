@@ -31,7 +31,7 @@ describe("CodeBlock", () => {
     fireEvent.click(button);
     await waitFor(() => expect(writeText).toHaveBeenCalledWith("const answer = 42;"));
     expect(listener).toHaveBeenCalledWith(expect.objectContaining({ detail: expect.objectContaining({ type: "success", message: "コードをコピーしました" }) }));
-    expect(document.activeElement).not.toBe(button);
+    expect(document.activeElement).toBe(button);
     window.removeEventListener("markdown-toast", listener);
   });
 

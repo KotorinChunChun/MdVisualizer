@@ -3,6 +3,9 @@ import "@testing-library/jest-dom/vitest";
 import { createRef } from "react";
 import { EditorView } from "@codemirror/view";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => { vi.spyOn(window, "confirm").mockResolvedValue(true); });
+afterEach(() => { vi.mocked(window.confirm).mockRestore?.(); });
 import { invoke } from "@tauri-apps/api/core";
 import { CodexPanel } from "./CodexPanel";
 import { generateCodex } from "./api";

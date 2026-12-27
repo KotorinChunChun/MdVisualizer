@@ -9,7 +9,6 @@
     "core:window:allow-set-title",
     "dialog:allow-save",
     "dialog:allow-open",
-    "dialog:allow-message",
-    "opener:default"
+    "dialog:allow-message"
   ]
 }

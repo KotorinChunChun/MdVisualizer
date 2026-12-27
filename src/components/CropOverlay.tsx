@@ -138,7 +138,16 @@ export const CropOverlay: React.FC<CropOverlayProps> = ({
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229 || isSaving) return;
       if (e.key === "Enter") {
+        const targetEl = e.target;
+        if (targetEl instanceof HTMLElement && targetEl.matches("input, select, textarea, button, a")) {
+          if (targetEl.matches(".crop-padding-sides input")) {
+            e.preventDefault();
+            applyEqualPaddingPreset();
+          }
+          return;
+        }
         e.preventDefault();
         handleApply();
       } else if (e.key === "Escape") {
@@ -148,10 +157,10 @@ export const CropOverlay: React.FC<CropOverlayProps> = ({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleApply, onCancel]);
+  }, [applyEqualPaddingPreset, handleApply, isSaving, onCancel]);
 
   return (
-    <div className="crop-overlay">
+    <div className="crop-overlay" role="dialog" aria-modal="true" aria-label={`画像クロップ: ${target.filename}`}>
       <div className="crop-header">
         <span className="crop-title">📷 画像クロップ: {target.filename}</span>
         <div className="crop-header-actions">

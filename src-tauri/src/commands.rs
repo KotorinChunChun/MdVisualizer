@@ -63,11 +63,26 @@ fn save_table_csv_file(path: &Path, content: &str) -> Result<PathBuf, String> {
     {
         return Err("CSVの保存先には.csvファイルを指定してください。".to_string());
     }
+    if content.len() > 50 * 1024 * 1024 {
+        return Err("CSVの容量が上限（50 MiB）を超えています。".to_string());
+    }
     if !path.parent().is_some_and(Path::is_dir) {
         return Err("CSVの保存先フォルダーが存在しません。".to_string());
     }
-    with_lock(path, || atomic_write(path, content.as_bytes()))
-        .map_err(|error| error.to_string())?;
+    with_lock(path, || {
+        if path.exists()
+            && (path.is_dir()
+                || std::fs::symlink_metadata(path)
+                    .map(|m| m.file_type().is_symlink())
+                    .unwrap_or(true))
+        {
+            return Err(crate::errors::AppError::PermissionDenied(
+                "保存先が通常のファイルではありません。".into(),
+            ));
+        }
+        atomic_write(path, content.as_bytes())
+    })
+    .map_err(|error| error.to_string())?;
     Ok(path.to_path_buf())
 }
 
@@ -257,8 +272,15 @@ pub fn stage_clipboard_image(
     state: State<'_, AppState>,
     request: StageClipboardImageRequest,
 ) -> Result<StagedClipboardImageResult, String> {
+    if request.base64.len() > 70 * 1024 * 1024 {
+        return Err("Clipboard image data exceeds the 50 MiB limit.".to_string());
+    }
     let source = base64::Engine::decode(&base64::engine::general_purpose::STANDARD, request.base64)
         .map_err(|_| "Base64 clipboard image data is invalid.".to_string())?;
+    if source.len() > 50 * 1024 * 1024 {
+        return Err("Clipboard image data exceeds the 50 MiB limit.".to_string());
+    }
+    crate::image_ops::check_memory_image_dimensions(&source).map_err(|error| error.to_string())?;
     let image = image::load_from_memory(&source)
         .map_err(|_| "Clipboard image data is not a supported raster image.".to_string())?;
     let mut png = Cursor::new(Vec::new());

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { TabState } from "../state/tabsReducer";
 import { openContainingFolder, openExternalUrl, openInEditor } from "../lib/commands";
 import { isSharePointDocument, sharePointLibraryViewUrl } from "../lib/sharePoint";
@@ -9,6 +9,19 @@ type MenuOperation = () => void | boolean | Promise<void | boolean>;
 
 export function ContextMenu({ tab, x, y, onClose, onCloseOthers, onCloseRight, onRename, onNewWindow, onResult, onError, onDismiss }: { tab: TabState; x: number; y: number; onClose: MenuOperation; onCloseOthers: MenuOperation; onCloseRight: MenuOperation; onRename?: MenuOperation; onNewWindow?: MenuOperation; onResult: (message: string) => void; onError: (message: string) => void; onDismiss: () => void }) {
   const menuRef = useFocusTrap<HTMLDivElement>(true, onDismiss);
+  const [coords, setCoords] = useState(() => ({
+    left: typeof window === "undefined" ? x : Math.max(8, Math.min(x, window.innerWidth - 196)),
+    top: typeof window === "undefined" ? y : Math.max(8, Math.min(y, window.innerHeight - 280)),
+  }));
+  useLayoutEffect(() => {
+    const element = menuRef.current;
+    if (!element || typeof window === "undefined") return;
+    const width = element.offsetWidth || 196;
+    const height = element.offsetHeight || 280;
+    const left = Math.max(8, Math.min(x, window.innerWidth - width - 8));
+    const top = Math.max(8, Math.min(y, window.innerHeight - height - 8));
+    setCoords((current) => current.left === left && current.top === top ? current : { left, top });
+  }, [menuRef, x, y]);
   useEffect(() => {
     const dismissOnBlur = () => onDismiss();
     window.addEventListener("blur", dismissOnBlur);
@@ -26,7 +39,7 @@ export function ContextMenu({ tab, x, y, onClose, onCloseOthers, onCloseRight, o
   const sharePointUrl = sharePoint ? sharePointLibraryViewUrl(tab.path) : null;
   const untitled = Boolean(tab.untitled);
   const renameDisabled = untitled || sharePoint || Boolean(tab.dirty || tab.saving || tab.deleted || !onRename);
-  return <div ref={menuRef} className="context-menu" role="menu" aria-label="タブ操作" style={{ left: x, top: y }} tabIndex={-1} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onDismiss(); }}>
+  return <div ref={menuRef} className="context-menu" role="menu" aria-label="タブ操作" style={coords} tabIndex={-1} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) onDismiss(); }}>
     <button type="button" role="menuitem" disabled={renameDisabled} title={tab.dirty || tab.saving ? "未保存の編集を保存してから名前を変更できます" : undefined} onClick={() => onRename && run("ファイル名を変更しました", onRename)}>ファイル名を変更</button>
     <button type="button" role="menuitem" onClick={() => copy(tab.path.split(/[\\/]/).pop() ?? tab.path, "ファイル名")}>ファイル名をコピー</button>
     <button type="button" role="menuitem" onClick={() => copy(sharePoint ? tab.path : stripWindowsExtendedPathPrefix(tab.path), sharePoint ? "spmd URI" : "フルパス")}>{sharePoint ? "spmd URIをコピー" : "フルパスをコピー"}</button>
